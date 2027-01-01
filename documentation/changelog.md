@@ -7,6 +7,13 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 8 (Part 1): Python ETS Forecasting, Holdout Backtest, SQL Loader & Modules 4–5 Design Review
+- **What Was Done**:
+  - Built `scripts/run_phase8_forecasting.py` (`seed=42`) evaluating 3 candidate models on unseen `FY2025` holdout (`Champion Blended ETS`: `2.53%` Rev WAPE, `1.59%` OpEx WAPE, `6.81%` Net Profit WAPE), extracting 4-year seasonal indices (`1.313×` Dec peak vs `0.841×` Jan trough), and generating `6,912` penny-reconciled rows (`$0.00` diff) for `dw.fact_forecast`.
+  - Authored `sql/07_load_fact_forecast.sql`, `sql/07b_promote_forecast.sql`, `scripts/load_phase8_forecast_postgres.ps1`, `documentation/forecasting-methodology.md`, and the browser-verified 3-option Design Review (`documentation/phase-8-forecasting-scenarios/01-phase8-design-review.md` & `phase8-design-alternatives.html`, `6/6` tabs PASS).
+
+---
+
 ## 2027-01-01 — Phase 7 (`QA-06B`) Live Power BI Sign-Off, PostgreSQL M Fix & Real Screenshots Archived
 - **What Was Done**:
   - Applied live visual audit refinements (`hundredPercentStackedColumnChart` on Page 2, `sortDefinition` across Modules 1–3 visuals, `7.5pt` scrollbar-free subtitles) and permanently resolved the Power Query PostgreSQL cyclic FK metadata issue via `[CreateNavigationProperties=false]` (`9e94707`).

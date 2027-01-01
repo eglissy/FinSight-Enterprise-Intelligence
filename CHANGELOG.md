@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ## [Unreleased]
 
+### Added
+- **Phase 8 (Part 1): Python ETS Forecasting Engine, Holdout Backtesting, SQL `dw.fact_forecast` Loader & Modules 4–5 Design Review** (`2027-01-01`):
+  - Built deterministic forecasting & backtesting engine (`scripts/run_phase8_forecasting.py`, `seed=42`) evaluating `Seasonal Naive (Drift)`, `Holt-Winters Multiplicative ETS`, and `Damped-Trend ETS` on a strict unseen `FY2025` holdout split (`Champion Blended ETS` won with `2.53%` Rev WAPE vs `2.76%` benchmark, `1.59%` OpEx WAPE, `6.81%` Net Profit WAPE, `-1.68%` conservative bias).
+  - Generated `6,912` penny-reconciled rows (`$0.00` diff) in `data/02_staging/fact_forecast_clean.csv` + `data/samples/fact_forecast_sample.csv` covering FY2025 holdout predictions and FY2026 **Worst (`$35.44M` NP)**, **Base (`$47.24M` NP)**, and **Best (`$57.54M` NP)** scenarios plus `80%` prediction intervals and `BQ-19` Tornado sensitivities (`+1%` Pricing `+$2.11M` = `2.0×` Volume, `3.8×` OpEx).
+  - Created PostgreSQL loader (`sql/07_load_fact_forecast.sql`, `sql/07b_promote_forecast.sql`, `scripts/load_phase8_forecast_postgres.ps1`) with 2 analytical mart views and 4-gate `$0.00` SQL verification.
+  - Published complete `documentation/forecasting-methodology.md` (with explicit 48-month limitations) and browser-verified 3-option design review (`01-phase8-design-review.md`, `phase8-design-alternatives.html`, `6/6` tabs PASS).
+
 ### Fixed & Verified
 - **Phase 7 (`QA-06B`) Live Power BI Desktop Verification, PostgreSQL M Fix & Screenshot Archival** (`2027-01-01`):
   - Replaced unsupported `stackedColumnChart` with native PBIR `hundredPercentStackedColumnChart` on Module 2 (`Financial Performance`) and added executive `sortDefinition` across Modules 1–3 visuals (`770a9e4`).

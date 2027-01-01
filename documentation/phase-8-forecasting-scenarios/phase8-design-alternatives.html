@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinSight Phase 8 — Financial Forecasting & Strategic Scenarios Design Alternatives</title>
+<style>
+  :root {
+    --navy-primary: #14243A;
+    --navy-secondary: #203954;
+    --teal-accent: #14B8A6;
+    --teal-text: #0F766E;
+    --pos-graphic: #16A34A;
+    --pos-text: #15803D;
+    --pos-bg: #ECFDF5;
+    --neg-graphic: #DC5656;
+    --neg-text: #B91C1C;
+    --neg-bg: #FEF2F2;
+    --warn-text: #B45309;
+    --warn-bg: #FFFBEB;
+    --canvas-bg: #F4F6F8;
+    --card-bg: #FFFFFF;
+    --subtle-bg: #F8FAFC;
+    --total-bg: #F1F5F9;
+    --ink-primary: #14243A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --series-3: #3B6E9C;
+    --series-4: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Aptos', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #DCE3EC;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+    padding: 14px 20px 28px;
+  }
+  .review-bar {
+    width: 1280px;
+    margin: 0 auto 12px;
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .review-bar h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .review-bar p { font-size: 10.5px; color: #CBD5E1; margin-top: 2px; }
+  .tab-groups { display: flex; align-items: center; gap: 10px; }
+  .tab-cluster { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.06); padding: 4px 6px; border-radius: 6px; }
+  .cluster-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8; padding: 0 4px; }
+  .tab-btn {
+    background: var(--navy-secondary);
+    color: #E2E8F0;
+    border: 1px solid #334E6E;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy-primary);
+    border-color: var(--teal-accent);
+    box-shadow: inset 0 -3px 0 var(--teal-accent);
+  }
+  .canvas-wrap {
+    width: 1280px;
+    height: 720px;
+    margin: 0 auto;
+    background: var(--canvas-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+    position: relative;
+  }
+  .canvas-wrap.active { display: flex; flex-direction: row; }
+  .nav-rail {
+    width: 188px;
+    min-width: 188px;
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 0 14px;
+    border-right: 1px solid #0E1B2C;
+  }
+  .brand-box { padding: 0 16px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.05em; color: #FFFFFF; }
+  .brand-sub { font-size: 9.5px; color: #94A3B8; margin-top: 2px; }
+  .nav-list { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .nav-item {
+    padding: 9px 16px;
+    font-size: 11.5px;
+    color: #CBD5E1;
+    display: flex;
+    align-items: center;
+    border-left: 3.5px solid transparent;
+  }
+  .nav-item.active {
+    background: var(--navy-secondary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-left-color: var(--teal-accent);
+  }
+  .rail-footer { padding: 12px 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 9.5px; color: #94A3B8; line-height: 1.45; }
+  .rail-footer strong { color: #E2E8F0; display: block; margin-bottom: 2px; }
+
+  .workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 0;
+    min-width: 0;
+    height: 100%;
+  }
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .page-title { font-size: 16.5px; font-weight: 700; color: var(--navy-primary); letter-spacing: -0.01em; line-height: 1.15; }
+  .page-sub { font-size: 10.2px; color: var(--ink-muted); margin-top: 2px; }
+  .slicer-row { display: flex; gap: 7px; align-items: center; }
+  .slicer {
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    color: var(--ink-primary);
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 98px;
+  }
+  .slicer span { font-size: 8.5px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .slicer strong { font-size: 11px; font-weight: 600; color: var(--navy-primary); }
+
+  .kpi-row { display: grid; gap: 9px; margin-bottom: 9px; flex-shrink: 0; }
+  .kpi-4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-5 { grid-template-columns: repeat(5, 1fr); }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--navy-primary);
+    border-radius: 6px;
+    padding: 7px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-card.teal { border-top-color: var(--teal-accent); }
+  .kpi-card.green { border-top-color: var(--pos-graphic); }
+  .kpi-label { font-size: 9.8px; font-weight: 600; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-val { font-size: 19.5px; font-weight: 700; color: var(--navy-primary); line-height: 1.18; margin: 2px 0; }
+  .kpi-meta { display: flex; align-items: center; gap: 5px; font-size: 9.8px; color: var(--ink-muted); white-space: nowrap; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .card-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; gap: 8px; flex-shrink: 0; }
+  .card-title { font-size: 12px; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+  .card-sub { font-size: 9.6px; color: var(--ink-muted); margin-top: 1px; }
+  .badge { font-size: 9.3px; font-weight: 600; padding: 1.5px 6px; border-radius: 4px; white-space: nowrap; }
+  .pos { background: var(--pos-bg); color: var(--pos-text); }
+  .neg { background: var(--neg-bg); color: var(--neg-text); }
+  .warn { background: var(--warn-bg); color: var(--warn-text); }
+  .neu { background: var(--total-bg); color: var(--ink-secondary); }
+  .txt-pos { color: var(--pos-text); font-weight: 600; }
+  .txt-neg { color: var(--neg-text); font-weight: 600; }
+
+  .body-grid { flex: 1; display: grid; gap: 9px; min-height: 0; margin-bottom: 7px; }
+  .rows-hero { grid-template-rows: 1.08fr 1fr; }
+  .rows-2 { grid-template-rows: 1fr 1fr; }
+  .split-50-50 { grid-template-columns: 1fr 1fr; }
+  .split-65-35 { grid-template-columns: 1.85fr 1fr; }
+  .split-30-70 { grid-template-columns: 0.43fr 1fr; }
+  .stack-2 { display: grid; grid-template-rows: 1fr 1fr; gap: 9px; min-height: 0; }
+
+  table.fin { width: 100%; border-collapse: collapse; font-size: 10px; }
+  table.fin th {
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 4px 5px;
+    border-bottom: 1.5px solid var(--border-strong);
+    background: var(--subtle-bg);
+    white-space: nowrap;
+  }
+  table.fin th.num, table.fin td.num { text-align: right; }
+  table.fin td { padding: 3.5px 5px; border-bottom: 1px solid #EEF2F6; color: var(--ink-primary); white-space: nowrap; }
+  table.fin tr.highlight td { background: #ECFDF5; font-weight: 700; }
+  table.fin tr.subtotal td { background: var(--total-bg); font-weight: 700; }
+  table.fin tr.grand td { background: var(--navy-primary); color: #FFFFFF; font-weight: 700; }
+
+  .bar-list { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 4px; padding-top: 2px; }
+  .bar-row { display: grid; grid-template-columns: 130px 1fr 68px; align-items: center; gap: 7px; font-size: 10px; }
+  .bar-lbl { color: var(--ink-primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 14px; background: #EDF2F7; border-radius: 3px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-val { text-align: right; font-weight: 700; font-size: 10px; white-space: nowrap; }
+
+  /* What-If Sliders */
+  .slider-panel { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 8px; padding-top: 4px; }
+  .slider-box { background: var(--subtle-bg); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 7px 9px; }
+  .slider-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; margin-bottom: 4px; }
+  .slider-val { color: var(--teal-text); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--teal-accent); cursor: pointer; }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--ink-muted); margin-top: 2px; }
+  .ribbon-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; flex-shrink: 0; }
+
+  .svg-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  svg { width: 100%; height: 100%; display: block; }
+
+  .disclosure-bar {
+    height: 22px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.2px;
+    color: var(--ink-muted);
+    padding: 0 2px;
+  }
+  .opt-tag {
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="review-bar">
+  <div>
+    <h1>FinSight Phase 8 — Design Review Gate (Modules 4 &amp; 5 · Forecasting &amp; Strategic Scenarios)</h1>
+    <p>Design Wireframe Only — Final Build in Native Power BI (.pbip) · Data: Reconciled FY2022–FY2025 Actuals + FY2026 Champion ETS Forecast ($0.00 Variance)</p>
+  </div>
+  <div class="tab-groups">
+    <div class="tab-cluster">
+      <span class="cluster-lbl">Mod 4 Fcst</span>
+      <button class="tab-btn active" data-target="opt-4a">4A Trajectory &amp; Trust ★</button>
+      <button class="tab-btn" data-target="opt-4b">4B Dual-Stream</button>
+      <button class="tab-btn" data-target="opt-4c">4C Backtest 2×2</button>
+    </div>
+    <div class="tab-cluster">
+      <span class="cluster-lbl">Mod 5 Scen</span>
+      <button class="tab-btn" data-target="opt-5a">5A What-If Simulator ★</button>
+      <button class="tab-btn" data-target="opt-5b">5B Top Ribbon</button>
+      <button class="tab-btn" data-target="opt-5c">5C Stress Bridge</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- OPTION 4A: TRAJECTORY & ACCURACY COMMAND (RECOMMENDED)                  -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap active" id="opt-4a">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item">Financial Performance</div>
+        <div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item active">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>Model: Champion ETS<br/>Holdout: FY25 (12M)<br/>Horizon: FY2026</div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Financial Forecasting &amp; Seasonality Intelligence</div>
+        <div class="page-sub">FY2022–FY2025 Actuals + 12-Month FY2026 Champion ETS Forecast (80% Prediction Band) &amp; Holdout Backtest · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Scenario</span><strong>Base Case ▾</strong></div>
+        <div class="slicer"><span>Region</span><strong>All Regions ▾</strong></div>
+        <div class="slicer"><span>Business Unit</span><strong>All BUs ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card teal"><div class="kpi-label">FY2026 Forecast Revenue</div><div class="kpi-val">$265.78M</div><div class="kpi-meta"><span class="badge pos">▲ +9.0% vs FY25</span><span>80% Band ±$8.2M</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">FY2026 Forecast OpEx</div><div class="kpi-val">$71.05M</div><div class="kpi-meta"><span class="badge pos">26.7% of Rev</span><span>-38 bps Leverage</span></div></div>
+      <div class="kpi-card green"><div class="kpi-label">FY2026 Forecast Net Profit</div><div class="kpi-val">$47.24M</div><div class="kpi-meta"><span class="badge pos">17.8% Margin</span><span>▲ +19.6% YoY</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">FY25 Unseen Holdout WAPE</div><div class="kpi-val">2.53%</div><div class="kpi-meta"><span class="badge pos">Beats Naive 2.76%</span><span>Bias -1.68%</span></div></div>
+    </div>
+
+    <div class="body-grid rows-hero">
+      <!-- Hero Forecast Trajectory -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Consolidated Monthly Revenue: FY2022–FY2025 Actuals vs. FY2026 Forecast &amp; 80% Confidence Band (BQ-14)</div>
+            <div class="card-sub">Solid Navy = Historical Actuals (48M) · Dashed Teal = FY2026 Base Forecast (12M) · Shaded Corridor = 80% Out-of-Sample Interval</div>
+          </div>
+          <span class="badge neu">48M History → 12M Forecast</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1030 205" preserveAspectRatio="xMidYMid meet">
+            <line x1="48" y1="22" x2="1010" y2="22" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <line x1="48" y1="74" x2="1010" y2="74" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <line x1="48" y1="126" x2="1010" y2="126" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <line x1="48" y1="178" x2="1010" y2="178" stroke="#CBD5E1"/>
+            <!-- Forecast Divider at Jan 2026 -->
+            <rect x="802" y="16" width="208" height="162" fill="#F0FDFA" opacity="0.72"/>
+            <line x1="802" y1="16" x2="802" y2="178" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="808" y="29" font-size="9" fill="#0F766E" font-weight="700">FY2026 FORECAST HORIZON (12M)</text>
+            <!-- Y Labels -->
+            <text x="42" y="25" text-anchor="end" font-size="9" fill="#64748B">$32M</text>
+            <text x="42" y="77" text-anchor="end" font-size="9" fill="#64748B">$24M</text>
+            <text x="42" y="129" text-anchor="end" font-size="9" fill="#64748B">$16M</text>
+            <text x="42" y="181" text-anchor="end" font-size="9" fill="#64748B">$8M</text>
+            <!-- 80% Confidence Shaded Band for FY2026 -->
+            <polygon fill="#14B8A6" opacity="0.20"
+              points="802,94 821,90 840,77 859,80 878,74 897,62 916,81 935,79 954,61 973,57 992,45 1008,18 1008,42 992,67 973,77 954,80 935,96 916,97 897,79 878,89 859,94 840,91 821,103 802,106"/>
+            <!-- 48M Actual Revenue Trajectory (FY22 $181.9M -> FY23 $201.4M -> FY24 $220.9M -> FY25 $243.8M) -->
+            <polyline fill="none" stroke="#14243A" stroke-width="2.2"
+              points="58,148 74,146 90,136 106,138 122,135 138,128 154,140 170,140 186,130 202,128 218,121 234,102
+                      250,140 266,138 282,128 298,131 314,126 330,118 346,132 362,132 378,121 394,119 410,110 426,88
+                      442,133 458,130 474,119 490,122 506,117 522,107 538,124 554,123 570,110 586,108 602,98 618,74
+                      634,124 650,121 666,108 682,111 698,106 714,95 730,114 746,113 762,99 778,96 794,85 802,58"/>
+            <!-- FY2026 Base Forecast Dashed Teal Line -->
+            <polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="5,3"
+              points="802,100 821,97 840,84 859,87 878,82 897,71 916,89 935,88 954,71 973,67 992,56 1008,30"/>
+            <circle cx="1008" cy="30" r="3.5" fill="#0F766E"/>
+            <text x="1004" y="15" text-anchor="end" font-size="9" fill="#0F766E" font-weight="700">Dec 26: $29.6M</text>
+            <!-- Year Axis Labels -->
+            <g font-size="9.5" fill="#475569" font-weight="600" text-anchor="middle">
+              <text x="146" y="194">FY2022 ($181.9M)</text>
+              <text x="338" y="194">FY2023 ($201.4M)</text>
+              <text x="530" y="194">FY2024 ($220.9M)</text>
+              <text x="718" y="194">FY2025 ($243.8M)</text>
+              <text x="906" y="194" fill="#0F766E">FY2026 Base ($265.8M)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Split: Seasonality + Holdout Model Benchmark -->
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Monthly Seasonal Profile: Revenue vs. OpEx Index (BQ-15)</div>
+              <div class="card-sub">4-Yr Detrended Index (1.00 = Monthly Avg) · Dec Revenue 1.313× vs. OpEx 1.125×</div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 490 175" preserveAspectRatio="xMidYMid meet">
+              <line x1="36" y1="74" x2="475" y2="74" stroke="#94A3B8" stroke-dasharray="4,3"/>
+              <text x="31" y="77" text-anchor="end" font-size="8.5" fill="#64748B">1.00×</text>
+              <text x="31" y="25" text-anchor="end" font-size="8.5" fill="#64748B">1.35×</text>
+              <text x="31" y="140" text-anchor="end" font-size="8.5" fill="#64748B">0.75×</text>
+              <!-- Revenue Bars (12 months) -->
+              <g fill="#14243A">
+                <rect x="46" y="114" width="18" height="32" rx="2"/><rect x="82" y="109" width="18" height="37" rx="2"/>
+                <rect x="118" y="83" width="18" height="63" rx="2"/><rect x="154" y="88" width="18" height="58" rx="2"/>
+                <rect x="190" y="79" width="18" height="67" rx="2"/><rect x="226" y="60" width="18" height="86" rx="2" fill="#3B6E9C"/>
+                <rect x="262" y="95" width="18" height="51" rx="2"/><rect x="298" y="94" width="18" height="52" rx="2"/>
+                <rect x="334" y="67" width="18" height="79" rx="2"/><rect x="370" y="63" width="18" height="83" rx="2"/>
+                <rect x="406" y="47" width="18" height="99" rx="2" fill="#3B6E9C"/><rect x="442" y="21" width="18" height="125" rx="2" fill="#14B8A6"/>
+              </g>
+              <!-- OpEx Seasonal Line -->
+              <polyline fill="none" stroke="#DC5656" stroke-width="2"
+                points="55,92 91,89 127,79 163,81 199,77 235,69 271,82 307,84 343,70 379,66 415,59 451,44"/>
+              <text x="451" y="15" text-anchor="middle" font-size="8.5" fill="#0F766E" font-weight="700">1.31×</text>
+              <text x="55" y="109" text-anchor="middle" font-size="8.5" fill="#475569" font-weight="600">0.84×</text>
+              <g font-size="8.5" fill="#64748B" text-anchor="middle">
+                <text x="55" y="160">Jan</text><text x="91" y="160">Feb</text><text x="127" y="160">Mar</text><text x="163" y="160">Apr</text>
+                <text x="199" y="160">May</text><text x="235" y="160">Jun</text><text x="271" y="160">Jul</text><text x="307" y="160">Aug</text>
+                <text x="343" y="160">Sep</text><text x="379" y="160">Oct</text><text x="415" y="160">Nov</text><text x="451" y="160">Dec</text>
+              </g>
+              <rect x="46" y="4" width="8" height="7" fill="#14243A"/><text x="58" y="11" font-size="8.5" fill="#475569">Revenue Index</text>
+              <line x1="138" y1="8" x2="154" y2="8" stroke="#DC5656" stroke-width="2"/><text x="158" y="11" font-size="8.5" fill="#475569">OpEx Index</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">FY2025 Unseen Holdout Backtest Scorecard (BQ-16)</div>
+              <div class="card-sub">Trained FY2022–FY2024 (36M) → Tested FY2025 (12M) · Lower WAPE = Better</div>
+            </div>
+            <span class="badge pos">Champion Wins</span>
+          </div>
+          <table class="fin">
+            <thead><tr><th>Model</th><th class="num">Rev WAPE</th><th class="num">Bias</th><th class="num">OpEx WAPE</th><th class="num">Net Pft WAPE</th></tr></thead>
+            <tbody>
+              <tr><td>Seasonal Naive (Drift)</td><td class="num">2.76%</td><td class="num">-1.17%</td><td class="num">1.85%</td><td class="num">8.29%</td></tr>
+              <tr><td>Holt-Winters Mult. ETS</td><td class="num">3.05%</td><td class="num">-2.57%</td><td class="num">1.82%</td><td class="num">7.18%</td></tr>
+              <tr><td>Damped-Trend ETS</td><td class="num">3.71%</td><td class="num">-3.50%</td><td class="num">2.49%</td><td class="num">8.08%</td></tr>
+              <tr class="highlight"><td>Champion Blended ETS ★</td><td class="num txt-pos">2.53%</td><td class="num">-1.68%</td><td class="num txt-pos">1.59%</td><td class="num txt-pos">6.81%</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:auto;padding-top:6px;font-size:9.1px;color:var(--ink-secondary);line-height:1.38;">
+            <strong>48M Limitation Note:</strong> 4 cycles capture strong Q4 seasonality (`1.313×`) reliably, but cannot anticipate discrete macro shocks; mild `-1.68%` conservative bias reflects FY25 Software acceleration.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Forecast Data (seed=42, Non-Guaranteed Projections) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 4A · RECOMMENDED</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 4B: DUAL-STREAM FORECAST & TRUST RAIL                            -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-4b">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div><div class="nav-item">Financial Performance</div><div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item active">Financial Forecasting</div><div class="nav-item">Strategic Scenarios</div><div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>Dual-Stream Mode<br/>Rev + OpEx 60M</div>
+  </aside>
+  <main class="workspace">
+    <header class="top-header">
+      <div><div class="page-title">Dual-Stream Revenue &amp; OpEx Forecast Studio</div><div class="page-sub">Parallel 60-Month Actual + FY2026 Projection Trajectories &amp; Model Governance Rail · USD</div></div>
+      <div class="slicer-row"><div class="slicer"><span>Scenario</span><strong>Base Case ▾</strong></div><div class="slicer"><span>Region</span><strong>All Regions ▾</strong></div></div>
+    </header>
+    <div class="kpi-row kpi-5">
+      <div class="kpi-card teal"><div class="kpi-label">FY26 Rev Base</div><div class="kpi-val">$265.8M</div><div class="kpi-meta"><span class="badge pos">+9.0% YoY</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">FY26 OpEx Base</div><div class="kpi-val">$71.1M</div><div class="kpi-meta"><span class="badge pos">26.7% Rev</span></div></div>
+      <div class="kpi-card green"><div class="kpi-label">FY26 Net Profit</div><div class="kpi-val">$47.2M</div><div class="kpi-meta"><span class="badge pos">17.8% NM</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Rev WAPE</div><div class="kpi-val">2.53%</div><div class="kpi-meta"><span class="badge pos">vs 2.76% Naive</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">OpEx WAPE</div><div class="kpi-val">1.59%</div><div class="kpi-meta"><span class="badge pos">vs 1.85% Naive</span></div></div>
+    </div>
+    <div class="body-grid split-65-35">
+      <div class="stack-2">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Revenue Trajectory: FY2022–FY2025 Actual + FY2026 Base ($265.78M)</div><div class="card-sub">Monthly USD Millions with 80% Forecast Corridor</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">FY2022 Actual</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--navy-primary);"></div></div><div class="bar-val">$181.88M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2023 Actual</div><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--navy-primary);"></div></div><div class="bar-val">$201.38M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2024 Actual</div><div class="bar-track"><div class="bar-fill" style="width:79%;background:var(--navy-primary);"></div></div><div class="bar-val">$220.85M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2025 Actual</div><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--navy-secondary);"></div></div><div class="bar-val">$243.84M</div></div>
+            <div class="bar-row"><div class="bar-lbl" style="color:var(--teal-text);">FY2026 Forecast</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--teal-accent);"></div></div><div class="bar-val txt-pos">$265.78M</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Operating Expense Trajectory: FY2022–FY2025 Actual + FY2026 Base ($71.05M)</div><div class="card-sub">Steady Operating Leverage (27.8% → 26.7% OpEx Ratio)</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">FY2022 Actual</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--series-3);"></div></div><div class="bar-val">$50.58M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2023 Actual</div><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--series-3);"></div></div><div class="bar-val">$55.49M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2024 Actual</div><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--series-3);"></div></div><div class="bar-val">$60.72M</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY2025 Actual</div><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--navy-secondary);"></div></div><div class="bar-val">$66.11M</div></div>
+            <div class="bar-row"><div class="bar-lbl" style="color:var(--teal-text);">FY2026 Forecast</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--teal-accent);"></div></div><div class="bar-val">$71.05M</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div><div class="card-title">Statistical Governance Rail</div><div class="card-sub">Holdout Backtest &amp; Seasonality Summary</div></div></div>
+        <table class="fin">
+          <thead><tr><th>Model</th><th class="num">Rev</th><th class="num">OpEx</th><th class="num">NP</th></tr></thead>
+          <tbody>
+            <tr><td>Seasonal Naive</td><td class="num">2.76%</td><td class="num">1.85%</td><td class="num">8.29%</td></tr>
+            <tr><td>HW Mult ETS</td><td class="num">3.05%</td><td class="num">1.82%</td><td class="num">7.18%</td></tr>
+            <tr><td>Damped ETS</td><td class="num">3.71%</td><td class="num">2.49%</td><td class="num">8.08%</td></tr>
+            <tr class="highlight"><td>Champion ★</td><td class="num txt-pos">2.53%</td><td class="num txt-pos">1.59%</td><td class="num txt-pos">6.81%</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;font-size:10px;color:var(--ink-secondary);line-height:1.55;">
+          <strong>Seasonal Highlights:</strong><br/>
+          • Peak Month: <strong>Dec (1.313× Rev / 1.125× OpEx)</strong><br/>
+          • Mid-Year Peak: <strong>Jun (1.060× Rev)</strong><br/>
+          • Trough Month: <strong>Jan (0.841× Rev / 0.927× OpEx)</strong><br/>
+          • Holdout Bias: <strong>-1.68% (Conservative)</strong>
+        </div>
+      </div>
+    </div>
+    <footer class="disclosure-bar"><span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated Forecast Data (seed=42) · USD</span><span class="opt-tag">ALTERNATIVE 4B · DUAL-STREAM</span></footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 4C: BACKTEST-FIRST GOVERNANCE COCKPIT (2x2 GRID)                 -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-4c">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div><div class="nav-item">Financial Performance</div><div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item active">Financial Forecasting</div><div class="nav-item">Strategic Scenarios</div><div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>2×2 Audit Grid<br/>Holdout Focus</div>
+  </aside>
+  <main class="workspace">
+    <header class="top-header">
+      <div><div class="page-title">Forecast Model Governance &amp; Holdout Audit Cockpit</div><div class="page-sub">Side-by-Side FY2026 Forecast vs. FY2025 Out-of-Sample Validation · USD</div></div>
+      <div class="slicer-row"><div class="slicer"><span>Scenario</span><strong>Base Case ▾</strong></div><div class="slicer"><span>BU</span><strong>All BUs ▾</strong></div></div>
+    </header>
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card teal"><div class="kpi-label">FY26 Base Revenue</div><div class="kpi-val">$265.78M</div><div class="kpi-meta"><span class="badge pos">+9.0% YoY</span></div></div>
+      <div class="kpi-card green"><div class="kpi-label">FY26 Base Net Profit</div><div class="kpi-val">$47.24M</div><div class="kpi-meta"><span class="badge pos">17.8% NM</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Holdout Rev WAPE</div><div class="kpi-val">2.53%</div><div class="kpi-meta"><span class="badge pos">-23 bps vs Naive</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Holdout NP WAPE</div><div class="kpi-val">6.81%</div><div class="kpi-meta"><span class="badge pos">-148 bps vs Naive</span></div></div>
+    </div>
+    <div class="body-grid rows-2">
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card"><div class="card-hdr"><div><div class="card-title">FY2026 Monthly Forecast &amp; 80% Bounds (BQ-14)</div><div class="card-sub">Jan–Dec 2026 Base ($265.78M) · Lower $257.6M / Upper $274.0M</div></div></div>
+          <table class="fin"><thead><tr><th>Quarter</th><th class="num">Lower 80%</th><th class="num">Base Fcst</th><th class="num">Upper 80%</th></tr></thead>
+          <tbody><tr><td>Q1 2026</td><td class="num">$57.1M</td><td class="num">$58.4M</td><td class="num">$59.7M</td></tr><tr><td>Q2 2026</td><td class="num">$64.0M</td><td class="num">$65.8M</td><td class="num">$67.6M</td></tr><tr><td>Q3 2026</td><td class="num">$60.5M</td><td class="num">$62.6M</td><td class="num">$64.7M</td></tr><tr><td>Q4 2026</td><td class="num">$76.0M</td><td class="num">$79.0M</td><td class="num">$82.0M</td></tr><tr class="subtotal"><td>FY2026 Total</td><td class="num">$257.6M</td><td class="num">$265.8M</td><td class="num">$274.0M</td></tr></tbody></table>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">FY2025 Unseen Holdout: Actual vs. Predicted (BQ-16)</div><div class="card-sub">Out-of-Sample Model Fidelity by P&amp;L Line</div></div></div>
+          <table class="fin"><thead><tr><th>P&amp;L Line</th><th class="num">FY25 Actual</th><th class="num">Holdout WAPE</th><th class="num">Bias %</th></tr></thead>
+          <tbody><tr><td>Total Revenue</td><td class="num">$243.84M</td><td class="num txt-pos">2.53%</td><td class="num">-1.68%</td></tr><tr><td>Total COGS</td><td class="num">$125.81M</td><td class="num txt-pos">2.48%</td><td class="num">-1.52%</td></tr><tr><td>Operating Expenses</td><td class="num">$66.11M</td><td class="num txt-pos">1.59%</td><td class="num">-0.41%</td></tr><tr class="subtotal"><td>Net Profit</td><td class="num">$39.49M</td><td class="num txt-pos">6.81%</td><td class="num">-2.84%</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Seasonal Peaks &amp; Troughs (BQ-15)</div><div class="card-sub">Calendar Multipliers vs. Monthly Mean (1.00×)</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Dec (Q4 Surge)</div><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--teal-accent);"></div></div><div class="bar-val txt-pos">1.313×</div></div>
+            <div class="bar-row"><div class="bar-lbl">Nov (Q4 Ramp)</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--navy-primary);"></div></div><div class="bar-val">1.115×</div></div>
+            <div class="bar-row"><div class="bar-lbl">Jun (Q2 Close)</div><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--series-3);"></div></div><div class="bar-val">1.060×</div></div>
+            <div class="bar-row"><div class="bar-lbl">Jan (Q1 Trough)</div><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--series-4);"></div></div><div class="bar-val">0.841×</div></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Candidate Model Selection Audit (BQ-16)</div><div class="card-sub">Champion Blended ETS vs. Single-Model Baselines</div></div></div>
+          <table class="fin"><thead><tr><th>Model</th><th class="num">Rev WAPE</th><th class="num">OpEx WAPE</th><th class="num">NP WAPE</th></tr></thead>
+          <tbody><tr><td>Seasonal Naive (Drift)</td><td class="num">2.76%</td><td class="num">1.85%</td><td class="num">8.29%</td></tr><tr><td>Holt-Winters Mult. ETS</td><td class="num">3.05%</td><td class="num">1.82%</td><td class="num">7.18%</td></tr><tr><td>Damped-Trend ETS</td><td class="num">3.71%</td><td class="num">2.49%</td><td class="num">8.08%</td></tr><tr class="highlight"><td>Champion Blended ★</td><td class="num txt-pos">2.53%</td><td class="num txt-pos">1.59%</td><td class="num txt-pos">6.81%</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    <footer class="disclosure-bar"><span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated Forecast Data (seed=42) · USD</span><span class="opt-tag">ALTERNATIVE 4C · BACKTEST 2×2</span></footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 5A: EXECUTIVE WHAT-IF SIMULATOR (RECOMMENDED — LIVE SLIDERS!)    -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-5a">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item">Financial Performance</div>
+        <div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item active">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>Base: FY2026 ETS<br/>Tax Rate: 20.76%<br/>Mode: What-If Live</div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Strategic Scenario Analysis &amp; Executive What-If Simulator</div>
+        <div class="page-sub">FY2026 Best / Base / Worst Case P&amp;L Comparison, Live Lever Simulation &amp; 1% Tornado Sensitivity · USD</div>
+      </div>
+      <span class="badge warn">Simulated Scenario — Not Historical Actuals</span>
+    </header>
+
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card teal"><div class="kpi-label">Simulated FY26 Revenue</div><div class="kpi-val" id="sim-rev">$265.78M</div><div class="kpi-meta"><span class="badge neu" id="sim-rev-d">vs Base $0.00M</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Simulated Gross Margin</div><div class="kpi-val" id="sim-gm">49.6%</div><div class="kpi-meta"><span class="badge neu" id="sim-gm-d">Base 49.6% (0 bps)</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Simulated FY26 EBIT</div><div class="kpi-val" id="sim-ebit">$60.86M</div><div class="kpi-meta"><span class="badge neu" id="sim-ebit-m">EBIT Margin 22.9%</span></div></div>
+      <div class="kpi-card green"><div class="kpi-label">Simulated Net Profit</div><div class="kpi-val" id="sim-np">$47.24M</div><div class="kpi-meta"><span class="badge pos" id="sim-np-d">vs Base $0.00M</span></div></div>
+    </div>
+
+    <div class="body-grid split-30-70">
+      <!-- Left 30%: 4 Interactive Power BI What-If Sliders -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Executive What-If Levers (BQ-18)</div>
+            <div class="card-sub">Drag sliders to stress-test FY2026 Base Case</div>
+          </div>
+        </div>
+        <div class="slider-panel">
+          <div class="slider-box">
+            <div class="slider-top"><span>Volume Growth Lever</span><span class="slider-val" id="lbl-vol">0.0%</span></div>
+            <input type="range" id="sl-vol" min="-15" max="15" step="0.5" value="0" />
+            <div class="slider-scale"><span>-15%</span><span>0% Base</span><span>+15%</span></div>
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>Pricing / Discount Recovery</span><span class="slider-val" id="lbl-prc">0.0%</span></div>
+            <input type="range" id="sl-prc" min="-5" max="8" step="0.5" value="0" />
+            <div class="slider-scale"><span>-5%</span><span>0% Base</span><span>+8%</span></div>
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>COGS / Supplier Inflation</span><span class="slider-val" id="lbl-cogs">0.0%</span></div>
+            <input type="range" id="sl-cogs" min="-8" max="10" step="0.5" value="0" />
+            <div class="slider-scale"><span>-8% Relief</span><span>0%</span><span>+10% Shock</span></div>
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>OpEx Optimization / Shift</span><span class="slider-val" id="lbl-opex">0.0%</span></div>
+            <input type="range" id="sl-opex" min="-10" max="10" step="0.5" value="0" />
+            <div class="slider-scale"><span>-10% Cut</span><span>0%</span><span>+10% Add</span></div>
+          </div>
+          <div style="font-size:9px;color:var(--ink-muted);line-height:1.35;">
+            <strong>Stress Test Tip (BQ-18):</strong> Set COGS <code>+5%</code> (`-$5.3M` NP) → requires <code>+2.5%</code> Pricing to fully protect Net Margin.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 70%: Scenario Comparison + P&L Table & Tornado -->
+      <div class="stack-2">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">FY2026 Strategic Scenarios vs. Custom What-If Net Profit (BQ-17)</div>
+              <div class="card-sub">$22.10M Strategic Profit Swing ($35.44M Worst ↔ $57.54M Best) · USD Millions</div>
+            </div>
+            <span class="badge neu">Best / Base / Worst + Live</span>
+          </div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">FY2025 Actual (Ref)</div><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--series-4);"></div></div><div class="bar-val">$39.49M (16.2%)</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY26 Worst Case</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--neg-graphic);"></div></div><div class="bar-val txt-neg">$35.44M (14.3%)</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY26 Base Case</div><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--navy-primary);"></div></div><div class="bar-val">$47.24M (17.8%)</div></div>
+            <div class="bar-row"><div class="bar-lbl">FY26 Best Case</div><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--pos-graphic);"></div></div><div class="bar-val txt-pos">$57.54M (20.5%)</div></div>
+            <div class="bar-row"><div class="bar-lbl" style="color:var(--teal-text);">Custom What-If ★</div><div class="bar-track"><div class="bar-fill" id="bar-sim" style="width:73%;background:var(--teal-accent);"></div></div><div class="bar-val" id="bar-sim-lbl" style="color:var(--teal-text);">$47.24M (17.8%)</div></div>
+          </div>
+        </div>
+
+        <div class="body-grid split-50-50" style="margin-bottom:0;">
+          <div class="card">
+            <div class="card-hdr"><div><div class="card-title">Scenario P&amp;L Matrix (BQ-17)</div><div class="card-sub">FY2026 Consolidated ($M)</div></div></div>
+            <table class="fin">
+              <thead><tr><th>Metric</th><th class="num">Worst</th><th class="num">Base</th><th class="num">Best</th></tr></thead>
+              <tbody>
+                <tr><td>Revenue</td><td class="num">$248.5M</td><td class="num">$265.8M</td><td class="num">$280.9M</td></tr>
+                <tr><td>Gross Profit</td><td class="num">$119.6M</td><td class="num">$131.9M</td><td class="num">$144.5M</td></tr>
+                <tr><td>Gross Margin</td><td class="num">48.1%</td><td class="num">49.6%</td><td class="num txt-pos">51.4%</td></tr>
+                <tr><td>OpEx</td><td class="num">$72.5M</td><td class="num">$71.1M</td><td class="num">$69.6M</td></tr>
+                <tr><td>EBIT</td><td class="num">$47.1M</td><td class="num">$60.9M</td><td class="num txt-pos">$74.9M</td></tr>
+                <tr class="grand"><td>Net Profit</td><td class="num">$35.4M</td><td class="num">$47.2M</td><td class="num">$57.5M</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr"><div><div class="card-title">1% Lever Tornado Sensitivity (BQ-19)</div><div class="card-sub">After-Tax Net Profit Impact per 1% Improvement</div></div></div>
+            <div class="bar-list">
+              <div class="bar-row"><div class="bar-lbl">#1 Pricing (+1%)</div><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--teal-accent);"></div></div><div class="bar-val txt-pos">+$2.11M</div></div>
+              <div class="bar-row"><div class="bar-lbl">#2 COGS (-1%)</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--navy-primary);"></div></div><div class="bar-val">+$1.06M</div></div>
+              <div class="bar-row"><div class="bar-lbl">#3 Volume (+1%)</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--series-3);"></div></div><div class="bar-val">+$1.05M</div></div>
+              <div class="bar-row"><div class="bar-lbl">#4 OpEx (-1%)</div><div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--series-4);"></div></div><div class="bar-val">+$0.56M</div></div>
+            </div>
+            <div style="margin-top:4px;font-size:9px;color:var(--ink-secondary);">
+              <strong>Pricing is 2.0× Volume &amp; 3.8× OpEx</strong> — prioritizes FR/UK discount recovery (`INS-03`).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated Strategic Scenarios (seed=42, Non-Actual Stress Models) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 5A · RECOMMENDED</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 5B: TOP CONTROL RIBBON + FULL-WIDTH MATRIX                       -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-5b">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div><div class="nav-item">Financial Performance</div><div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div><div class="nav-item active">Strategic Scenarios</div><div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>Top Ribbon Mode</div>
+  </aside>
+  <main class="workspace">
+    <header class="top-header">
+      <div><div class="page-title">Strategic Scenarios — Top Lever Ribbon &amp; 5-Column P&amp;L Matrix</div><div class="page-sub">Horizontal Executive What-If Controls Above Full-Width Scenario Matrix · USD</div></div>
+      <span class="badge warn">Simulated Scenario</span>
+    </header>
+    <div class="ribbon-4">
+      <div class="slider-box"><div class="slider-top"><span>Volume</span><span class="slider-val">0.0%</span></div><input type="range" value="0" min="-15" max="15" disabled/></div>
+      <div class="slider-box"><div class="slider-top"><span>Pricing</span><span class="slider-val">+1.5%</span></div><input type="range" value="1.5" min="-5" max="8" disabled/></div>
+      <div class="slider-box"><div class="slider-top"><span>COGS</span><span class="slider-val">-1.0%</span></div><input type="range" value="-1" min="-8" max="10" disabled/></div>
+      <div class="slider-box"><div class="slider-top"><span>OpEx</span><span class="slider-val">-2.0%</span></div><input type="range" value="-2" min="-10" max="10" disabled/></div>
+    </div>
+    <div class="body-grid rows-2">
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card"><div class="card-hdr"><div><div class="card-title">FY2026 Net Profit by Scenario (BQ-17)</div><div class="card-sub">Worst $35.4M · Base $47.2M · Best $57.5M</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Worst Case</div><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--neg-graphic);"></div></div><div class="bar-val">$35.44M</div></div>
+            <div class="bar-row"><div class="bar-lbl">Base Case</div><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--navy-primary);"></div></div><div class="bar-val">$47.24M</div></div>
+            <div class="bar-row"><div class="bar-lbl">Best Case</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--pos-graphic);"></div></div><div class="bar-val">$57.54M</div></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">1% Lever Tornado Sensitivity (BQ-19)</div><div class="card-sub">Net Profit Lift per +1% Improvement</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Pricing (+1%)</div><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--teal-accent);"></div></div><div class="bar-val txt-pos">+$2.11M</div></div>
+            <div class="bar-row"><div class="bar-lbl">COGS (-1%)</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--navy-primary);"></div></div><div class="bar-val">+$1.06M</div></div>
+            <div class="bar-row"><div class="bar-lbl">Volume (+1%)</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--series-3);"></div></div><div class="bar-val">+$1.05M</div></div>
+            <div class="bar-row"><div class="bar-lbl">OpEx (-1%)</div><div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--series-4);"></div></div><div class="bar-val">+$0.56M</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div><div class="card-title">Full 5-Column Consolidated P&amp;L Scenario Matrix (BQ-17)</div><div class="card-sub">FY2025 Actual vs. FY2026 Worst / Base / Best &amp; Example Recovery Mix (+1.5% Price, -1% COGS, -2% OpEx)</div></div></div>
+        <table class="fin">
+          <thead><tr><th>P&amp;L Metric</th><th class="num">FY25 Actual</th><th class="num">FY26 Worst</th><th class="num">FY26 Base</th><th class="num">FY26 Best</th><th class="num">Recovery Sim</th></tr></thead>
+          <tbody>
+            <tr><td>Total Revenue</td><td class="num">$243.84M</td><td class="num">$248.50M</td><td class="num">$265.78M</td><td class="num">$280.90M</td><td class="num">$269.77M</td></tr>
+            <tr><td>Gross Profit (GM %)</td><td class="num">$118.03M (48.4%)</td><td class="num">$119.61M (48.1%)</td><td class="num">$131.91M (49.6%)</td><td class="num">$144.49M (51.4%)</td><td class="num">$137.24M (50.9%)</td></tr>
+            <tr><td>Operating Expenses</td><td class="num">$66.11M</td><td class="num">$72.48M</td><td class="num">$71.05M</td><td class="num">$69.63M</td><td class="num">$69.63M</td></tr>
+            <tr><td>Operating Profit (EBIT)</td><td class="num">$51.91M</td><td class="num">$47.13M</td><td class="num">$60.86M</td><td class="num">$74.86M</td><td class="num">$67.61M</td></tr>
+            <tr class="grand"><td>Net Profit (Margin %)</td><td class="num">$39.49M (16.2%)</td><td class="num">$35.44M (14.3%)</td><td class="num">$47.24M (17.8%)</td><td class="num">$57.54M (20.5%)</td><td class="num">$52.59M (19.5%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="disclosure-bar"><span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated Strategic Scenarios (seed=42) · USD</span><span class="opt-tag">ALTERNATIVE 5B · TOP RIBBON</span></footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 5C: STRESS-TEST BRIDGE & RISK CORRIDOR                           -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-5c">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box"><div class="brand-title">FINSIGHT</div><div class="brand-sub">NEXORA GLOBAL · BI Suite</div></div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div><div class="nav-item">Financial Performance</div><div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div><div class="nav-item active">Strategic Scenarios</div><div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer"><strong>NEXORA GLOBAL</strong>Stress Bridge Mode</div>
+  </aside>
+  <main class="workspace">
+    <header class="top-header">
+      <div><div class="page-title">Stress-Test Profit Bridge &amp; Scenario Risk Corridor</div><div class="page-sub">Attribution Walk from Base Net Profit ($47.24M) to Stressed Outcome · USD</div></div>
+      <span class="badge warn">Simulated Scenario</span>
+    </header>
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card"><div class="kpi-label">FY26 Base Net Profit</div><div class="kpi-val">$47.24M</div><div class="kpi-meta"><span class="badge neu">17.8% Margin</span></div></div>
+      <div class="kpi-card neg" style="border-top-color:var(--neg-graphic);"><div class="kpi-label">COGS +5% Shock Impact</div><div class="kpi-val">-$5.30M</div><div class="kpi-meta"><span class="badge neg">Margin -200 bps</span></div></div>
+      <div class="kpi-card teal"><div class="kpi-label">Required Pricing Offset</div><div class="kpi-val">+2.5%</div><div class="kpi-meta"><span class="badge pos">+$5.27M Recovery</span></div></div>
+      <div class="kpi-card green"><div class="kpi-label">Best-to-Worst Spread</div><div class="kpi-val">$22.10M</div><div class="kpi-meta"><span class="badge neu">624 bps Swing</span></div></div>
+    </div>
+    <div class="body-grid rows-2">
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Stress-Test Example: +5% COGS Shock Offset by Pricing (BQ-18)</div><div class="card-sub">Interactive 2×2 Parameter Grid</div></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+            <div class="slider-box"><div class="slider-top"><span>Volume</span><span class="slider-val">0.0%</span></div><input type="range" value="0" min="-15" max="15" disabled/></div>
+            <div class="slider-box"><div class="slider-top"><span>Pricing</span><span class="slider-val">+2.5%</span></div><input type="range" value="2.5" min="-5" max="8" disabled/></div>
+            <div class="slider-box"><div class="slider-top"><span>COGS Inflation</span><span class="slider-val">+5.0%</span></div><input type="range" value="5" min="-8" max="10" disabled/></div>
+            <div class="slider-box"><div class="slider-top"><span>OpEx Shift</span><span class="slider-val">0.0%</span></div><input type="range" value="0" min="-10" max="10" disabled/></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Base-to-Simulated Net Profit Attribution Bridge (BQ-18)</div><div class="card-sub">USD Millions (After 20.76% Tax)</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">FY26 Base Net Profit</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--navy-primary);"></div></div><div class="bar-val">$47.24M</div></div>
+            <div class="bar-row"><div class="bar-lbl">COGS +5.0% Shock</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--neg-graphic);"></div></div><div class="bar-val txt-neg">-$5.30M</div></div>
+            <div class="bar-row"><div class="bar-lbl">Pricing +2.5% Offset</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--pos-graphic);"></div></div><div class="bar-val txt-pos">+$5.27M</div></div>
+            <div class="bar-row"><div class="bar-lbl">Simulated Net Profit</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--teal-accent);"></div></div><div class="bar-val">$47.21M</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card"><div class="card-hdr"><div><div class="card-title">FY2026 Risk Corridor Summary (BQ-17)</div><div class="card-sub">Annualized Best / Base / Worst Outcomes</div></div></div>
+          <table class="fin"><thead><tr><th>Scenario</th><th class="num">Revenue</th><th class="num">EBIT</th><th class="num">Net Profit</th><th class="num">NM %</th></tr></thead>
+          <tbody><tr><td>FY26 Worst Case</td><td class="num">$248.50M</td><td class="num">$47.13M</td><td class="num txt-neg">$35.44M</td><td class="num">14.3%</td></tr><tr class="subtotal"><td>FY26 Base Case</td><td class="num">$265.78M</td><td class="num">$60.86M</td><td class="num">$47.24M</td><td class="num">17.8%</td></tr><tr class="highlight"><td>FY26 Best Case</td><td class="num">$280.90M</td><td class="num">$74.86M</td><td class="num txt-pos">$57.54M</td><td class="num">20.5%</td></tr></tbody></table>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Lever Efficiency Ranking (BQ-19)</div><div class="card-sub">Net Profit Impact per 1% Improvement</div></div></div>
+          <table class="fin"><thead><tr><th>Rank &amp; Lever</th><th class="num">EBIT Impact</th><th class="num">Net Profit</th><th class="num">vs OpEx</th></tr></thead>
+          <tbody><tr class="highlight"><td>#1 Pricing (+1%)</td><td class="num">+$2.66M</td><td class="num txt-pos">+$2.11M</td><td class="num">3.77×</td></tr><tr><td>#2 COGS (-1%)</td><td class="num">+$1.34M</td><td class="num">+$1.06M</td><td class="num">1.89×</td></tr><tr><td>#3 Volume (+1%)</td><td class="num">+$1.32M</td><td class="num">+$1.05M</td><td class="num">1.88×</td></tr><tr><td>#4 OpEx (-1%)</td><td class="num">+$0.71M</td><td class="num">+$0.56M</td><td class="num">1.00×</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    <footer class="disclosure-bar"><span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated Strategic Scenarios (seed=42) · USD</span><span class="opt-tag">ALTERNATIVE 5C · STRESS BRIDGE</span></footer>
+  </main>
+</section>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.canvas-wrap').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+
+  // Live Interactive What-If Math for Alternative 5A (Exact Tie-Out to FY2026 Base Case)
+  const BASE = { rev: 265.783, cogs: 133.875, opex: 71.050, ebit: 60.858, taxRate: 0.2076, np: 47.241 };
+  function fmtSignedM(v) {
+    return (v >= 0 ? '+$' : '-$') + Math.abs(v).toFixed(2) + 'M';
+  }
+  function updateSim() {
+    const vol = parseFloat(document.getElementById('sl-vol').value) / 100;
+    const prc = parseFloat(document.getElementById('sl-prc').value) / 100;
+    const cg  = parseFloat(document.getElementById('sl-cogs').value) / 100;
+    const ox  = parseFloat(document.getElementById('sl-opex').value) / 100;
+
+    document.getElementById('lbl-vol').textContent  = (vol >= 0 ? '+' : '') + (vol*100).toFixed(1) + '%';
+    document.getElementById('lbl-prc').textContent  = (prc >= 0 ? '+' : '') + (prc*100).toFixed(1) + '%';
+    document.getElementById('lbl-cogs').textContent = (cg >= 0 ? '+' : '') + (cg*100).toFixed(1) + '%';
+    document.getElementById('lbl-opex').textContent = (ox >= 0 ? '+' : '') + (ox*100).toFixed(1) + '%';
+
+    const simRev  = BASE.rev * (1 + vol) * (1 + prc);
+    const simCogs = BASE.cogs * (1 + vol) * (1 + cg);
+    const simGp   = simRev - simCogs;
+    const simGm   = simGp / simRev * 100;
+    const simOpex = BASE.opex * (1 + ox);
+    const simEbit = simGp - simOpex;
+    const simNp   = BASE.np + (simEbit - BASE.ebit) * (1 - BASE.taxRate);
+    const simNm   = simNp / simRev * 100;
+
+    const dRev = simRev - BASE.rev;
+    const dNp  = simNp - BASE.np;
+    const dGmBps = Math.round((simGm - 49.63) * 100);
+
+    document.getElementById('sim-rev').textContent  = '$' + simRev.toFixed(2) + 'M';
+    document.getElementById('sim-rev-d').textContent = 'vs Base ' + fmtSignedM(dRev);
+    document.getElementById('sim-gm').textContent   = simGm.toFixed(1) + '%';
+    document.getElementById('sim-gm-d').textContent = 'Base 49.6% (' + (dGmBps >= 0 ? '+' : '') + dGmBps + ' bps)';
+    document.getElementById('sim-ebit').textContent = '$' + simEbit.toFixed(2) + 'M';
+    document.getElementById('sim-ebit-m').textContent = 'EBIT Margin ' + (simEbit/simRev*100).toFixed(1) + '%';
+    document.getElementById('sim-np').textContent   = '$' + simNp.toFixed(2) + 'M';
+    const npBadge = document.getElementById('sim-np-d');
+    npBadge.textContent = 'vs Base ' + fmtSignedM(dNp);
+    npBadge.className = 'badge ' + (dNp >= -0.005 ? 'pos' : 'neg');
+
+    const wPct = Math.max(10, Math.min(98, simNp / 65 * 100));
+    document.getElementById('bar-sim').style.width = wPct.toFixed(1) + '%';
+    document.getElementById('bar-sim-lbl').textContent = '$' + simNp.toFixed(2) + 'M (' + simNm.toFixed(1) + '%)';
+  }
+  ['sl-vol','sl-prc','sl-cogs','sl-opex'].forEach(id => document.getElementById(id).addEventListener('input', updateSim));
+</script>
+</body>
+</html>

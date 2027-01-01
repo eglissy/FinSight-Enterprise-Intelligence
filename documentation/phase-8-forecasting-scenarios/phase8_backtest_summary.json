@@ -1,0 +1,410 @@
+{
+  "seed": 42,
+  "historical_months": 48,
+  "holdout_split": "Train FY2022-FY2024 (36M) -> Test FY2025 (12M)",
+  "fact_forecast_rows": 6912,
+  "holdout_rows": 1728,
+  "forward_fy2026_rows": 5184,
+  "effective_tax_rate_pct": 20.76,
+  "reconciliation_diff_usd": 0.0,
+  "consolidated_backtest": {
+    "Seasonal Naive (Drift)": {
+      "revenue": {
+        "wape_pct": 2.762,
+        "mape_pct": 2.789,
+        "rmse_usd": 650541.78,
+        "bias_pct": -1.169
+      },
+      "cogs": {
+        "wape_pct": 3.434,
+        "mape_pct": 3.423,
+        "rmse_usd": 421614.77,
+        "bias_pct": -0.49
+      },
+      "opex": {
+        "wape_pct": 1.854,
+        "mape_pct": 1.855,
+        "rmse_usd": 127572.7,
+        "bias_pct": 0.34
+      },
+      "net_profit": {
+        "wape_pct": 8.285,
+        "mape_pct": 8.569,
+        "rmse_usd": 314832.09,
+        "bias_pct": -6.579
+      }
+    },
+    "Holt-Winters Multiplicative ETS": {
+      "revenue": {
+        "wape_pct": 3.05,
+        "mape_pct": 3.131,
+        "rmse_usd": 690355.08,
+        "bias_pct": -2.57
+      },
+      "cogs": {
+        "wape_pct": 2.848,
+        "mape_pct": 2.889,
+        "rmse_usd": 330975.58,
+        "bias_pct": -2.029
+      },
+      "opex": {
+        "wape_pct": 1.82,
+        "mape_pct": 1.83,
+        "rmse_usd": 115507.76,
+        "bias_pct": -1.287
+      },
+      "net_profit": {
+        "wape_pct": 7.183,
+        "mape_pct": 7.689,
+        "rmse_usd": 294930.96,
+        "bias_pct": -6.667
+      }
+    },
+    "Damped-Trend Multiplicative ETS": {
+      "revenue": {
+        "wape_pct": 3.713,
+        "mape_pct": 3.831,
+        "rmse_usd": 822787.7,
+        "bias_pct": -3.495
+      },
+      "cogs": {
+        "wape_pct": 3.012,
+        "mape_pct": 3.07,
+        "rmse_usd": 350775.8,
+        "bias_pct": -2.525
+      },
+      "opex": {
+        "wape_pct": 2.489,
+        "mape_pct": 2.505,
+        "rmse_usd": 157152.75,
+        "bias_pct": -2.354
+      },
+      "net_profit": {
+        "wape_pct": 8.076,
+        "mape_pct": 8.65,
+        "rmse_usd": 327420.83,
+        "bias_pct": -8.065
+      }
+    },
+    "Champion Blended ETS (Per-Account Winner)": {
+      "revenue": {
+        "wape_pct": 2.534,
+        "mape_pct": 2.59,
+        "rmse_usd": 580748.45,
+        "bias_pct": -1.679
+      },
+      "cogs": {
+        "wape_pct": 2.436,
+        "mape_pct": 2.458,
+        "rmse_usd": 295134.68,
+        "bias_pct": -1.635
+      },
+      "opex": {
+        "wape_pct": 1.589,
+        "mape_pct": 1.594,
+        "rmse_usd": 108259.82,
+        "bias_pct": 0.019
+      },
+      "net_profit": {
+        "wape_pct": 6.81,
+        "mape_pct": 7.317,
+        "rmse_usd": 256485.61,
+        "bias_pct": -4.702
+      }
+    }
+  },
+  "fy2026_scenarios": [
+    {
+      "scenario": "FY2025 Actual",
+      "revenue_usd": 243839379.9,
+      "cogs_usd": 125813238.57,
+      "gross_profit_usd": 118026141.33,
+      "gross_margin_pct": 48.4,
+      "opex_usd": 66113816.88,
+      "opex_ratio_pct": 27.11,
+      "ebit_usd": 51912324.45,
+      "ebit_margin_pct": 21.29,
+      "non_op_tax_usd": 12422409.01,
+      "net_profit_usd": 39489915.44,
+      "net_margin_pct": 16.2
+    },
+    {
+      "scenario": "FY2026 Worst Case",
+      "revenue_usd": 248501131.6,
+      "cogs_usd": 128890450.77,
+      "gross_profit_usd": 119610680.83,
+      "gross_margin_pct": 48.13,
+      "opex_usd": 72475721.63,
+      "opex_ratio_pct": 29.17,
+      "ebit_usd": 47134959.2,
+      "ebit_margin_pct": 18.97,
+      "non_op_tax_usd": 11693487.68,
+      "net_profit_usd": 35441471.52,
+      "net_margin_pct": 14.26
+    },
+    {
+      "scenario": "FY2026 Base Case",
+      "revenue_usd": 265783073.5,
+      "cogs_usd": 133871162.14,
+      "gross_profit_usd": 131911911.36,
+      "gross_margin_pct": 49.63,
+      "opex_usd": 71054629.07,
+      "opex_ratio_pct": 26.73,
+      "ebit_usd": 60857282.29,
+      "ebit_margin_pct": 22.9,
+      "non_op_tax_usd": 13621298.76,
+      "net_profit_usd": 47235983.53,
+      "net_margin_pct": 17.77
+    },
+    {
+      "scenario": "FY2026 Best Case",
+      "revenue_usd": 280900739.57,
+      "cogs_usd": 136411193.39,
+      "gross_profit_usd": 144489546.18,
+      "gross_margin_pct": 51.44,
+      "opex_usd": 69633536.51,
+      "opex_ratio_pct": 24.79,
+      "ebit_usd": 74856009.67,
+      "ebit_margin_pct": 26.65,
+      "non_op_tax_usd": 17320794.88,
+      "net_profit_usd": 57535214.79,
+      "net_margin_pct": 20.48
+    }
+  ],
+  "account_backtest": [
+    {
+      "account_key": 1,
+      "account_code": "4000",
+      "account_name": "Hardware & Devices Revenue",
+      "statement_section": "Revenue",
+      "winning_model": "Holt-Winters Multiplicative ETS",
+      "naive_wape_pct": 4.293,
+      "hw_wape_pct": 3.558,
+      "damped_wape_pct": 3.713,
+      "winning_wape_pct": 3.558,
+      "winning_mape_pct": 3.509,
+      "winning_bias_pct": -2.191
+    },
+    {
+      "account_key": 2,
+      "account_code": "4100",
+      "account_name": "Enterprise Software & Cloud Revenue",
+      "statement_section": "Revenue",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 4.644,
+      "hw_wape_pct": 5.37,
+      "damped_wape_pct": 6.797,
+      "winning_wape_pct": 4.644,
+      "winning_mape_pct": 4.71,
+      "winning_bias_pct": -1.533
+    },
+    {
+      "account_key": 3,
+      "account_code": "4200",
+      "account_name": "Aftermarket Parts & Services Revenue",
+      "statement_section": "Revenue",
+      "winning_model": "Holt-Winters Multiplicative ETS",
+      "naive_wape_pct": 4.877,
+      "hw_wape_pct": 3.017,
+      "damped_wape_pct": 3.129,
+      "winning_wape_pct": 3.017,
+      "winning_mape_pct": 3.058,
+      "winning_bias_pct": -0.805
+    },
+    {
+      "account_key": 4,
+      "account_code": "5000",
+      "account_name": "Hardware Cost of Goods Sold",
+      "statement_section": "COGS",
+      "winning_model": "Damped-Trend Multiplicative ETS",
+      "naive_wape_pct": 4.452,
+      "hw_wape_pct": 3.689,
+      "damped_wape_pct": 3.58,
+      "winning_wape_pct": 3.58,
+      "winning_mape_pct": 3.535,
+      "winning_bias_pct": -2.336
+    },
+    {
+      "account_key": 5,
+      "account_code": "5100",
+      "account_name": "Cloud Hosting & Delivery COGS",
+      "statement_section": "COGS",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 4.361,
+      "hw_wape_pct": 5.139,
+      "damped_wape_pct": 6.721,
+      "winning_wape_pct": 4.361,
+      "winning_mape_pct": 4.424,
+      "winning_bias_pct": -1.291
+    },
+    {
+      "account_key": 6,
+      "account_code": "5200",
+      "account_name": "Parts & Field Service COGS",
+      "statement_section": "COGS",
+      "winning_model": "Holt-Winters Multiplicative ETS",
+      "naive_wape_pct": 4.869,
+      "hw_wape_pct": 3.113,
+      "damped_wape_pct": 3.177,
+      "winning_wape_pct": 3.113,
+      "winning_mape_pct": 3.132,
+      "winning_bias_pct": -0.065
+    },
+    {
+      "account_key": 7,
+      "account_code": "6100",
+      "account_name": "Sales & Commercial Payroll",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 3.216,
+      "hw_wape_pct": 3.332,
+      "damped_wape_pct": 3.691,
+      "winning_wape_pct": 3.216,
+      "winning_mape_pct": 3.345,
+      "winning_bias_pct": 0.763
+    },
+    {
+      "account_key": 8,
+      "account_code": "6150",
+      "account_name": "Sales Commissions & Travel",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 3.354,
+      "hw_wape_pct": 3.544,
+      "damped_wape_pct": 3.823,
+      "winning_wape_pct": 3.354,
+      "winning_mape_pct": 3.239,
+      "winning_bias_pct": 0.181
+    },
+    {
+      "account_key": 9,
+      "account_code": "6200",
+      "account_name": "Marketing Campaigns & Demand Gen",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Holt-Winters Multiplicative ETS",
+      "naive_wape_pct": 4.004,
+      "hw_wape_pct": 3.7,
+      "damped_wape_pct": 3.942,
+      "winning_wape_pct": 3.7,
+      "winning_mape_pct": 3.766,
+      "winning_bias_pct": -2.695
+    },
+    {
+      "account_key": 10,
+      "account_code": "6300",
+      "account_name": "R&D Engineering & Product Dev",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 0.905,
+      "hw_wape_pct": 1.425,
+      "damped_wape_pct": 2.308,
+      "winning_wape_pct": 0.905,
+      "winning_mape_pct": 0.902,
+      "winning_bias_pct": -0.018
+    },
+    {
+      "account_key": 11,
+      "account_code": "6350",
+      "account_name": "R&D Cloud & Testing Lab",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 1.728,
+      "hw_wape_pct": 2.812,
+      "damped_wape_pct": 4.023,
+      "winning_wape_pct": 1.728,
+      "winning_mape_pct": 1.714,
+      "winning_bias_pct": -0.207
+    },
+    {
+      "account_key": 12,
+      "account_code": "6400",
+      "account_name": "Supply Chain & Logistics Ops",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Damped-Trend Multiplicative ETS",
+      "naive_wape_pct": 7.651,
+      "hw_wape_pct": 5.557,
+      "damped_wape_pct": 4.952,
+      "winning_wape_pct": 4.952,
+      "winning_mape_pct": 4.921,
+      "winning_bias_pct": 2.39
+    },
+    {
+      "account_key": 13,
+      "account_code": "6450",
+      "account_name": "Facilities & Plant Support",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 4.55,
+      "hw_wape_pct": 4.794,
+      "damped_wape_pct": 5.467,
+      "winning_wape_pct": 4.55,
+      "winning_mape_pct": 5.585,
+      "winning_bias_pct": 1.341
+    },
+    {
+      "account_key": 14,
+      "account_code": "6500",
+      "account_name": "Finance, Audit & Legal",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 1.141,
+      "hw_wape_pct": 2.062,
+      "damped_wape_pct": 4.455,
+      "winning_wape_pct": 1.141,
+      "winning_mape_pct": 1.137,
+      "winning_bias_pct": -0.846
+    },
+    {
+      "account_key": 15,
+      "account_code": "6600",
+      "account_name": "HR, Talent & Corporate G&A",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 1.757,
+      "hw_wape_pct": 3.387,
+      "damped_wape_pct": 4.082,
+      "winning_wape_pct": 1.757,
+      "winning_mape_pct": 1.76,
+      "winning_bias_pct": -1.477
+    },
+    {
+      "account_key": 16,
+      "account_code": "6650",
+      "account_name": "Corporate IT & Enterprise Systems",
+      "statement_section": "Operating Expenses",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 1.102,
+      "hw_wape_pct": 1.282,
+      "damped_wape_pct": 6.208,
+      "winning_wape_pct": 1.102,
+      "winning_mape_pct": 1.103,
+      "winning_bias_pct": 0.282
+    },
+    {
+      "account_key": 17,
+      "account_code": "7100",
+      "account_name": "Net Interest Expense",
+      "statement_section": "Non-Operating & Tax",
+      "winning_model": "Seasonal Naive (Drift)",
+      "naive_wape_pct": 1.023,
+      "hw_wape_pct": 2.508,
+      "damped_wape_pct": 3.372,
+      "winning_wape_pct": 1.023,
+      "winning_mape_pct": 1.022,
+      "winning_bias_pct": -0.722
+    },
+    {
+      "account_key": 18,
+      "account_code": "7200",
+      "account_name": "Corporate Income Tax Expense",
+      "statement_section": "Non-Operating & Tax",
+      "winning_model": "Holt-Winters Multiplicative ETS",
+      "naive_wape_pct": 6.46,
+      "hw_wape_pct": 5.642,
+      "damped_wape_pct": 6.227,
+      "winning_wape_pct": 5.642,
+      "winning_mape_pct": 5.646,
+      "winning_bias_pct": -1.731
+    }
+  ]
+}

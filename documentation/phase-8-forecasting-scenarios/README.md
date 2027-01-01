@@ -1,0 +1,20 @@
+# Phase 8: Financial Forecasting & Strategic Scenario Analysis
+
+**Status**: Part 1 Complete (Python Forecasting Engine, Holdout Backtesting, SQL Loader & 3-Option Design Review Ready)  
+**Modules Covered**: Module 4 (`Financial Forecasting`) & Module 5 (`Strategic Scenario Analysis`)  
+**Business Questions Addressed**: `BQ-14` through `BQ-19`  
+**Unified Navigation Shell**: Inherits approved `ADR-015` (`188px` Left Primary Navy `#14243A` Rail + `#14B8A6` Teal active indicator + `1280 × 720` 16:9 canvas)
+
+> **Synthetic & Forecast Disclosure**: All historical actuals (`FY2022–FY2025`), holdout backtests, and forward `FY2026` forecasts pertain to **NEXORA GLOBAL Simulated / Synthetic Portfolio Data (`seed=42`)**, reconciled to `$0.00` penny precision (`6,912` rows).
+
+---
+
+## Deliverables Index
+
+| ID | Deliverable | Purpose | Status |
+| :--- | :--- | :--- | :---: |
+| `FS-P8-01` | [scripts/run_phase8_forecasting.py](../../scripts/run_phase8_forecasting.py) | Deterministic Python ETS engine (`Seasonal Naive`, `Holt-Winters Multiplicative`, `Damped ETS`), FY2025 unseen holdout backtest & FY2026 scenarios | Completed & Validated (`$0.00` diff) |
+| `FS-P8-02` | [sql/07_load_fact_forecast.sql](../../sql/07_load_fact_forecast.sql) · [07b_promote_forecast.sql](../../sql/07b_promote_forecast.sql) · [load_phase8_forecast_postgres.ps1](../../scripts/load_phase8_forecast_postgres.ps1) | PostgreSQL `dw.fact_forecast` bulk loader, 2 analytical mart views & 4-gate `$0.00` SQL QA | Ready to Execute on PostgreSQL |
+| `FS-P8-03` | [documentation/forecasting-methodology.md](../forecasting-methodology.md) | Full methodology, 48-month limitations, holdout accuracy table, seasonal indices & Tornado sensitivity math | Completed |
+| `FS-P8-04` | [01-phase8-design-review.md](./01-phase8-design-review.md) & [phase8-design-alternatives.html](./phase8-design-alternatives.html) | Mandatory 3-alternatives design review & browser-verified wireframes for Modules 4 & 5 | Ready for Approval |
+| `FS-P8-05` | Native Power BI PBIP Pages (`Financial Forecasting` & `Strategic Scenarios` + What-If Sliders) | Implemented in `powerbi/FinSight_Enterprise_Intelligence.pbip` after design selection | Pending Approval |
