@@ -1,0 +1,51 @@
+{
+  "data_classification": "SIMULATED_SYNTHETIC_PORTFOLIO_DATA_BENCHMARK_CALIBRATED",
+  "total_remediation_actions_logged": 1177,
+  "remediation_by_category": {
+    "Duplicate Record": 232,
+    "Inconsistent Format": 725,
+    "Invalid Business Relationship": 128,
+    "Missing Value": 92
+  },
+  "fact_sales": {
+    "raw_rows": 150220,
+    "duplicate_rows_quarantined": 220,
+    "invalid_rows_quarantined": 120,
+    "clean_staging_rows": 149880,
+    "row_reconciliation_diff": 0,
+    "raw_net_revenue_usd": 849824254.43,
+    "duplicate_net_revenue_usd": 1324257.48,
+    "invalid_net_revenue_usd": 554453.34,
+    "clean_net_revenue_usd": 847945543.61,
+    "raw_cogs_usd": 439865622.18,
+    "duplicate_cogs_usd": 686560.64,
+    "invalid_cogs_usd": 292147.47,
+    "clean_cogs_usd": 438886914.07,
+    "raw_gross_sales_usd": 910196304.11,
+    "clean_gross_sales_usd": 908185955.55,
+    "raw_discount_usd": 60372049.68,
+    "clean_discount_usd": 60240411.94
+  },
+  "fact_expenses": {
+    "raw_rows": 4620,
+    "duplicate_rows_quarantined": 12,
+    "invalid_rows_quarantined": 8,
+    "clean_staging_rows": 4600,
+    "row_reconciliation_diff": 0,
+    "raw_expense_usd": 276460679.49,
+    "duplicate_expense_usd": 505610.72,
+    "invalid_expense_usd": 662517.01,
+    "clean_expense_usd": 275292551.76
+  },
+  "fact_budget": {
+    "raw_rows": 6912,
+    "duplicate_rows_quarantined": 0,
+    "invalid_rows_quarantined": 0,
+    "clean_staging_rows": 6912,
+    "row_reconciliation_diff": 0,
+    "raw_budget_usd": 1552846288.99,
+    "duplicate_budget_usd": 0.0,
+    "invalid_budget_usd": 0.0,
+    "clean_budget_usd": 1552846288.99
+  }
+}

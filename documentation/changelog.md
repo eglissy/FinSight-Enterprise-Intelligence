@@ -7,6 +7,18 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 3: Data Cleaning, Six-Dimension Audit & Excel Reconciliation Passed
+- **What Was Done**:
+  - Built `scripts/audit_raw_data_quality.py`, `scripts/clean_and_stage_data.py`, and `scripts/validate_phase3_cleaning.py`.
+  - Audited all 12 raw files independently across Completeness, Uniqueness, Validity, Accuracy, Consistency, and Integrity; cleaned into `data/02_staging/` with explicit quarantine files in `data/02_staging/quarantine/` and row-level remediation log.
+  - Created 4-sheet institutional Excel audit workbook (`excel/FinSight_Phase3_Control_Total_Reconciliation.xlsx`) using FinSight Design System tokens and live `=` tie-out formulas.
+  - Published complete Phase 3 report in `documentation/data-quality-report.md` and `documentation/phase-3-data-cleaning/README.md`, and updated `README.md`, `CHANGELOG.md`, `project-progress.md`, `technical-decisions.md`, and `testing-and-validation.md`.
+- **Important Decisions**:
+  - Enforced quarantine-not-drop policy (`ADR-012`): `232` duplicate rows (`$1.32M` sales + `$0.51M` expenses) and `128` invalid/orphan rows (`$0.55M` sales + `$0.66M` expenses) isolated into `quarantine/` rather than silently deleted; missing non-critical attributes (`92` cells) imputed strictly with `"Unspecified"` (zero fabricated labels).
+- **Validation**: `QA-03` passed `5 / 5` gates (`12/12` raw SHA-256 untouched, `0` remaining staging defects, `0` row / `$0.00` USD reconciliation diff, `1,177 / 1,177` = `100.00%` Recall & Precision vs. ground truth).
+
+---
+
 ## 2027-01-01 — Phase 2 Generation, Benchmark Transparency & SHA-256 Validation Passed
 - **What Was Done**:
   - Updated `documentation/design-system.md` (added `Aptos` typography + mandatory post-build design comparison) and `.agents/rules/dashboard-design.md` (3 design alternatives for every major dashboard).

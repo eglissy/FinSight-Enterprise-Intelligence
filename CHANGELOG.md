@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 3: Six-Dimension Data Quality Audit, Cleaning Pipeline & Excel Reconciliation Complete** (`2027-01-01`):
+  - Built independent 6-dimension raw profiler (`scripts/audit_raw_data_quality.py`), reproducible cleaning & quarantine ETL (`scripts/clean_and_stage_data.py`), and post-cleaning QA + Excel builder (`scripts/validate_phase3_cleaning.py`).
+  - Proved `12 / 12` immutable `data/01_raw/` SHA-256 matches, `0` remaining defects across all 12 cleaned staging tables (`149,880` clean sales, `4,600` clean expenses, `6,912` clean budgets), `$0.00` unexplained raw-to-staging variance, and `100.00%` Recall & Precision (`1,177 / 1,177` matched against ground truth).
+  - Generated institutional FinSight-styled Excel reconciliation workbook (`excel/FinSight_Phase3_Control_Total_Reconciliation.xlsx`) with live formulas and cleaned FY2022–FY2025 P&L control totals (`$847.95M` Revenue, `48.24%` GM, `15.78%` Net Margin).
+  - Published full audit report in `documentation/data-quality-report.md` and `documentation/phase-3-data-cleaning/README.md`.
 - **Phase 2: Deterministic Raw Data Generation, Benchmark Registry & Baseline Validation** (`2027-01-01`):
   - Documented verifiable public FY2024 filings and publication dates (Schneider Electric 2024 URD, Rockwell Automation FY2024 Form 10-K, Honeywell 2024 Form 10-K) and explicit 48-month forecasting limitations in `documentation/phase-2-data-research/03-benchmark-sources-and-methodology.md` and `02-final-data-design-specification.md`.
   - Built deterministic generator (`scripts/generate_nexora_erp_data.py`, `scripts/generator_config.json`, `seed=42`) producing immutable raw datasets (`150,220` raw sales rows, `4,620` raw expense rows, `6,912` raw budget rows, 9 dimensions), 50-row GitHub preview samples (`data/samples/`), and a separate 1,177-row Anomaly Ground-Truth Log (`data/00_ground_truth/anomaly_ground_truth_log.csv`, strictly `<1.0%` on every fact table).

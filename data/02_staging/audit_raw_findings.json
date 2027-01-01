@@ -1,0 +1,219 @@
+{
+  "audit_scope": "Independent Six-Dimension Raw Data Audit (data/01_raw/)",
+  "data_classification": "SIMULATED_SYNTHETIC_PORTFOLIO_DATA_BENCHMARK_CALIBRATED",
+  "tables_audited": {
+    "dim_account.csv": {
+      "rows": 18,
+      "columns": 8
+    },
+    "dim_business_unit.csv": {
+      "rows": 3,
+      "columns": 4
+    },
+    "dim_customer.csv": {
+      "rows": 2400,
+      "columns": 7
+    },
+    "dim_date.csv": {
+      "rows": 1826,
+      "columns": 12
+    },
+    "dim_department.csv": {
+      "rows": 6,
+      "columns": 4
+    },
+    "dim_geography.csv": {
+      "rows": 8,
+      "columns": 6
+    },
+    "dim_product.csv": {
+      "rows": 48,
+      "columns": 8
+    },
+    "dim_scenario.csv": {
+      "rows": 4,
+      "columns": 3
+    },
+    "dim_supplier.csv": {
+      "rows": 24,
+      "columns": 6
+    },
+    "fact_budget_raw.csv": {
+      "rows": 6912,
+      "columns": 10
+    },
+    "fact_expenses_raw.csv": {
+      "rows": 4620,
+      "columns": 8
+    },
+    "fact_sales_raw.csv": {
+      "rows": 150220,
+      "columns": 22
+    }
+  },
+  "dimension_1_completeness": {
+    "total_unexpected_missing_cells": 98,
+    "by_table": {
+      "dim_account.csv": {
+        "default_department_key": {
+          "missing_count": 6,
+          "missing_pct": 33.3333,
+          "severity": "Blocker"
+        }
+      },
+      "dim_customer.csv": {
+        "industry": {
+          "missing_count": 24,
+          "missing_pct": 1.0,
+          "severity": "Warning"
+        }
+      },
+      "fact_budget_raw.csv": {
+        "budget_version": {
+          "missing_count": 8,
+          "missing_pct": 0.1157,
+          "severity": "Warning"
+        }
+      },
+      "fact_sales_raw.csv": {
+        "order_channel": {
+          "missing_count": 60,
+          "missing_pct": 0.0399,
+          "severity": "Warning"
+        }
+      }
+    }
+  },
+  "dimension_2_uniqueness": {
+    "total_duplicate_rows": 232,
+    "by_table": {
+      "fact_sales_raw.csv": {
+        "pk_columns": [
+          "sales_key"
+        ],
+        "duplicate_row_count": 220,
+        "duplicate_pct": 0.1465,
+        "severity": "Blocker",
+        "duplicated_net_revenue_usd": 1324257.48,
+        "duplicated_cogs_usd": 686560.64
+      },
+      "fact_expenses_raw.csv": {
+        "pk_columns": [
+          "expense_key"
+        ],
+        "duplicate_row_count": 12,
+        "duplicate_pct": 0.2597,
+        "severity": "Blocker",
+        "duplicated_expense_usd": 505610.72
+      }
+    }
+  },
+  "dimension_3_validity": {
+    "non_iso_date_strings": {
+      "fact_sales_raw.csv": 320,
+      "fact_expenses_raw.csv": 0,
+      "fact_budget_raw.csv": 0,
+      "severity": "Warning"
+    },
+    "invalid_sales_status_or_quantity": {
+      "quantity_le_zero": 75,
+      "non_completed_status": 75,
+      "union_count": 75,
+      "affected_net_revenue_usd": 352997.37,
+      "severity": "Blocker"
+    },
+    "completed_row_math_max_abs_error_usd": {
+      "gross_sales": 0.0,
+      "discount_amount": 0.0,
+      "net_revenue": 0.0,
+      "cogs_amount": 0.0
+    },
+    "negative_expense_rows": 0,
+    "negative_budget_rows": 0
+  },
+  "dimension_4_accuracy_raw_control_totals": {
+    "fact_sales_raw": {
+      "row_count": 150220,
+      "gross_sales_usd": 910196304.11,
+      "discount_amount_usd": 60372049.68,
+      "net_revenue_usd": 849824254.43,
+      "cogs_amount_usd": 439865622.18
+    },
+    "fact_expenses_raw": {
+      "row_count": 4620,
+      "expense_amount_usd": 276460679.49
+    },
+    "fact_budget_raw": {
+      "row_count": 6912,
+      "budget_amount_usd": 1552846288.99
+    }
+  },
+  "dimension_5_consistency": {
+    "total_inconsistent_country_rows": 405,
+    "by_table": {
+      "fact_sales_raw.csv": {
+        "non_canonical_country_rows": 380,
+        "sample_non_canonical_values": [
+          " Australia",
+          " Canada",
+          " FRANCE ",
+          " JAPAN ",
+          " United States ",
+          "AUS",
+          "CAN",
+          "DE ",
+          "FR",
+          "GERMANY",
+          "JP",
+          "NETHERLANDS"
+        ],
+        "severity": "Warning"
+      },
+      "fact_expenses_raw.csv": {
+        "non_canonical_country_rows": 15,
+        "sample_non_canonical_values": [
+          "australia ",
+          "canada ",
+          "france",
+          "netherlands ",
+          "uk",
+          "usa"
+        ],
+        "severity": "Warning"
+      },
+      "fact_budget_raw.csv": {
+        "non_canonical_country_rows": 10,
+        "sample_non_canonical_values": [
+          " FRANCE ",
+          " JAPAN ",
+          "AUS",
+          "GERMANY",
+          "NL",
+          "UK "
+        ],
+        "severity": "Warning"
+      }
+    }
+  },
+  "dimension_6_integrity": {
+    "orphan_foreign_keys": {
+      "fact_sales_raw.customer_key": 25,
+      "fact_sales_raw.product_key": 20,
+      "fact_expenses_raw.department_key": 8
+    },
+    "total_orphan_fk_rows": 53,
+    "zero_orphan_fk_checks_passed": 11,
+    "dim_date_continuity": {
+      "min_date": "2022-01-01",
+      "max_date": "2026-12-31",
+      "actual_days": 1826,
+      "expected_days": 1826,
+      "missing_days": 0
+    },
+    "fact_month_coverage": {
+      "fact_sales_months": 48,
+      "fact_expenses_months": 48,
+      "fact_budget_months": 48
+    }
+  }
+}

@@ -15,7 +15,7 @@
 | `QA-02` | Phase 0/1 (Git & Docs Automation) | Presence of all 16 canonical docs, root `README.md`, `CHANGELOG.md`, `.gitignore`, secret scan (zero tokens/credentials), clean Git commit. | All required files verified; zero secrets staged; clean local commit verified. | **Passed (2027-01-01)** |
 | `QA-02B` | Phase 2 (Data Research) | Verification of 5 public dataset specs via live web search, public industrial-tech financial benchmarks, logical schema blueprint, zero placeholders, secret scan. | All Phase 2 deliverables verified; zero fabricated data; synthetic disclosure explicit. | **Passed (2027-01-01)** |
 | `QA-02C` | Phase 2 (Generation & Baseline QA) | `scripts/validate_phase2_generation.py`: record counts, `<1%` anomaly rates, FK integrity vs. ground truth, `$0.00` row-math errors, benchmark corridor, and dual-run SHA-256 reproducibility. | `6 / 6` validation checks passed (`OVERALL_PASSED = True`); `13 / 13` identical SHA-256 hashes. | **Passed (2027-01-01)** |
-| `QA-03` | Phase 3 (Data Quality) | Six-dimension Data Quality Audit + Raw-to-Staging row & monetary control-total tie-out. | Zero unresolved Blocker defects; 100% reconciliation. | Pending Phase 3 |
+| `QA-03` | Phase 3 (Data Quality) | Six-dimension Data Quality Audit + Raw-to-Staging row & monetary control-total tie-out + SHA-256 raw immutability + Ground-Truth Recall/Precision + Excel audit workbook. | Zero unresolved Blocker defects; `100%` reconciliation (`$0.00` diff); `100%` Recall/Precision. | **Passed (2027-01-01)** |
 | `QA-04` | Phase 4 (PostgreSQL DW) | PK/FK constraints, zero orphan keys, zero join fan-out, Staging-to-DW monetary reconciliation. | 0.00% variance across all fact control totals. | Pending Phase 4 |
 | `QA-05` | Phase 5 (Power BI Model) | Three-way reconciliation: PostgreSQL vs. Excel vs. Power BI DAX measures across totals & slicers. | 0.00% unexplained discrepancy. | Pending Phase 5 |
 | `QA-06` | Phases 6–7 (Dashboards) | Design System compliance, 3-option Executive review sign-off, direct Power BI visual/slicer/polarity verification. | Zero layout defects, WCAG AA contrast, accurate cross-filtering. | Pending Phases 6–7 |
@@ -53,3 +53,10 @@
 - Verified `150,220` raw sales rows (`150,000` clean + `220` duplicates), `4,620` raw expense rows, `6,912` raw budget rows, `48/48` consecutive monthly periods, and `1,177` ground-truth logged anomalies (`0.26%`–`0.76%` across fact tables).
 - Verified `$0.00` max error across all 4 row-level financial identities (`gross_sales`, `discount_amount`, `net_revenue`, `cogs_amount`) and `0` unexpected orphan foreign keys.
 - Verified **100% deterministic reproducibility**: dual independent runs matched on **`13 / 13` SHA-256 file checksums**. Full evidence in [04-data-quality-baseline-report.md](./phase-2-data-research/04-data-quality-baseline-report.md).
+
+### `QA-03` — Phase 3 Six-Dimension Audit, Cleaning & Reconciliation Verification (2027-01-01)
+- Executed `scripts/audit_raw_data_quality.py`, `scripts/clean_and_stage_data.py`, and `scripts/validate_phase3_cleaning.py`: **`5 / 5` QA gates passed (`PHASE3_OVERALL_PASSED = True`)**.
+- Verified **100% raw immutability**: `12 / 12` SHA-256 checksums in `data/01_raw/` matched Phase 2 bit-for-bit.
+- Verified **`0` remaining defects** across all 12 cleaned staging tables (`149,880` clean sales, `4,600` clean expenses, `6,912` clean budgets) and **`$0.00` unexplained USD variance** across Raw − Duplicates − Quarantined = Clean Staging.
+- Verified **`1,177 / 1,177` (`100.00%` Recall & `100.00%` Precision)** against `anomaly_ground_truth_log.csv` with `0` missed anomalies and `0` false positives.
+- Built and verified 4-sheet Excel audit workbook [FinSight_Phase3_Control_Total_Reconciliation.xlsx](../excel/FinSight_Phase3_Control_Total_Reconciliation.xlsx).

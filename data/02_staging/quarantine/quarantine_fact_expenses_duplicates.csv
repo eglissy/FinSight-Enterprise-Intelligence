@@ -1,0 +1,13 @@
+expense_key,date_key,expense_date_raw,geography_key,country_raw,department_key,account_key,expense_amount,quarantine_reason
+112,20220201,2022-02-01,2,Canada,3,10,39655.72,Exact Duplicate expense_key
+615,20220701,2022-07-01,4,United Kingdom,2,9,66570.0,Exact Duplicate expense_key
+831,20220901,2022-09-01,6,Netherlands,2,9,53578.35,Exact Duplicate expense_key
+1187,20230101,2023-01-01,3,Germany,5,17,20779.39,Exact Duplicate expense_key
+1323,20230201,2023-02-01,7,Japan,2,9,45407.08,Exact Duplicate expense_key
+1986,20230901,2023-09-01,6,Netherlands,4,12,42897.44,Exact Duplicate expense_key
+2026,20231001,2023-10-01,1,United States,6,16,58485.35,Exact Duplicate expense_key
+2037,20231001,2023-10-01,2,Canada,6,15,13534.88,Exact Duplicate expense_key
+2251,20231201,2023-12-01,4,United Kingdom,4,13,40429.99,Exact Duplicate expense_key
+2351,20240101,2024-01-01,4,United Kingdom,5,17,22870.23,Exact Duplicate expense_key
+3608,20250201,2025-02-01,5,France,5,14,47430.27,Exact Duplicate expense_key
+4431,20251101,2025-11-01,2,Canada,2,9,53972.02,Exact Duplicate expense_key

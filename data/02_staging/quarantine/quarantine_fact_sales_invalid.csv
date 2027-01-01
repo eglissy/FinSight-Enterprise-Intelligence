@@ -1,0 +1,121 @@
+sales_key,order_id,order_line_num,date_key,order_date_raw,customer_key,product_key,business_unit_key,supplier_key,geography_key,country_raw,account_key,order_channel,order_status,quantity,unit_price,gross_sales,discount_rate,discount_amount,net_revenue,unit_cost,cogs_amount,quarantine_reason
+933,ORD-2022-100477,1,20220105,2022-01-05,25,16,1,4,7,Japan,1,Direct Enterprise,Cancelled,0,1172.36,2344.72,0.1246,292.15,2052.57,665.74,1331.48,Cancelled or invalid quantity <= 0
+1492,ORD-2022-100770,2,20220126,2022-01-26,99999,7,1,2,1,United States,1,Partner / Reseller,Completed,7,619.15,4334.05,0.0662,286.91,4047.14,365.15,2556.05,Orphan customer_key
+2136,ORD-2022-101091,2,20220107,2022-01-07,232,40,3,18,2,Canada,3,Partner / Reseller,Cancelled,-2,1840.5,5521.5,0.0195,107.67,5413.83,920.91,2762.73,Cancelled or invalid quantity <= 0
+3846,ORD-2022-101955,2,20220220,2022-02-20,2274,9,1,5,1,United States,1,Digital Portal,Cancelled,0,1023.34,2046.68,0.0494,101.11,1945.57,570.86,1141.72,Cancelled or invalid quantity <= 0
+5253,ORD-2022-102684,1,20220309,2022-03-09,63,44,3,13,1,United States,3,Partner / Reseller,Cancelled,-2,1085.14,4340.56,0.062,269.11,4071.45,508.08,2032.32,Cancelled or invalid quantity <= 0
+6785,ORD-2022-103442,2,20220329,2022-03-29,90,9,1,5,4,United Kingdom,1,Direct Enterprise,Cancelled,0,1031.85,5159.25,0.0367,189.34,4969.91,599.59,2997.95,Cancelled or invalid quantity <= 0
+6830,ORD-2022-103462,2,20220309,2022-03-09,342,9999,1,4,1,United States,1,Partner / Reseller,Completed,2,1160.51,2321.02,0.0576,133.69,2187.33,660.29,1320.58,Orphan product_key
+6925,ORD-2022-103510,1,20220316,2022-03-16,1469,27,2,12,3,Germany,2,Partner / Reseller,Cancelled,-2,2172.62,2172.62,0.0148,32.15,2140.47,493.91,493.91,Cancelled or invalid quantity <= 0
+9214,ORD-2022-104682,1,20220427,2022-04-27,566,47,3,14,3,Germany,3,Direct Enterprise,Cancelled,0,520.12,1560.36,0.0274,42.75,1517.61,242.76,728.28,Cancelled or invalid quantity <= 0
+9426,ORD-2022-104781,1,20220425,2022-04-25,499,9999,3,13,2,Canada,3,Partner / Reseller,Completed,3,1362.57,4087.71,0.0802,327.83,3759.88,656.78,1970.34,Orphan product_key
+9868,ORD-2022-105004,2,20220516,2022-05-16,843,9999,1,2,7,Japan,1,Partner / Reseller,Completed,1,3337.72,3337.72,0.0306,102.13,3235.59,1950.12,1950.12,Orphan product_key
+10127,ORD-2022-105142,2,20220530,2022-05-30,99999,29,2,22,3,Germany,2,Direct Enterprise,Completed,3,1171.2,3513.6,0.0551,193.6,3320.0,271.54,814.62,Orphan customer_key
+10967,ORD-2022-105585,4,20220513,2022-05-13,1904,33,3,19,4,United Kingdom,3,Partner / Reseller,Cancelled,-2,167.44,502.32,0.0662,33.25,469.07,81.98,245.94,Cancelled or invalid quantity <= 0
+12857,ORD-2022-106537,1,20220616,2022-06-16,189,25,2,12,1,United States,2,Direct Enterprise,Cancelled,0,2661.7,5323.4,0.0407,216.66,5106.74,667.24,1334.48,Cancelled or invalid quantity <= 0
+13360,ORD-2022-106780,1,20220610,2022-06-10,96,9999,1,8,3,Germany,1,Partner / Reseller,Completed,8,406.77,3254.16,0.031,100.88,3153.28,253.19,2025.52,Orphan product_key
+13692,ORD-2022-106945,1,20220606,2022-06-06,1,11,1,3,5,France,1,Direct Enterprise,Cancelled,-2,1699.56,3399.12,0.0938,318.84,3080.28,936.36,1872.72,Cancelled or invalid quantity <= 0
+15272,ORD-2022-107726,1,20220704,2022-07-04,21,6,1,8,1,United States,1,Direct Enterprise,Cancelled,0,434.73,3912.57,0.0397,155.33,3757.24,265.1,2385.9,Cancelled or invalid quantity <= 0
+16188,ORD-2022-108194,1,20220706,2022-07-06,1591,12,1,4,6,Netherlands,1,Digital Portal,Cancelled,-2,1501.43,4504.29,0.0152,68.47,4435.82,904.49,2713.47,Cancelled or invalid quantity <= 0
+16514,ORD-2022-108360,1,20220718,2022-07-18,99999,33,3,19,7,Japan,3,Direct Enterprise,Completed,7,171.57,1200.99,0.0375,45.04,1155.95,83.26,582.82,Orphan customer_key
+16550,ORD-2022-108374,3,20220728,2022-07-28,7,9999,2,9,1,United States,2,Direct Enterprise,Completed,2,6317.31,12634.62,0.0933,1178.81,11455.81,1459.72,2919.44,Orphan product_key
+20252,ORD-2022-110244,2,20220922,2022-09-22,3,9999,1,1,1,United States,1,Partner / Reseller,Completed,7,720.89,5046.23,0.0294,148.36,4897.87,428.64,3000.48,Orphan product_key
+20306,ORD-2022-110276,1,20220914,2022-09-14,99999,15,1,7,2,Canada,1,Digital Portal,Completed,7,506.97,3548.79,0.1033,366.59,3182.2,304.86,2134.02,Orphan customer_key
+21036,ORD-2022-110650,1,20220919,2022-09-19,71,9,1,5,1,United States,1,Direct Enterprise,Cancelled,0,1035.72,6214.32,0.0652,405.17,5809.15,577.09,3462.54,Cancelled or invalid quantity <= 0
+22072,ORD-2022-111169,1,20220909,2022-09-09,99999,7,1,2,1,United States,1,Direct Enterprise,Completed,9,658.63,5927.67,0.0886,525.19,5402.48,385.0,3465.0,Orphan customer_key
+23341,ORD-2022-111827,1,20221012,2022-10-12,2,9999,3,15,4,United Kingdom,3,Digital Portal,Completed,7,233.06,1631.42,0.1361,222.04,1409.38,115.54,808.78,Orphan product_key
+23762,ORD-2022-112046,2,20221012,2022-10-12,72,4,1,2,1,United States,1,Direct Enterprise,Cancelled,-2,3280.41,22962.87,0.0699,1605.1,21357.77,1916.48,13415.36,Cancelled or invalid quantity <= 0
+25167,ORD-2022-112764,2,20221025,2022-10-25,99999,9,1,5,1,United States,1,Partner / Reseller,Completed,5,996.02,4980.1,0.051,253.99,4726.11,606.29,3031.45,Orphan customer_key
+26505,ORD-2022-113452,1,20221108,2022-11-08,13,1,1,1,4,United Kingdom,1,Direct Enterprise,Cancelled,0,1334.34,5337.36,0.0517,275.94,5061.42,782.67,3130.68,Cancelled or invalid quantity <= 0
+26609,ORD-2022-113508,1,20221117,2022-11-17,19,9999,1,6,4,United Kingdom,1,Direct Enterprise,Completed,6,258.78,1552.68,0.0689,106.98,1445.7,148.77,892.62,Orphan product_key
+33136,ORD-2023-116853,2,20230130,2023-01-30,518,9999,3,14,4,United Kingdom,3,Digital Portal,Completed,4,481.27,1925.08,0.0729,140.34,1784.74,239.02,956.08,Orphan product_key
+33272,ORD-2023-116924,1,20230116,2023-01-16,258,40,3,18,4,United Kingdom,3,Direct Enterprise,Cancelled,-2,1800.05,5400.15,0.0647,349.39,5050.76,915.17,2745.51,Cancelled or invalid quantity <= 0
+33322,ORD-2023-116944,1,20230126,2023-01-26,8,16,1,4,1,United States,1,Digital Portal,Cancelled,0,1095.75,4383.0,0.0793,347.57,4035.43,653.57,2614.28,Cancelled or invalid quantity <= 0
+34138,ORD-2023-117377,2,20230131,2023-01-31,1,48,3,24,5,France,3,Direct Enterprise,Cancelled,-2,1005.24,4020.96,0.1101,442.71,3578.25,487.77,1951.08,Cancelled or invalid quantity <= 0
+36088,ORD-2023-118356,2,20230207,2023-02-07,102,44,3,13,3,Germany,3,Direct Enterprise,Cancelled,0,1028.34,6170.04,0.0349,215.33,5954.71,530.51,3183.06,Cancelled or invalid quantity <= 0
+36911,ORD-2023-118776,2,20230201,2023-02-01,2,19,2,10,4,United Kingdom,2,Direct Enterprise,Cancelled,-2,3563.39,3563.39,0.1161,413.71,3149.68,855.34,855.34,Cancelled or invalid quantity <= 0
+37196,ORD-2023-118928,2,20230225,2023-02-25,412,6,1,8,1,United States,1,Partner / Reseller,Cancelled,0,420.61,1261.83,0.0848,107.0,1154.83,264.99,794.97,Cancelled or invalid quantity <= 0
+38027,ORD-2023-119342,1,20230330,2023-03-30,138,25,2,12,1,United States,2,Direct Enterprise,Cancelled,-2,2554.66,5109.32,0.0784,400.57,4708.75,674.57,1349.14,Cancelled or invalid quantity <= 0
+38911,ORD-2023-119802,1,20230320,2023-03-20,1539,12,1,4,1,United States,1,Partner / Reseller,Cancelled,0,1539.49,4618.47,0.036,166.26,4452.21,892.83,2678.49,Cancelled or invalid quantity <= 0
+42384,ORD-2023-121592,2,20230414,2023-04-14,99999,28,2,11,4,United Kingdom,2,Direct Enterprise,Completed,3,2683.92,8051.76,0.0692,557.18,7494.58,617.56,1852.68,Orphan customer_key
+42556,ORD-2023-121677,2,20230404,2023-04-04,216,14,1,1,8,Australia,1,Partner / Reseller,Cancelled,-2,711.14,711.14,0.0867,61.66,649.48,425.56,425.56,Cancelled or invalid quantity <= 0
+42610,ORD-2023-121709,2,20230424,2023-04-24,99999,46,3,17,5,France,3,Direct Enterprise,Completed,8,787.24,6297.92,0.0494,311.12,5986.8,402.72,3221.76,Orphan customer_key
+43033,ORD-2023-121920,1,20230529,2023-05-29,99999,27,2,12,5,France,2,Partner / Reseller,Completed,3,2020.99,6062.97,0.1234,748.17,5314.8,478.07,1434.21,Orphan customer_key
+45764,ORD-2023-123310,3,20230516,2023-05-16,67,9999,3,13,2,Canada,3,Direct Enterprise,Completed,6,378.73,2272.38,0.0987,224.28,2048.1,186.85,1121.1,Orphan product_key
+46216,ORD-2023-123538,2,20230608,2023-06-08,99999,12,1,4,3,Germany,1,Direct Enterprise,Completed,5,1366.9,6834.5,0.0391,267.23,6567.27,871.5,4357.5,Orphan customer_key
+46486,ORD-2023-123677,3,20230609,2023-06-09,17,24,2,11,1,United States,2,Direct Enterprise,Cancelled,0,1876.2,5628.6,0.0725,408.07,5220.53,499.72,1499.16,Cancelled or invalid quantity <= 0
+47482,ORD-2023-124177,2,20230627,2023-06-27,99999,20,2,10,3,Germany,2,Direct Enterprise,Completed,1,4675.56,4675.56,0.0411,192.17,4483.39,1101.2,1101.2,Orphan customer_key
+48278,ORD-2023-124583,1,20230630,2023-06-30,675,4,1,2,4,United Kingdom,1,Direct Enterprise,Cancelled,-2,3438.36,3438.36,0.1122,385.78,3052.58,2016.74,2016.74,Cancelled or invalid quantity <= 0
+52838,ORD-2023-126891,2,20230825,2023-08-25,38,9999,3,14,3,Germany,3,Direct Enterprise,Completed,4,501.28,2005.12,0.0579,116.1,1889.02,239.29,957.16,Orphan product_key
+53413,ORD-2023-127184,1,20230822,2023-08-22,109,9999,1,1,1,United States,1,Direct Enterprise,Completed,5,1290.13,6450.65,0.0687,443.16,6007.49,755.15,3775.75,Orphan product_key
+61496,ORD-2023-131323,1,20231124,2023-11-24,99999,18,2,9,3,Germany,2,Direct Enterprise,Completed,3,6149.84,18449.52,0.0623,1149.41,17300.11,1361.76,4085.28,Orphan customer_key
+62250,ORD-2023-131718,2,20231114,2023-11-14,31,8,1,6,6,Netherlands,1,Direct Enterprise,Cancelled,0,331.5,2652.0,0.0627,166.28,2485.72,198.7,1589.6,Cancelled or invalid quantity <= 0
+62355,ORD-2023-131777,2,20231117,2023-11-17,468,19,2,10,1,United States,2,Direct Enterprise,Cancelled,-2,3494.48,3494.48,0.0255,89.11,3405.37,837.01,837.01,Cancelled or invalid quantity <= 0
+63642,ORD-2023-132440,1,20231110,2023-11-10,164,1,1,1,3,Germany,1,Direct Enterprise,Cancelled,0,1351.35,5405.4,0.0499,269.73,5135.67,756.82,3027.28,Cancelled or invalid quantity <= 0
+64768,ORD-2023-133018,2,20231206,2023-12-06,1586,4,1,2,3,Germany,1,Partner / Reseller,Cancelled,-2,3203.09,9609.27,0.0275,264.25,9345.02,1965.4,5896.2,Cancelled or invalid quantity <= 0
+68130,ORD-2024-134745,1,20240122,2024-01-22,63,15,1,7,1,United States,1,Partner / Reseller,Cancelled,0,532.73,4261.84,0.065,277.02,3984.82,289.39,2315.12,Cancelled or invalid quantity <= 0
+68137,ORD-2024-134747,4,20240130,2024-01-30,99999,14,1,1,6,Netherlands,1,Digital Portal,Completed,1,743.68,743.68,0.0,0.0,743.68,420.53,420.53,Orphan customer_key
+71802,ORD-2024-136657,2,20240202,2024-02-02,2,10,1,5,4,United Kingdom,1,Direct Enterprise,Cancelled,-2,2330.62,9322.48,0.1187,1106.58,8215.9,1430.81,5723.24,Cancelled or invalid quantity <= 0
+71930,ORD-2024-136722,3,20240205,2024-02-05,99999,16,1,4,1,United States,1,Direct Enterprise,Completed,5,1099.83,5499.15,0.0464,255.16,5243.99,624.74,3123.7,Orphan customer_key
+72456,ORD-2024-136997,2,20240208,2024-02-08,101,16,1,4,3,Germany,1,Direct Enterprise,Cancelled,0,1126.62,6759.72,0.103,696.25,6063.47,633.65,3801.9,Cancelled or invalid quantity <= 0
+73651,ORD-2024-137595,2,20240319,2024-03-19,114,14,1,1,3,Germany,1,Direct Enterprise,Cancelled,-2,675.3,2025.9,0.0371,75.16,1950.74,414.36,1243.08,Cancelled or invalid quantity <= 0
+76541,ORD-2024-139079,1,20240412,2024-04-12,1120,26,2,12,3,Germany,2,Digital Portal,Cancelled,0,3489.02,3489.02,0.0434,151.42,3337.6,822.98,822.98,Cancelled or invalid quantity <= 0
+77511,ORD-2024-139571,2,20240404,2024-04-04,4,2,1,1,6,Netherlands,1,Direct Enterprise,Cancelled,-2,2538.55,7615.65,0.0575,437.9,7177.75,1428.54,4285.62,Cancelled or invalid quantity <= 0
+78923,ORD-2024-140281,3,20240406,2024-04-06,9,18,2,9,7,Japan,2,Direct Enterprise,Cancelled,0,5820.63,5820.63,0.071,413.26,5407.37,1325.59,1325.59,Cancelled or invalid quantity <= 0
+78931,ORD-2024-140285,2,20240410,2024-04-10,99999,25,2,12,1,United States,2,Direct Enterprise,Completed,3,2542.09,7626.27,0.0705,537.65,7088.62,653.44,1960.32,Orphan customer_key
+80264,ORD-2024-140973,1,20240501,2024-05-01,184,9999,3,16,3,Germany,3,Partner / Reseller,Completed,3,2933.43,8800.29,0.0684,601.94,8198.35,1462.62,4387.86,Orphan product_key
+80328,ORD-2024-141003,1,20240515,2024-05-15,381,6,1,8,2,Canada,1,Partner / Reseller,Cancelled,-2,383.54,767.08,0.0459,35.21,731.87,249.86,499.72,Cancelled or invalid quantity <= 0
+81305,ORD-2024-141499,1,20240507,2024-05-07,113,27,2,12,2,Canada,2,Direct Enterprise,Cancelled,0,2029.94,2029.94,0.0711,144.33,1885.61,474.73,474.73,Cancelled or invalid quantity <= 0
+84020,ORD-2024-142899,2,20240605,2024-06-05,670,12,1,4,7,Japan,1,Digital Portal,Cancelled,-2,1465.05,7325.25,0.0103,75.45,7249.8,899.77,4498.85,Cancelled or invalid quantity <= 0
+85753,ORD-2024-143779,1,20240625,2024-06-25,510,36,3,21,2,Canada,3,Partner / Reseller,Cancelled,0,329.15,1316.6,0.0558,73.47,1243.13,155.92,623.68,Cancelled or invalid quantity <= 0
+86450,ORD-2024-144128,1,20240717,2024-07-17,1,13,1,4,5,France,1,Direct Enterprise,Cancelled,-2,1947.58,11685.48,0.1457,1702.57,9982.91,1322.03,7932.18,Cancelled or invalid quantity <= 0
+89416,ORD-2024-145664,1,20240804,2024-08-04,683,2,1,1,2,Canada,1,Direct Enterprise,Cancelled,0,2565.55,2565.55,0.0528,135.46,2430.09,1595.58,1595.58,Cancelled or invalid quantity <= 0
+89814,ORD-2024-145865,3,20240826,2024-08-26,99999,37,3,19,1,United States,3,Direct Enterprise,Completed,6,204.51,1227.06,0.038,46.63,1180.43,95.68,574.08,Orphan customer_key
+90024,ORD-2024-145976,1,20240819,2024-08-19,81,9999,3,21,7,Japan,3,Direct Enterprise,Completed,3,301.12,903.36,0.0312,28.18,875.18,148.89,446.67,Orphan product_key
+90092,ORD-2024-146012,1,20240814,2024-08-14,1653,42,3,16,4,United Kingdom,3,Digital Portal,Cancelled,-2,5541.69,11083.38,0.0128,141.87,10941.51,2761.72,5523.44,Cancelled or invalid quantity <= 0
+94611,ORD-2024-148316,2,20240922,2024-09-22,99999,6,1,8,1,United States,1,Partner / Reseller,Completed,3,401.16,1203.48,0.0476,57.29,1146.19,253.05,759.15,Orphan customer_key
+95957,ORD-2024-148992,1,20241024,2024-10-24,31,9,1,5,6,Netherlands,1,Direct Enterprise,Cancelled,0,1052.67,5263.35,0.0959,504.76,4758.59,610.25,3051.25,Cancelled or invalid quantity <= 0
+97000,ORD-2024-149533,1,20241014,2024-10-14,2090,43,3,13,3,Germany,3,Digital Portal,Cancelled,-2,1240.52,2481.04,0.0396,98.25,2382.79,640.29,1280.58,Cancelled or invalid quantity <= 0
+97845,ORD-2024-149966,2,20241025,2024-10-25,99999,45,3,16,3,Germany,3,Partner / Reseller,Completed,3,3005.8,9017.4,0.0555,500.47,8516.93,1448.86,4346.58,Orphan customer_key
+98723,ORD-2024-150407,1,20241030,2024-10-30,42,9999,3,21,7,Japan,3,Direct Enterprise,Completed,5,300.89,1504.45,0.0837,125.92,1378.53,149.89,749.45,Orphan product_key
+98952,ORD-2024-150531,1,20241107,2024-11-07,77,10,1,5,1,United States,1,Partner / Reseller,Cancelled,0,2331.37,11656.85,0.0663,772.85,10884.0,1355.57,6777.85,Cancelled or invalid quantity <= 0
+99037,ORD-2024-150575,1,20241104,2024-11-04,99999,14,1,1,1,United States,1,Direct Enterprise,Completed,6,710.94,4265.64,0.0943,402.25,3863.39,479.31,2875.86,Orphan customer_key
+99583,ORD-2024-150866,1,20241112,2024-11-12,931,7,1,2,6,Netherlands,1,Partner / Reseller,Cancelled,-2,630.02,630.02,0.0289,18.21,611.81,359.92,359.92,Cancelled or invalid quantity <= 0
+101056,ORD-2024-151604,1,20241122,2024-11-22,420,9999,1,7,2,Canada,1,Digital Portal,Completed,2,500.05,1000.1,0.0362,36.2,963.9,292.22,584.44,Orphan product_key
+102423,ORD-2024-152315,2,20241121,2024-11-21,99999,10,1,5,4,United Kingdom,1,Direct Enterprise,Completed,3,2440.76,7322.28,0.1394,1020.73,6301.55,1353.3,4059.9,Orphan customer_key
+103739,ORD-2024-152992,2,20241206,2024-12-06,989,41,3,17,1,United States,3,Partner / Reseller,Cancelled,0,3530.38,7060.76,0.0118,83.32,6977.44,1846.16,3692.32,Cancelled or invalid quantity <= 0
+104672,ORD-2024-153452,3,20241202,2024-12-02,99999,13,1,4,5,France,1,Partner / Reseller,Completed,4,2079.82,8319.28,0.1231,1024.1,7295.18,1302.88,5211.52,Orphan customer_key
+108991,ORD-2025-155621,2,20250102,2025-01-02,132,31,2,11,8,Australia,2,Digital Portal,Cancelled,-2,1522.5,4567.5,0.0578,264.0,4303.5,363.76,1091.28,Cancelled or invalid quantity <= 0
+110598,ORD-2025-156456,2,20250223,2025-02-23,79,7,1,2,3,Germany,1,Direct Enterprise,Cancelled,0,649.04,3894.24,0.066,257.02,3637.22,371.66,2229.96,Cancelled or invalid quantity <= 0
+114422,ORD-2025-158410,2,20250312,2025-03-12,147,1,1,1,5,France,1,Direct Enterprise,Cancelled,-2,1254.53,3763.59,0.093,350.01,3413.58,827.73,2483.19,Cancelled or invalid quantity <= 0
+114907,ORD-2025-158653,1,20250321,2025-03-21,2003,9999,3,17,1,United States,3,Digital Portal,Completed,2,753.84,1507.68,0.0352,53.07,1454.61,394.69,789.38,Orphan product_key
+116354,ORD-2025-159390,1,20250310,2025-03-10,99999,33,3,19,1,United States,3,Direct Enterprise,Completed,4,168.13,672.52,0.0433,29.12,643.4,76.84,307.36,Orphan customer_key
+117320,ORD-2025-159891,1,20250429,2025-04-29,649,34,3,15,1,United States,3,Direct Enterprise,Cancelled,0,239.4,957.6,0.0572,54.77,902.83,115.88,463.52,Cancelled or invalid quantity <= 0
+118097,ORD-2025-160276,1,20250409,2025-04-09,678,15,1,7,1,United States,1,Partner / Reseller,Cancelled,-2,490.09,980.18,0.0411,40.29,939.89,290.91,581.82,Cancelled or invalid quantity <= 0
+119067,ORD-2025-160774,3,20250425,2025-04-25,136,16,1,4,6,Netherlands,1,Direct Enterprise,Cancelled,0,1147.04,3441.12,0.0829,285.27,3155.85,727.7,2183.1,Cancelled or invalid quantity <= 0
+121016,ORD-2025-161799,1,20250502,2025-05-02,99999,5,1,6,4,United Kingdom,1,Direct Enterprise,Completed,1,262.75,262.75,0.0833,21.89,240.86,141.13,141.13,Orphan customer_key
+124368,ORD-2025-163531,1,20250613,2025-06-13,380,24,2,11,3,Germany,2,Direct Enterprise,Cancelled,-2,1917.95,5753.85,0.0193,111.05,5642.8,478.77,1436.31,Cancelled or invalid quantity <= 0
+124914,ORD-2025-163820,2,20250616,2025-06-16,159,42,3,16,2,Canada,3,Partner / Reseller,Cancelled,0,5684.05,34104.3,0.0297,1012.9,33091.4,2886.08,17316.48,Cancelled or invalid quantity <= 0
+125251,ORD-2025-163990,1,20250611,2025-06-11,4,38,3,13,6,Netherlands,3,Direct Enterprise,Cancelled,-2,366.43,1099.29,0.0581,63.87,1035.42,181.55,544.65,Cancelled or invalid quantity <= 0
+128252,ORD-2025-165527,1,20250716,2025-07-16,305,14,1,1,3,Germany,1,Partner / Reseller,Cancelled,0,763.62,6108.96,0.0274,167.39,5941.57,471.93,3775.44,Cancelled or invalid quantity <= 0
+128555,ORD-2025-165683,2,20250725,2025-07-25,66,9,1,5,3,Germany,1,Direct Enterprise,Cancelled,-2,1091.58,4366.32,0.0329,143.65,4222.67,588.74,2354.96,Cancelled or invalid quantity <= 0
+129514,ORD-2025-166177,1,20250709,2025-07-09,144,48,3,24,4,United Kingdom,3,Direct Enterprise,Cancelled,0,1043.67,6262.02,0.1051,658.14,5603.88,490.33,2941.98,Cancelled or invalid quantity <= 0
+130680,ORD-2025-166764,2,20250804,2025-08-04,1497,40,3,18,1,United States,3,Direct Enterprise,Cancelled,-2,1796.23,3592.46,0.0,0.0,3592.46,895.1,1790.2,Cancelled or invalid quantity <= 0
+130757,ORD-2025-166809,1,20250826,2025-08-26,87,3,1,2,8,Australia,1,Partner / Reseller,Cancelled,0,779.64,3118.56,0.0937,292.21,2826.35,435.11,1740.44,Cancelled or invalid quantity <= 0
+133216,ORD-2025-168060,3,20250818,2025-08-18,127,48,3,24,1,United States,3,Direct Enterprise,Cancelled,-2,1039.63,4158.52,0.032,133.07,4025.45,478.67,1914.68,Cancelled or invalid quantity <= 0
+133320,ORD-2025-168110,4,20250804,2025-08-04,278,9999,3,18,3,Germany,3,Partner / Reseller,Completed,3,1736.55,5209.65,0.0212,110.44,5099.21,922.43,2767.29,Orphan product_key
+133799,ORD-2025-168349,2,20250823,2025-08-23,150,9999,1,2,4,United Kingdom,1,Direct Enterprise,Completed,5,3428.58,17142.9,0.1042,1786.29,15356.61,1940.6,9703.0,Orphan product_key
+134413,ORD-2025-168654,3,20250916,2025-09-16,147,47,3,14,5,France,3,Direct Enterprise,Cancelled,0,487.1,2922.6,0.1114,325.58,2597.02,241.86,1451.16,Cancelled or invalid quantity <= 0
+135055,ORD-2025-168974,1,20250909,2025-09-09,2128,14,1,1,1,United States,1,Digital Portal,Cancelled,-2,724.99,2174.97,0.0485,105.49,2069.48,456.99,1370.97,Cancelled or invalid quantity <= 0
+135906,ORD-2025-169409,3,20250917,2025-09-17,61,6,1,8,1,United States,1,Direct Enterprise,Cancelled,0,411.27,1233.81,0.0697,86.0,1147.81,250.22,750.66,Cancelled or invalid quantity <= 0
+136613,ORD-2025-169784,2,20250917,2025-09-17,905,45,3,16,7,Japan,3,Partner / Reseller,Cancelled,-2,3002.63,9007.89,0.0444,399.95,8607.94,1469.13,4407.39,Cancelled or invalid quantity <= 0
+139077,ORD-2025-171085,2,20251027,2025-10-27,113,38,3,13,2,Canada,3,Direct Enterprise,Cancelled,0,350.55,2453.85,0.1267,310.9,2142.95,188.9,1322.3,Cancelled or invalid quantity <= 0
+139445,ORD-2025-171269,1,20251027,2025-10-27,287,10,1,5,6,Netherlands,1,Digital Portal,Cancelled,-2,2333.63,11668.15,0.0489,570.57,11097.58,1347.34,6736.7,Cancelled or invalid quantity <= 0
+140222,ORD-2025-171671,3,20251013,2025-10-13,1778,16,1,4,3,Germany,1,Direct Enterprise,Cancelled,0,1146.77,2293.54,0.0252,57.8,2235.74,704.75,1409.5,Cancelled or invalid quantity <= 0
+141011,ORD-2025-172073,1,20251016,2025-10-16,7,11,1,3,1,United States,1,Direct Enterprise,Cancelled,-2,1699.26,3398.52,0.0511,173.66,3224.86,959.34,1918.68,Cancelled or invalid quantity <= 0
+141681,ORD-2025-172404,3,20251105,2025-11-05,23,9999,1,1,8,Australia,1,Partner / Reseller,Completed,3,714.1,2142.3,0.0775,166.03,1976.27,490.87,1472.61,Orphan product_key
+143600,ORD-2025-173384,2,20251111,2025-11-11,498,25,2,12,1,United States,2,Digital Portal,Cancelled,0,2634.31,5268.62,0.0584,307.69,4960.93,663.91,1327.82,Cancelled or invalid quantity <= 0
+144241,ORD-2025-173710,1,20251117,2025-11-17,924,24,2,11,3,Germany,2,Partner / Reseller,Cancelled,-2,1882.47,1882.47,0.0203,38.21,1844.26,484.22,484.22,Cancelled or invalid quantity <= 0
+145211,ORD-2025-174211,1,20251125,2025-11-25,99999,14,1,1,1,United States,1,Direct Enterprise,Completed,4,751.52,3006.08,0.073,219.44,2786.64,495.14,1980.56,Orphan customer_key
+145459,ORD-2025-174346,2,20251128,2025-11-28,666,13,1,4,1,United States,1,Direct Enterprise,Cancelled,0,2067.74,2067.74,0.0575,118.9,1948.84,1369.83,1369.83,Cancelled or invalid quantity <= 0
+147933,ORD-2025-175577,4,20251223,2025-12-23,99999,24,2,11,4,United Kingdom,2,Direct Enterprise,Completed,5,1965.44,9827.2,0.0997,979.77,8847.43,482.75,2413.75,Orphan customer_key

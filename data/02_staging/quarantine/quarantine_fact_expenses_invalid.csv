@@ -1,0 +1,9 @@
+expense_key,date_key,expense_date_raw,geography_key,country_raw,department_key,account_key,expense_amount,quarantine_reason
+574,20220601,2022-06-01,8,Australia,99,16,6038.93,Orphan department_key
+984,20221101,2022-11-01,2,Canada,99,18,54556.52,Orphan department_key
+1585,20230501,2023-05-01,5,France,99,7,115404.42,Orphan department_key
+2052,20231001,2023-10-01,3,Germany,99,18,130569.63,Orphan department_key
+3417,20241201,2024-12-01,5,France,99,15,28241.71,Orphan department_key
+3463,20250101,2025-01-01,1,United States,99,13,102117.2,Orphan department_key
+4177,20250801,2025-08-01,5,France,99,7,140448.64,Orphan department_key
+4212,20250801,2025-08-01,7,Japan,99,18,85139.96,Orphan department_key

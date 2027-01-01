@@ -1,0 +1,221 @@
+sales_key,order_id,order_line_num,date_key,order_date_raw,customer_key,product_key,business_unit_key,supplier_key,geography_key,country_raw,account_key,order_channel,order_status,quantity,unit_price,gross_sales,discount_rate,discount_amount,net_revenue,unit_cost,cogs_amount,quarantine_reason
+411,ORD-2022-100209,1,20220131,2022-01-31,218,45,3,16,3,Germany,3,Digital Portal,Completed,2,2917.08,5834.16,0.025,145.85,5688.31,1489.85,2979.7,Exact Duplicate sales_key
+1397,ORD-2022-100720,1,20220113,2022-01-13,410,42,3,16,8,Australia,3,Direct Enterprise,Completed,3,5425.2,16275.6,0.0282,458.97,15816.63,2889.34,8668.02,Exact Duplicate sales_key
+1821,ORD-2022-100931,1,20220106,2022-01-06,2252,16,1,4,1,United States,1,Digital Portal,Completed,2,1135.28,2270.56,0.0477,108.31,2162.25,663.44,1326.88,Exact Duplicate sales_key
+2171,ORD-2022-101109,2,20220118,2022-01-18,1824,4,1,2,5,France,1,Partner / Reseller,Completed,2,3372.72,6745.44,0.0831,560.55,6184.89,2018.41,4036.82,Exact Duplicate sales_key
+2787,ORD-2022-101414,2,20220217,2022-02-17,157,27,2,12,6,Netherlands,2,Direct Enterprise,Completed,4,1938.08,7752.32,0.0609,472.12,7280.2,507.85,2031.4,Exact Duplicate sales_key
+3562,ORD-2022-101812,1,20220211,2022-02-11,1204,12,1,4,1,United States,1,Digital Portal,Completed,3,1442.06,4326.18,0.0276,119.4,4206.78,864.25,2592.75,Exact Duplicate sales_key
+4438,ORD-2022-102271,1,20220225,2022-02-25,2347,35,3,23,5,France,3,Partner / Reseller,Completed,1,110.63,110.63,0.0366,4.05,106.58,55.69,55.69,Exact Duplicate sales_key
+4585,ORD-2022-102345,1,20220304,2022-03-04,1220,40,3,18,1,United States,3,Partner / Reseller,Completed,1,1953.98,1953.98,0.0077,15.05,1938.93,910.16,910.16,Exact Duplicate sales_key
+4763,ORD-2022-102436,3,20220308,2022-03-08,41,8,1,6,4,United Kingdom,1,Direct Enterprise,Completed,8,345.87,2766.96,0.0462,127.83,2639.13,208.23,1665.84,Exact Duplicate sales_key
+5726,ORD-2022-102914,3,20220319,2022-03-19,135,8,1,6,6,Netherlands,1,Direct Enterprise,Completed,4,321.31,1285.24,0.0925,118.88,1166.36,207.41,829.64,Exact Duplicate sales_key
+7059,ORD-2022-103571,2,20220318,2022-03-18,727,8,1,6,4,United Kingdom,1,Direct Enterprise,Completed,3,333.51,1000.53,0.0753,75.34,925.19,205.96,617.88,Exact Duplicate sales_key
+7232,ORD-2022-103663,1,20220415,2022-04-15,468,34,3,15,1,United States,3,Digital Portal,Completed,5,240.29,1201.45,0.0886,106.45,1095.0,118.31,591.55,Exact Duplicate sales_key
+7595,ORD-2022-103847,1,20220419,2022-04-19,41,16,1,4,4,United Kingdom,1,Direct Enterprise,Completed,6,1196.26,7177.56,0.0792,568.46,6609.1,674.27,4045.62,Exact Duplicate sales_key
+9430,ORD-2022-104783,2,20220404,2022-04-04,2,16,1,4,4,United Kingdom,1,Direct Enterprise,Completed,6,1204.5,7227.0,0.1138,822.43,6404.57,677.27,4063.62,Exact Duplicate sales_key
+9717,ORD-2022-104928,2,20220523,2022-05-23,1382,16,1,4,4,United Kingdom,1,Partner / Reseller,Completed,3,1195.57,3586.71,0.0717,257.17,3329.54,662.64,1987.92,Exact Duplicate sales_key
+9785,ORD-2022-104961,3,20220505,2022-05-05,1228,11,1,3,4,United Kingdom,1,Digital Portal,Completed,2,1768.5,3537.0,0.0793,280.48,3256.52,980.86,1961.72,Exact Duplicate sales_key
+10335,ORD-2022-105257,1,20220526,2022-05-26,20,3,1,2,1,United States,1,Direct Enterprise,Completed,11,780.68,8587.48,0.0964,827.83,7759.65,445.91,4905.01,Exact Duplicate sales_key
+10851,ORD-2022-105525,3,20220521,2022-05-21,119,5,1,6,4,United Kingdom,1,Partner / Reseller,Completed,3,263.66,790.98,0.1263,99.9,691.08,148.34,445.02,Exact Duplicate sales_key
+12758,ORD-2022-106487,2,20220604,2022-06-04,1,12,1,4,5,France,1,Direct Enterprise,Completed,4,1364.78,5459.12,0.0624,340.65,5118.47,834.49,3337.96,Exact Duplicate sales_key
+12806,ORD-2022-106511,1,20220624,2022-06-24,134,6,1,8,4,United Kingdom,1,Direct Enterprise,Completed,4,419.44,1677.76,0.049,82.21,1595.55,261.89,1047.56,Exact Duplicate sales_key
+14074,ORD-2022-107124,2,20220627,2022-06-27,25,16,1,4,7,Japan,1,Direct Enterprise,Completed,4,1179.49,4717.96,0.0628,296.29,4421.67,671.57,2686.28,Exact Duplicate sales_key
+14656,ORD-2022-107412,1,20220601,2022-06-01,2,11,1,3,4,United Kingdom,1,Direct Enterprise,Completed,8,1620.37,12962.96,0.0985,1276.85,11686.11,979.94,7839.52,Exact Duplicate sales_key
+15018,ORD-2022-107600,2,20220624,2022-06-24,520,48,3,24,7,Japan,3,Direct Enterprise,Completed,3,1023.79,3071.37,0.0847,260.15,2811.22,467.19,1401.57,Exact Duplicate sales_key
+16258,ORD-2022-108229,3,20220703,2022-07-03,65,16,1,4,5,France,1,Direct Enterprise,Completed,8,1177.22,9417.76,0.1162,1094.34,8323.42,664.73,5317.84,Exact Duplicate sales_key
+16436,ORD-2022-108317,1,20220716,2022-07-16,586,6,1,8,3,Germany,1,Partner / Reseller,Completed,4,411.27,1645.08,0.0786,129.3,1515.78,265.98,1063.92,Exact Duplicate sales_key
+16742,ORD-2022-108477,2,20220708,2022-07-08,395,18,2,9,7,Japan,2,Digital Portal,Completed,1,6103.1,6103.1,0.0566,345.44,5757.66,1435.85,1435.85,Exact Duplicate sales_key
+17780,ORD-2022-109010,2,20220812,2022-08-12,128,9,1,5,5,France,1,Direct Enterprise,Completed,9,1086.41,9777.69,0.0459,448.8,9328.89,606.04,5454.36,Exact Duplicate sales_key
+18452,ORD-2022-109338,1,20220809,2022-08-09,78,11,1,3,2,Canada,1,Direct Enterprise,Completed,6,1757.03,10542.18,0.077,811.75,9730.43,1008.16,6048.96,Exact Duplicate sales_key
+18538,ORD-2022-109377,1,20220823,2022-08-23,31,10,1,5,6,Netherlands,1,Direct Enterprise,Completed,8,2421.17,19369.36,0.0928,1797.48,17571.88,1364.28,10914.24,Exact Duplicate sales_key
+19055,ORD-2022-109634,1,20220809,2022-08-09,371,7,1,2,1,United States,1,Partner / Reseller,Completed,4,666.56,2666.24,0.029,77.32,2588.92,379.62,1518.48,Exact Duplicate sales_key
+19409,ORD-2022-109813,1,20220805,2022-08-05,26,4,1,2,6,Netherlands,1,Direct Enterprise,Completed,5,3405.94,17029.7,0.0856,1457.74,15571.96,2075.67,10378.35,Exact Duplicate sales_key
+20122,ORD-2022-110183,3,20220930,2022-09-30,30,45,3,16,1,United States,3,Direct Enterprise,Completed,4,2986.95,11947.8,0.0307,366.8,11581.0,1442.59,5770.36,Exact Duplicate sales_key
+20637,ORD-2022-110442,1,20220928,2022-09-28,125,15,1,7,1,United States,1,Direct Enterprise,Completed,6,516.36,3098.16,0.0667,206.65,2891.51,309.64,1857.84,Exact Duplicate sales_key
+21242,ORD-2022-110754,4,20220922,2022-09-22,15,16,1,4,1,United States,1,Partner / Reseller,Completed,4,1118.78,4475.12,0.0835,373.67,4101.45,653.98,2615.92,Exact Duplicate sales_key
+21567,ORD-2022-110918,2,20220923,2022-09-23,1653,13,1,4,4,United Kingdom,1,Direct Enterprise,Completed,1,2111.26,2111.26,0.0372,78.54,2032.72,1240.53,1240.53,Exact Duplicate sales_key
+22242,ORD-2022-111249,2,20220909,2022-09-09,13,45,3,16,4,United Kingdom,3,Direct Enterprise,Completed,3,2989.19,8967.57,0.0829,743.41,8224.16,1492.97,4478.91,Exact Duplicate sales_key
+22416,ORD-2022-111344,1,20220902,2022-09-02,149,32,2,9,3,Germany,2,Partner / Reseller,Completed,5,763.43,3817.15,0.076,290.1,3527.05,202.82,1014.1,Exact Duplicate sales_key
+23018,ORD-2022-111657,1,20221006,2022-10-06,317,38,3,13,4,United Kingdom,3,Partner / Reseller,Completed,5,377.35,1886.75,0.1019,192.26,1694.49,189.76,948.8,Exact Duplicate sales_key
+23066,ORD-2022-111679,3,20221014,2022-10-14,1,24,2,11,5,France,2,Direct Enterprise,Completed,1,1995.19,1995.19,0.0978,195.13,1800.06,477.01,477.01,Exact Duplicate sales_key
+23076,ORD-2022-111684,2,20221018,2022-10-18,30,33,3,19,1,United States,3,Partner / Reseller,Completed,4,167.55,670.2,0.0337,22.59,647.61,80.98,323.92,Exact Duplicate sales_key
+24085,ORD-2022-112218,1,20221021,2022-10-21,1,1,1,1,5,France,1,Partner / Reseller,Completed,4,1330.62,5322.48,0.0908,483.28,4839.2,765.23,3060.92,Exact Duplicate sales_key
+26658,ORD-2022-113535,2,20221104,2022-11-04,821,11,1,3,7,Japan,1,Direct Enterprise,Completed,1,1712.78,1712.78,0.0203,34.77,1678.01,997.23,997.23,Exact Duplicate sales_key
+27191,ORD-2022-113796,4,20221124,2022-11-24,1,6,1,8,5,France,1,Direct Enterprise,Completed,4,447.82,1791.28,0.0965,172.86,1618.42,260.26,1041.04,Exact Duplicate sales_key
+28923,ORD-2022-114705,1,20221201,2022-12-01,14,46,3,17,8,Australia,3,Direct Enterprise,Completed,3,837.43,2512.29,0.0684,171.84,2340.45,417.2,1251.6,Exact Duplicate sales_key
+29118,ORD-2022-114817,2,20221215,2022-12-15,105,2,1,1,2,Canada,1,Direct Enterprise,Completed,7,2706.88,18948.16,0.0943,1786.81,17161.35,1548.05,10836.35,Exact Duplicate sales_key
+29270,ORD-2022-114892,1,20221221,2022-12-21,1485,16,1,4,1,United States,1,Direct Enterprise,Completed,2,1146.37,2292.74,0.0204,46.77,2245.97,667.03,1334.06,Exact Duplicate sales_key
+31113,ORD-2022-115821,1,20221219,2022-12-19,140,34,3,15,1,United States,3,Direct Enterprise,Completed,5,239.3,1196.5,0.0904,108.16,1088.34,113.91,569.55,Exact Duplicate sales_key
+31719,ORD-2022-116124,2,20221214,2022-12-14,307,45,3,16,6,Netherlands,3,Digital Portal,Completed,1,2929.5,2929.5,0.0486,142.37,2787.13,1605.24,1605.24,Exact Duplicate sales_key
+31898,ORD-2022-116218,2,20221223,2022-12-23,16,42,3,16,7,Japan,3,Partner / Reseller,Completed,6,5870.88,35225.28,0.051,1796.49,33428.79,2950.27,17701.62,Exact Duplicate sales_key
+32168,ORD-2022-116344,2,20221230,2022-12-30,247,7,1,2,3,Germany,1,Direct Enterprise,Completed,5,656.6,3283.0,0.0648,212.74,3070.26,377.76,1888.8,Exact Duplicate sales_key
+36011,ORD-2023-118315,2,20230209,2023-02-09,735,43,3,13,2,Canada,3,Direct Enterprise,Completed,2,1260.29,2520.58,0.0408,102.84,2417.74,658.22,1316.44,Exact Duplicate sales_key
+36275,ORD-2023-118449,1,20230227,2023-02-27,1643,9,1,5,2,Canada,1,Direct Enterprise,Completed,4,1017.06,4068.24,0.0469,190.8,3877.44,589.9,2359.6,Exact Duplicate sales_key
+36420,ORD-2023-118522,3,20230216,2023-02-16,1404,6,1,8,1,United States,1,Partner / Reseller,Completed,1,418.98,418.98,0.0,0.0,418.98,250.23,250.23,Exact Duplicate sales_key
+37953,ORD-2023-119305,1,20230302,2023-03-02,147,3,1,2,5,France,1,Direct Enterprise,Completed,8,771.64,6173.12,0.0911,562.37,5610.75,459.34,3674.72,Exact Duplicate sales_key
+38647,ORD-2023-119666,1,20230328,2023-03-28,133,22,2,10,6,Netherlands,2,Direct Enterprise,Completed,5,4026.74,20133.7,0.0607,1222.12,18911.58,892.03,4460.15,Exact Duplicate sales_key
+39267,ORD-2023-119975,1,20230310,2023-03-10,651,36,3,21,5,France,3,Direct Enterprise,Completed,5,311.31,1556.55,0.0941,146.47,1410.08,153.17,765.85,Exact Duplicate sales_key
+39432,ORD-2023-120060,2,20230317,2023-03-17,247,10,1,5,3,Germany,1,Direct Enterprise,Completed,3,2483.62,7450.86,0.0497,370.31,7080.55,1393.94,4181.82,Exact Duplicate sales_key
+40970,ORD-2023-120859,2,20230406,2023-04-06,132,30,2,22,8,Australia,2,Direct Enterprise,Completed,4,2439.56,9758.24,0.0651,635.26,9122.98,588.59,2354.36,Exact Duplicate sales_key
+42171,ORD-2023-121491,1,20230427,2023-04-27,1308,11,1,3,3,Germany,1,Direct Enterprise,Completed,3,1619.98,4859.94,0.0159,77.27,4782.67,963.6,2890.8,Exact Duplicate sales_key
+42738,ORD-2023-121768,4,20230417,2023-04-17,109,7,1,2,1,United States,1,Direct Enterprise,Completed,9,620.51,5584.59,0.1128,629.94,4954.65,370.06,3330.54,Exact Duplicate sales_key
+43225,ORD-2023-122018,1,20230501,2023-05-01,127,45,3,16,1,United States,3,Direct Enterprise,Completed,6,3026.2,18157.2,0.0734,1332.74,16824.46,1545.84,9275.04,Exact Duplicate sales_key
+43356,ORD-2023-122087,1,20230524,2023-05-24,8,25,2,12,1,United States,2,Direct Enterprise,Completed,2,2613.73,5227.46,0.0271,141.66,5085.8,653.59,1307.18,Exact Duplicate sales_key
+43779,ORD-2023-122310,1,20230511,2023-05-11,1818,24,2,11,2,Canada,2,Partner / Reseller,Completed,2,1786.93,3573.86,0.0446,159.39,3414.47,476.35,952.7,Exact Duplicate sales_key
+44765,ORD-2023-122815,2,20230518,2023-05-18,441,13,1,4,4,United Kingdom,1,Direct Enterprise,Completed,3,2066.88,6200.64,0.0597,370.18,5830.46,1209.75,3629.25,Exact Duplicate sales_key
+45035,ORD-2023-122942,1,20230525,2023-05-25,11,7,1,2,2,Canada,1,Direct Enterprise,Completed,5,635.63,3178.15,0.0662,210.39,2967.76,366.88,1834.4,Exact Duplicate sales_key
+46101,ORD-2023-123480,1,20230602,2023-06-02,111,3,1,2,7,Japan,1,Direct Enterprise,Completed,7,757.71,5303.97,0.0509,269.97,5034.0,463.95,3247.65,Exact Duplicate sales_key
+46661,ORD-2023-123767,2,20230606,2023-06-06,6,7,1,2,5,France,1,Partner / Reseller,Completed,7,655.59,4589.13,0.1002,459.83,4129.3,385.17,2696.19,Exact Duplicate sales_key
+46997,ORD-2023-123928,3,20230616,2023-06-16,108,26,2,12,5,France,2,Direct Enterprise,Completed,5,3703.76,18518.8,0.0867,1605.58,16913.22,847.33,4236.65,Exact Duplicate sales_key
+48411,ORD-2023-124649,1,20230619,2023-06-19,12,26,2,12,3,Germany,2,Direct Enterprise,Completed,4,3765.34,15061.36,0.0626,942.84,14118.52,819.49,3277.96,Exact Duplicate sales_key
+48667,ORD-2023-124779,1,20230614,2023-06-14,161,8,1,6,1,United States,1,Direct Enterprise,Completed,4,342.26,1369.04,0.0804,110.07,1258.97,203.84,815.36,Exact Duplicate sales_key
+49678,ORD-2023-125314,1,20230728,2023-07-28,93,8,1,6,3,Germany,1,Direct Enterprise,Completed,6,342.81,2056.86,0.1241,255.26,1801.6,193.31,1159.86,Exact Duplicate sales_key
+49765,ORD-2023-125352,2,20230724,2023-07-24,5,22,2,10,5,France,2,Direct Enterprise,Completed,5,3823.45,19117.25,0.0665,1271.3,17845.95,888.16,4440.8,Exact Duplicate sales_key
+50258,ORD-2023-125603,4,20230707,2023-07-07,214,9,1,5,6,Netherlands,1,Partner / Reseller,Completed,5,1029.23,5146.15,0.0901,463.67,4682.48,580.2,2901.0,Exact Duplicate sales_key
+50415,ORD-2023-125679,1,20230728,2023-07-28,73,45,3,16,1,United States,3,Direct Enterprise,Completed,6,3024.27,18145.62,0.0542,983.49,17162.13,1550.18,9301.08,Exact Duplicate sales_key
+50986,ORD-2023-125970,1,20230704,2023-07-04,799,5,1,6,1,United States,1,Direct Enterprise,Completed,5,257.96,1289.8,0.066,85.13,1204.67,145.37,726.85,Exact Duplicate sales_key
+51938,ORD-2023-126445,4,20230809,2023-08-09,40,3,1,2,3,Germany,1,Direct Enterprise,Completed,5,739.17,3695.85,0.0656,242.45,3453.4,446.74,2233.7,Exact Duplicate sales_key
+51992,ORD-2023-126474,1,20230821,2023-08-21,564,25,2,12,1,United States,2,Direct Enterprise,Completed,3,2668.11,8004.33,0.0661,529.09,7475.24,647.99,1943.97,Exact Duplicate sales_key
+53604,ORD-2023-127278,3,20230828,2023-08-28,205,26,2,12,7,Japan,2,Direct Enterprise,Completed,3,3647.14,10941.42,0.0707,773.56,10167.86,820.45,2461.35,Exact Duplicate sales_key
+53890,ORD-2023-127427,1,20230817,2023-08-17,41,6,1,8,4,United Kingdom,1,Direct Enterprise,Completed,8,409.99,3279.92,0.0408,133.82,3146.1,254.48,2035.84,Exact Duplicate sales_key
+54263,ORD-2023-127621,4,20230807,2023-08-07,1192,14,1,1,3,Germany,1,Direct Enterprise,Completed,4,709.76,2839.04,0.0624,177.16,2661.88,436.37,1745.48,Exact Duplicate sales_key
+54476,ORD-2023-127724,2,20230911,2023-09-11,36,46,3,17,7,Japan,3,Partner / Reseller,Completed,6,771.77,4630.62,0.0405,187.54,4443.08,418.98,2513.88,Exact Duplicate sales_key
+55003,ORD-2023-127992,2,20230912,2023-09-12,38,16,1,4,3,Germany,1,Direct Enterprise,Completed,4,1122.75,4491.0,0.0863,387.57,4103.43,664.18,2656.72,Exact Duplicate sales_key
+55446,ORD-2023-128216,2,20230928,2023-09-28,55,8,1,6,7,Japan,1,Direct Enterprise,Completed,4,328.16,1312.64,0.0566,74.3,1238.34,192.85,771.4,Exact Duplicate sales_key
+55581,ORD-2023-128281,2,20230927,2023-09-27,159,9,1,5,2,Canada,1,Direct Enterprise,Completed,11,980.39,10784.29,0.0629,678.33,10105.96,579.16,6370.76,Exact Duplicate sales_key
+56243,ORD-2023-128625,3,20230905,2023-09-05,389,8,1,6,1,United States,1,Partner / Reseller,Completed,5,325.04,1625.2,0.0663,107.75,1517.45,194.52,972.6,Exact Duplicate sales_key
+58990,ORD-2023-130025,1,20231010,2023-10-10,31,11,1,3,6,Netherlands,1,Direct Enterprise,Completed,8,1788.69,14309.52,0.0655,937.27,13372.25,1003.78,8030.24,Exact Duplicate sales_key
+59409,ORD-2023-130243,1,20231006,2023-10-06,2336,11,1,3,4,United Kingdom,1,Partner / Reseller,Completed,2,1708.15,3416.3,0.0105,35.87,3380.43,958.66,1917.32,Exact Duplicate sales_key
+61987,ORD-2023-131575,2,20231117,2023-11-17,25,4,1,2,7,Japan,1,Direct Enterprise,Completed,4,3298.88,13195.52,0.0525,692.76,12502.76,1938.74,7754.96,Exact Duplicate sales_key
+61991,ORD-2023-131577,1,20231109,2023-11-09,23,27,2,12,8,Australia,2,Direct Enterprise,Completed,3,2030.91,6092.73,0.0588,358.25,5734.48,494.86,1484.58,Exact Duplicate sales_key
+62242,ORD-2023-131715,1,20231109,2023-11-09,138,29,2,22,1,United States,2,Partner / Reseller,Completed,1,1202.55,1202.55,0.0628,75.52,1127.03,266.52,266.52,Exact Duplicate sales_key
+62541,ORD-2023-131866,1,20231120,2023-11-20,509,1,1,1,2,Canada,1,Direct Enterprise,Completed,4,1331.6,5326.4,0.0222,118.25,5208.15,759.74,3038.96,Exact Duplicate sales_key
+62875,ORD-2023-132031,1,20231128,2023-11-28,632,14,1,1,7,Japan,1,Direct Enterprise,Completed,2,690.53,1381.06,0.0126,17.4,1363.66,429.25,858.5,Exact Duplicate sales_key
+63442,ORD-2023-132336,2,20231120,2023-11-20,26,12,1,4,6,Netherlands,1,Partner / Reseller,Completed,7,1371.8,9602.6,0.0757,726.92,8875.68,870.43,6093.01,Exact Duplicate sales_key
+64247,ORD-2023-132752,1,20231220,2023-12-20,332,29,2,22,1,United States,2,Digital Portal,Completed,1,1204.87,1204.87,0.0819,98.68,1106.19,273.02,273.02,Exact Duplicate sales_key
+65150,ORD-2023-133228,2,20231201,2023-12-01,2243,4,1,2,5,France,1,Partner / Reseller,Completed,1,3323.24,3323.24,0.0677,224.98,3098.26,2075.33,2075.33,Exact Duplicate sales_key
+65669,ORD-2023-133493,3,20231228,2023-12-28,99,20,2,10,1,United States,2,Direct Enterprise,Completed,1,4394.56,4394.56,0.0947,416.16,3978.4,1127.03,1127.03,Exact Duplicate sales_key
+65904,ORD-2023-133608,1,20231225,2023-12-25,25,9,1,5,7,Japan,1,Direct Enterprise,Completed,4,1088.68,4354.72,0.093,404.99,3949.73,594.99,2379.96,Exact Duplicate sales_key
+66348,ORD-2023-133830,2,20231214,2023-12-14,155,12,1,4,4,United Kingdom,1,Direct Enterprise,Completed,4,1476.68,5906.72,0.0978,577.68,5329.04,874.6,3498.4,Exact Duplicate sales_key
+66645,ORD-2023-133983,1,20231221,2023-12-21,27,16,1,4,3,Germany,1,Direct Enterprise,Completed,4,1166.04,4664.16,0.0731,340.95,4323.21,684.29,2737.16,Exact Duplicate sales_key
+66672,ORD-2023-133996,1,20231220,2023-12-20,153,37,3,19,1,United States,3,Direct Enterprise,Completed,7,211.91,1483.37,0.0652,96.72,1386.65,97.89,685.23,Exact Duplicate sales_key
+66980,ORD-2023-134150,2,20231214,2023-12-14,204,39,3,18,1,United States,3,Partner / Reseller,Completed,2,888.01,1776.02,0.0198,35.17,1740.85,443.52,887.04,Exact Duplicate sales_key
+67034,ORD-2023-134179,3,20231207,2023-12-07,97,10,1,5,3,Germany,1,Partner / Reseller,Completed,11,2480.86,27289.46,0.0938,2559.75,24729.71,1368.92,15058.12,Exact Duplicate sales_key
+67098,ORD-2023-134213,1,20231220,2023-12-20,546,6,1,8,1,United States,1,Digital Portal,Completed,4,457.56,1830.24,0.0349,63.88,1766.36,263.79,1055.16,Exact Duplicate sales_key
+67512,ORD-2023-134422,2,20231205,2023-12-05,251,47,3,14,2,Canada,3,Partner / Reseller,Completed,2,503.88,1007.76,0.0563,56.74,951.02,238.78,477.56,Exact Duplicate sales_key
+68314,ORD-2024-134835,1,20240119,2024-01-19,721,18,2,9,1,United States,2,Digital Portal,Completed,1,6432.81,6432.81,0.0823,529.42,5903.39,1396.97,1396.97,Exact Duplicate sales_key
+68744,ORD-2024-135066,2,20240131,2024-01-31,469,41,3,17,4,United Kingdom,3,Partner / Reseller,Completed,2,3516.79,7033.58,0.0729,512.75,6520.83,1796.05,3592.1,Exact Duplicate sales_key
+68750,ORD-2024-135069,2,20240131,2024-01-31,1330,13,1,4,2,Canada,1,Partner / Reseller,Completed,4,2092.22,8368.88,0.0135,112.98,8255.9,1213.6,4854.4,Exact Duplicate sales_key
+69146,ORD-2024-135274,2,20240104,2024-01-04,192,18,2,9,1,United States,2,Partner / Reseller,Completed,2,6080.26,12160.52,0.0745,905.96,11254.56,1394.9,2789.8,Exact Duplicate sales_key
+69751,ORD-2024-135583,2,20240129,2024-01-29,52,14,1,1,6,Netherlands,1,Direct Enterprise,Completed,2,704.83,1409.66,0.1183,166.76,1242.9,425.08,850.16,Exact Duplicate sales_key
+70132,ORD-2024-135789,2,20240124,2024-01-24,83,24,2,11,7,Japan,2,Partner / Reseller,Completed,5,1914.9,9574.5,0.0524,501.7,9072.8,485.44,2427.2,Exact Duplicate sales_key
+70362,ORD-2024-135914,2,20240103,2024-01-03,766,43,3,13,1,United States,3,Partner / Reseller,Completed,4,1315.04,5260.16,0.0322,169.38,5090.78,642.59,2570.36,Exact Duplicate sales_key
+70624,ORD-2024-136047,1,20240209,2024-02-09,50,19,2,10,4,United Kingdom,2,Direct Enterprise,Completed,2,3479.05,6958.1,0.1059,736.86,6221.24,880.94,1761.88,Exact Duplicate sales_key
+71378,ORD-2024-136434,1,20240220,2024-02-20,502,25,2,12,3,Germany,2,Digital Portal,Completed,2,2442.34,4884.68,0.0492,240.33,4644.35,623.22,1246.44,Exact Duplicate sales_key
+71768,ORD-2024-136641,1,20240220,2024-02-20,782,16,1,4,1,United States,1,Digital Portal,Completed,3,1082.84,3248.52,0.0673,218.63,3029.89,642.93,1928.79,Exact Duplicate sales_key
+72476,ORD-2024-137004,1,20240212,2024-02-12,2,2,1,1,4,United Kingdom,1,Digital Portal,Completed,8,2512.62,20100.96,0.0931,1871.4,18229.56,1476.71,11813.68,Exact Duplicate sales_key
+72765,ORD-2024-137152,1,20240209,2024-02-09,55,9,1,5,7,Japan,1,Direct Enterprise,Completed,4,1049.39,4197.56,0.0822,345.04,3852.52,562.92,2251.68,Exact Duplicate sales_key
+76233,ORD-2024-138928,1,20240305,2024-03-05,233,46,3,17,1,United States,3,Digital Portal,Completed,3,766.77,2300.31,0.0707,162.63,2137.68,385.43,1156.29,Exact Duplicate sales_key
+76452,ORD-2024-139038,2,20240408,2024-04-08,34,24,2,11,3,Germany,2,Direct Enterprise,Completed,5,1984.94,9924.7,0.0581,576.63,9348.07,473.81,2369.05,Exact Duplicate sales_key
+76751,ORD-2024-139182,2,20240402,2024-04-02,14,18,2,9,8,Australia,2,Direct Enterprise,Completed,4,5994.49,23977.96,0.0298,714.54,23263.42,1353.31,5413.24,Exact Duplicate sales_key
+78045,ORD-2024-139844,1,20240425,2024-04-25,265,25,2,12,1,United States,2,Partner / Reseller,Completed,2,2515.33,5030.66,0.0421,211.79,4818.87,657.45,1314.9,Exact Duplicate sales_key
+78414,ORD-2024-140030,2,20240430,2024-04-30,13,8,1,6,4,United Kingdom,1,Partner / Reseller,Completed,7,328.29,2298.03,0.1225,281.51,2016.52,195.88,1371.16,Exact Duplicate sales_key
+78684,ORD-2024-140163,2,20240405,2024-04-05,1,34,3,15,5,France,3,Direct Enterprise,Completed,5,225.51,1127.55,0.1099,123.92,1003.63,111.41,557.05,Exact Duplicate sales_key
+79413,ORD-2024-140525,1,20240531,2024-05-31,800,6,1,8,8,Australia,1,Partner / Reseller,Completed,4,409.65,1638.6,0.0716,117.32,1521.28,251.47,1005.88,Exact Duplicate sales_key
+80555,ORD-2024-141120,2,20240522,2024-05-22,6,43,3,13,5,France,3,Direct Enterprise,Completed,6,1280.88,7685.28,0.0792,608.67,7076.61,624.46,3746.76,Exact Duplicate sales_key
+80628,ORD-2024-141154,3,20240507,2024-05-07,2312,4,1,2,2,Canada,1,Digital Portal,Completed,4,3221.02,12884.08,0.0496,639.05,12245.03,1908.39,7633.56,Exact Duplicate sales_key
+82504,ORD-2024-142124,1,20240524,2024-05-24,140,11,1,3,1,United States,1,Direct Enterprise,Completed,5,1610.17,8050.85,0.0645,519.28,7531.57,972.15,4860.75,Exact Duplicate sales_key
+82744,ORD-2024-142256,1,20240603,2024-06-03,1228,4,1,2,4,United Kingdom,1,Partner / Reseller,Completed,2,3399.48,6798.96,0.0669,454.85,6344.11,2030.23,4060.46,Exact Duplicate sales_key
+83935,ORD-2024-142852,1,20240627,2024-06-27,912,14,1,1,3,Germany,1,Direct Enterprise,Completed,3,728.24,2184.72,0.0492,107.49,2077.23,442.27,1326.81,Exact Duplicate sales_key
+84915,ORD-2024-143352,1,20240603,2024-06-03,104,47,3,14,2,Canada,3,Direct Enterprise,Completed,5,504.92,2524.6,0.0489,123.45,2401.15,244.57,1222.85,Exact Duplicate sales_key
+85417,ORD-2024-143602,1,20240617,2024-06-17,189,11,1,3,1,United States,1,Digital Portal,Completed,5,1667.54,8337.7,0.0636,530.28,7807.42,984.82,4924.1,Exact Duplicate sales_key
+85987,ORD-2024-143898,1,20240618,2024-06-18,253,7,1,2,1,United States,1,Direct Enterprise,Completed,4,667.42,2669.68,0.0263,70.21,2599.47,380.24,1520.96,Exact Duplicate sales_key
+86253,ORD-2024-144032,1,20240716,2024-07-16,181,6,1,8,1,United States,1,Direct Enterprise,Completed,2,396.9,793.8,0.0392,31.12,762.68,248.38,496.76,Exact Duplicate sales_key
+86504,ORD-2024-144158,2,20240711,2024-07-11,280,44,3,13,6,Netherlands,3,Partner / Reseller,Completed,2,1024.1,2048.2,0.0381,78.04,1970.16,483.77,967.54,Exact Duplicate sales_key
+86507,ORD-2024-144160,1,20240711,2024-07-11,68,9,1,5,3,Germany,1,Direct Enterprise,Completed,5,1022.33,5111.65,0.0268,136.99,4974.66,580.83,2904.15,Exact Duplicate sales_key
+87783,ORD-2024-144800,1,20240726,2024-07-26,2085,14,1,1,8,Australia,1,Digital Portal,Completed,2,725.82,1451.64,0.0376,54.58,1397.06,457.87,915.74,Exact Duplicate sales_key
+88245,ORD-2024-145041,2,20240705,2024-07-05,787,13,1,4,3,Germany,1,Digital Portal,Completed,4,1915.87,7663.48,0.0205,157.1,7506.38,1288.33,5153.32,Exact Duplicate sales_key
+88762,ORD-2024-145317,1,20240711,2024-07-11,257,16,1,4,1,United States,1,Partner / Reseller,Completed,5,1117.45,5587.25,0.0348,194.44,5392.81,689.88,3449.4,Exact Duplicate sales_key
+89473,ORD-2024-145693,1,20240802,2024-08-02,354,5,1,6,7,Japan,1,Partner / Reseller,Completed,2,262.89,525.78,0.0497,26.13,499.65,139.7,279.4,Exact Duplicate sales_key
+91191,ORD-2024-146565,2,20240828,2024-08-28,61,34,3,15,1,United States,3,Direct Enterprise,Completed,5,237.42,1187.1,0.0837,99.36,1087.74,110.75,553.75,Exact Duplicate sales_key
+91645,ORD-2024-146799,1,20240821,2024-08-21,2236,40,3,18,5,France,3,Partner / Reseller,Completed,1,1724.99,1724.99,0.0697,120.23,1604.76,915.89,915.89,Exact Duplicate sales_key
+93888,ORD-2024-147953,3,20240910,2024-09-10,222,2,1,1,6,Netherlands,1,Direct Enterprise,Completed,4,2638.31,10553.24,0.0172,181.52,10371.72,1633.04,6532.16,Exact Duplicate sales_key
+94369,ORD-2024-148195,1,20240902,2024-09-02,227,12,1,4,8,Australia,1,Direct Enterprise,Completed,2,1472.19,2944.38,0.0599,176.37,2768.01,935.62,1871.24,Exact Duplicate sales_key
+95514,ORD-2024-148767,2,20240919,2024-09-19,1208,18,2,9,1,United States,2,Digital Portal,Completed,1,6157.15,6157.15,0.0211,129.92,6027.23,1355.83,1355.83,Exact Duplicate sales_key
+95866,ORD-2024-148949,1,20241009,2024-10-09,76,9,1,5,3,Germany,1,Partner / Reseller,Completed,2,1067.03,2134.06,0.1179,251.61,1882.45,596.65,1193.3,Exact Duplicate sales_key
+98569,ORD-2024-150326,1,20241031,2024-10-31,2071,15,1,7,2,Canada,1,Digital Portal,Completed,2,497.97,995.94,0.038,37.85,958.09,291.71,583.42,Exact Duplicate sales_key
+99624,ORD-2024-150889,1,20241122,2024-11-22,567,16,1,4,1,United States,1,Digital Portal,Completed,3,1145.07,3435.21,0.0494,169.7,3265.51,704.72,2114.16,Exact Duplicate sales_key
+99820,ORD-2024-150988,1,20241113,2024-11-13,734,24,2,11,3,Germany,2,Direct Enterprise,Completed,2,1946.62,3893.24,0.0357,138.99,3754.25,480.58,961.16,Exact Duplicate sales_key
+100336,ORD-2024-151248,2,20241112,2024-11-12,87,12,1,4,8,Australia,1,Direct Enterprise,Completed,2,1380.87,2761.74,0.0538,148.58,2613.16,947.12,1894.24,Exact Duplicate sales_key
+101797,ORD-2024-151994,1,20241129,2024-11-29,230,25,2,12,4,United Kingdom,2,Direct Enterprise,Completed,2,2618.07,5236.14,0.0971,508.43,4727.71,649.47,1298.94,Exact Duplicate sales_key
+101971,ORD-2024-152085,2,20241120,2024-11-20,342,13,1,4,1,United States,1,Digital Portal,Completed,4,1975.99,7903.96,0.0476,376.23,7527.73,1339.48,5357.92,Exact Duplicate sales_key
+102897,ORD-2024-152562,2,20241204,2024-12-04,777,42,3,16,7,Japan,3,Direct Enterprise,Completed,4,5745.85,22983.4,0.0849,1951.29,21032.11,2958.15,11832.6,Exact Duplicate sales_key
+103304,ORD-2024-152779,2,20241213,2024-12-13,88,47,3,14,6,Netherlands,3,Partner / Reseller,Completed,3,489.03,1467.09,0.0714,104.75,1362.34,243.42,730.26,Exact Duplicate sales_key
+103923,ORD-2024-153091,1,20241218,2024-12-18,795,1,1,1,5,France,1,Partner / Reseller,Completed,4,1313.93,5255.72,0.1124,590.74,4664.98,874.03,3496.12,Exact Duplicate sales_key
+104060,ORD-2024-153157,1,20241225,2024-12-25,108,39,3,18,5,France,3,Direct Enterprise,Completed,9,871.12,7840.08,0.1002,785.58,7054.5,425.84,3832.56,Exact Duplicate sales_key
+104734,ORD-2024-153487,1,20241225,2024-12-25,96,36,3,21,3,Germany,3,Partner / Reseller,Completed,4,323.49,1293.96,0.0777,100.54,1193.42,151.68,606.72,Exact Duplicate sales_key
+105900,ORD-2024-154071,1,20241227,2024-12-27,789,37,3,19,3,Germany,3,Direct Enterprise,Completed,2,214.04,428.08,0.0772,33.05,395.03,97.38,194.76,Exact Duplicate sales_key
+106638,ORD-2024-154441,2,20241209,2024-12-09,2385,1,1,1,4,United Kingdom,1,Digital Portal,Completed,3,1384.74,4154.22,0.1001,415.84,3738.38,881.66,2644.98,Exact Duplicate sales_key
+106687,ORD-2024-154465,2,20241211,2024-12-11,978,41,3,17,3,Germany,3,Digital Portal,Completed,2,3515.71,7031.42,0.0564,396.57,6634.85,1792.99,3585.98,Exact Duplicate sales_key
+107995,ORD-2025-155128,1,20250131,2025-01-31,79,45,3,16,3,Germany,3,Partner / Reseller,Completed,5,2901.54,14507.7,0.0727,1054.71,13452.99,1472.26,7361.3,Exact Duplicate sales_key
+108329,ORD-2025-155295,1,20250102,2025-01-02,3,29,2,22,1,United States,2,Direct Enterprise,Completed,2,1146.52,2293.04,0.0614,140.79,2152.25,256.34,512.68,Exact Duplicate sales_key
+108835,ORD-2025-155541,1,20250118,2025-01-18,264,1,1,1,4,United Kingdom,1,Direct Enterprise,Completed,4,1259.23,5036.92,0.0891,448.79,4588.13,856.12,3424.48,Exact Duplicate sales_key
+109103,ORD-2025-155674,3,20250128,2025-01-28,2,42,3,16,4,United Kingdom,3,Direct Enterprise,Completed,5,5390.88,26954.4,0.1244,3353.13,23601.27,2702.4,13512.0,Exact Duplicate sales_key
+111146,ORD-2025-156741,3,20250220,2025-02-20,492,25,2,12,3,Germany,2,Digital Portal,Completed,3,2581.39,7744.17,0.0803,621.86,7122.31,638.68,1916.04,Exact Duplicate sales_key
+112982,ORD-2025-157678,1,20250213,2025-02-13,19,3,1,2,4,United Kingdom,1,Partner / Reseller,Completed,3,753.6,2260.8,0.1192,269.49,1991.31,462.2,1386.6,Exact Duplicate sales_key
+113453,ORD-2025-157919,3,20250305,2025-03-05,156,31,2,11,3,Germany,2,Direct Enterprise,Completed,4,1523.57,6094.28,0.0538,327.87,5766.41,377.0,1508.0,Exact Duplicate sales_key
+113523,ORD-2025-157952,1,20250317,2025-03-17,137,2,1,1,8,Australia,1,Digital Portal,Completed,6,2493.67,14962.02,0.0333,498.24,14463.78,1631.36,9788.16,Exact Duplicate sales_key
+113916,ORD-2025-158158,1,20250321,2025-03-21,747,16,1,4,5,France,1,Partner / Reseller,Completed,3,1130.45,3391.35,0.1212,411.03,2980.32,709.36,2128.08,Exact Duplicate sales_key
+114343,ORD-2025-158371,1,20250318,2025-03-18,127,27,2,12,1,United States,2,Partner / Reseller,Completed,3,2021.86,6065.58,0.087,527.71,5537.87,469.12,1407.36,Exact Duplicate sales_key
+114710,ORD-2025-158551,1,20250304,2025-03-04,6,5,1,6,5,France,1,Digital Portal,Completed,7,243.75,1706.25,0.1003,171.14,1535.11,138.15,967.05,Exact Duplicate sales_key
+115351,ORD-2025-158876,1,20250328,2025-03-28,520,40,3,18,7,Japan,3,Partner / Reseller,Completed,4,1713.17,6852.68,0.0435,298.09,6554.59,877.13,3508.52,Exact Duplicate sales_key
+115786,ORD-2025-159097,3,20250321,2025-03-21,757,16,1,4,4,United Kingdom,1,Direct Enterprise,Completed,6,1118.15,6708.9,0.0232,155.65,6553.25,699.97,4199.82,Exact Duplicate sales_key
+116095,ORD-2025-159251,1,20250312,2025-03-12,649,16,1,4,1,United States,1,Direct Enterprise,Completed,3,1183.66,3550.98,0.0748,265.61,3285.37,699.89,2099.67,Exact Duplicate sales_key
+117370,ORD-2025-159918,1,20250418,2025-04-18,57,4,1,2,1,United States,1,Direct Enterprise,Completed,4,3272.49,13089.96,0.0405,530.14,12559.82,1894.92,7579.68,Exact Duplicate sales_key
+119087,ORD-2025-160785,1,20250414,2025-04-14,130,20,2,10,7,Japan,2,Partner / Reseller,Completed,3,4406.14,13218.42,0.0803,1061.44,12156.98,1060.39,3181.17,Exact Duplicate sales_key
+119113,ORD-2025-160797,3,20250401,2025-04-01,1272,8,1,6,3,Germany,1,Partner / Reseller,Completed,4,317.68,1270.72,0.0393,49.94,1220.78,189.81,759.24,Exact Duplicate sales_key
+119936,ORD-2025-161232,1,20250416,2025-04-16,2192,4,1,2,2,Canada,1,Partner / Reseller,Completed,2,3274.72,6549.44,0.0129,84.49,6464.95,1948.32,3896.64,Exact Duplicate sales_key
+120069,ORD-2025-161305,1,20250526,2025-05-26,60,38,3,13,1,United States,3,Direct Enterprise,Completed,7,395.25,2766.75,0.0484,133.91,2632.84,190.7,1334.9,Exact Duplicate sales_key
+120080,ORD-2025-161310,2,20250528,2025-05-28,1649,33,3,19,1,United States,3,Digital Portal,Completed,2,162.03,324.06,0.0294,9.53,314.53,79.14,158.28,Exact Duplicate sales_key
+120269,ORD-2025-161409,3,20250522,2025-05-22,874,11,1,3,1,United States,1,Partner / Reseller,Completed,2,1683.23,3366.46,0.0451,151.83,3214.63,944.81,1889.62,Exact Duplicate sales_key
+120632,ORD-2025-161601,2,20250503,2025-05-03,34,23,2,9,3,Germany,2,Direct Enterprise,Completed,3,7438.28,22314.84,0.0877,1957.01,20357.83,1995.46,5986.38,Exact Duplicate sales_key
+121210,ORD-2025-161901,1,20250513,2025-05-13,6,34,3,15,5,France,3,Direct Enterprise,Completed,3,236.98,710.94,0.1301,92.49,618.45,108.25,324.75,Exact Duplicate sales_key
+121999,ORD-2025-162314,1,20250515,2025-05-15,636,3,1,2,3,Germany,1,Direct Enterprise,Completed,3,720.3,2160.9,0.0205,44.3,2116.6,448.36,1345.08,Exact Duplicate sales_key
+122054,ORD-2025-162344,1,20250512,2025-05-12,738,3,1,2,6,Netherlands,1,Partner / Reseller,Completed,3,765.11,2295.33,0.041,94.11,2201.22,451.14,1353.42,Exact Duplicate sales_key
+122556,ORD-2025-162610,3,20250505,2025-05-05,109,4,1,2,1,United States,1,Direct Enterprise,Completed,5,3321.77,16608.85,0.0451,749.06,15859.79,1923.44,9617.2,Exact Duplicate sales_key
+123026,ORD-2025-162861,1,20250520,2025-05-20,17,16,1,4,1,United States,1,Partner / Reseller,Completed,8,1123.64,8989.12,0.0208,186.97,8802.15,742.57,5940.56,Exact Duplicate sales_key
+123064,ORD-2025-162878,2,20250519,2025-05-19,1,44,3,13,5,France,3,Direct Enterprise,Completed,3,1017.28,3051.84,0.1154,352.18,2699.66,499.5,1498.5,Exact Duplicate sales_key
+123368,ORD-2025-163030,2,20250518,2025-05-18,468,10,1,5,1,United States,1,Partner / Reseller,Completed,5,2392.53,11962.65,0.0416,497.65,11465.0,1327.38,6636.9,Exact Duplicate sales_key
+124175,ORD-2025-163436,1,20250604,2025-06-04,1,40,3,18,5,France,3,Direct Enterprise,Completed,3,1909.84,5729.52,0.1234,707.02,5022.5,922.64,2767.92,Exact Duplicate sales_key
+125083,ORD-2025-163909,4,20250627,2025-06-27,33,45,3,16,1,United States,3,Direct Enterprise,Completed,9,3035.0,27315.0,0.0317,865.89,26449.11,1533.79,13804.11,Exact Duplicate sales_key
+126960,ORD-2025-164868,1,20250606,2025-06-06,384,12,1,4,1,United States,1,Direct Enterprise,Completed,3,1410.97,4232.91,0.0451,190.9,4042.01,992.8,2978.4,Exact Duplicate sales_key
+127208,ORD-2025-165000,2,20250630,2025-06-30,2360,6,1,8,1,United States,1,Digital Portal,Completed,2,425.08,850.16,0.0462,39.28,810.88,250.9,501.8,Exact Duplicate sales_key
+127222,ORD-2025-165007,2,20250630,2025-06-30,35,47,3,14,4,United Kingdom,3,Direct Enterprise,Completed,5,499.85,2499.25,0.1037,259.17,2240.08,241.54,1207.7,Exact Duplicate sales_key
+128307,ORD-2025-165556,4,20250708,2025-07-08,40,44,3,13,3,Germany,3,Direct Enterprise,Completed,5,1041.82,5209.1,0.0409,213.05,4996.05,509.35,2546.75,Exact Duplicate sales_key
+128570,ORD-2025-165693,1,20250708,2025-07-08,130,27,2,12,7,Japan,2,Direct Enterprise,Completed,6,2131.2,12787.2,0.0458,585.65,12201.55,497.12,2982.72,Exact Duplicate sales_key
+128646,ORD-2025-165733,1,20250715,2025-07-15,1,36,3,21,5,France,3,Direct Enterprise,Completed,8,332.76,2662.08,0.1536,408.9,2253.18,152.07,1216.56,Exact Duplicate sales_key
+129449,ORD-2025-166144,4,20250729,2025-07-29,105,11,1,3,2,Canada,1,Direct Enterprise,Completed,7,1653.4,11573.8,0.0618,715.26,10858.54,981.14,6867.98,Exact Duplicate sales_key
+131020,ORD-2025-166937,4,20250821,2025-08-21,960,48,3,24,5,France,3,Direct Enterprise,Completed,4,969.35,3877.4,0.064,248.15,3629.25,475.13,1900.52,Exact Duplicate sales_key
+131085,ORD-2025-166968,1,20250804,2025-08-04,19,37,3,19,4,United Kingdom,3,Digital Portal,Completed,7,196.96,1378.72,0.0769,106.02,1272.7,98.27,687.89,Exact Duplicate sales_key
+131153,ORD-2025-167000,2,20250807,2025-08-07,105,46,3,17,2,Canada,3,Direct Enterprise,Completed,6,772.19,4633.14,0.0927,429.49,4203.65,394.63,2367.78,Exact Duplicate sales_key
+133157,ORD-2025-168034,2,20250814,2025-08-14,520,10,1,5,7,Japan,1,Direct Enterprise,Completed,3,2358.14,7074.42,0.1009,713.81,6360.61,1334.06,4002.18,Exact Duplicate sales_key
+133409,ORD-2025-168151,1,20250808,2025-08-08,3,9,1,5,1,United States,1,Direct Enterprise,Completed,7,1067.64,7473.48,0.1057,789.95,6683.53,579.24,4054.68,Exact Duplicate sales_key
+134201,ORD-2025-168552,1,20250924,2025-09-24,734,5,1,6,3,Germany,1,Digital Portal,Completed,4,254.94,1019.76,0.0446,45.48,974.28,143.51,574.04,Exact Duplicate sales_key
+134638,ORD-2025-168758,1,20250901,2025-09-01,111,23,2,9,7,Japan,2,Direct Enterprise,Completed,3,7834.68,23504.04,0.0767,1802.76,21701.28,1990.66,5971.98,Exact Duplicate sales_key
+134738,ORD-2025-168803,3,20250902,2025-09-02,22,12,1,4,3,Germany,1,Direct Enterprise,Completed,6,1404.84,8429.04,0.0653,550.42,7878.62,928.53,5571.18,Exact Duplicate sales_key
+135703,ORD-2025-169307,2,20250918,2025-09-18,46,37,3,19,5,France,3,Direct Enterprise,Completed,2,193.09,386.18,0.0818,31.59,354.59,96.31,192.62,Exact Duplicate sales_key
+137827,ORD-2025-170419,1,20251018,2025-10-18,81,13,1,4,7,Japan,1,Direct Enterprise,Completed,6,2124.05,12744.3,0.0735,936.71,11807.59,1359.48,8156.88,Exact Duplicate sales_key
+139241,ORD-2025-171174,1,20251003,2025-10-03,785,15,1,7,7,Japan,1,Partner / Reseller,Completed,2,525.33,1050.66,0.0687,72.18,978.48,294.31,588.62,Exact Duplicate sales_key
+139618,ORD-2025-171367,1,20251027,2025-10-27,721,20,2,10,1,United States,2,Direct Enterprise,Completed,2,4442.92,8885.84,0.0243,215.93,8669.91,1070.01,2140.02,Exact Duplicate sales_key
+140593,ORD-2025-171854,3,20251024,2025-10-24,7,45,3,16,1,United States,3,Direct Enterprise,Completed,6,3020.97,18125.82,0.0526,953.42,17172.4,1528.65,9171.9,Exact Duplicate sales_key
+141990,ORD-2025-172562,1,20251102,2025-11-02,86,3,1,2,7,Japan,1,Direct Enterprise,Completed,5,755.67,3778.35,0.0627,236.9,3541.45,459.35,2296.75,Exact Duplicate sales_key
+142015,ORD-2025-172575,1,20251120,2025-11-20,2247,7,1,2,3,Germany,1,Partner / Reseller,Completed,2,652.86,1305.72,0.036,47.01,1258.71,377.24,754.48,Exact Duplicate sales_key
+143414,ORD-2025-173296,1,20251126,2025-11-26,75,1,1,1,4,United Kingdom,1,Direct Enterprise,Completed,5,1317.55,6587.75,0.1164,766.81,5820.94,884.51,4422.55,Exact Duplicate sales_key
+143824,ORD-2025-173501,4,20251126,2025-11-26,339,47,3,14,3,Germany,3,Partner / Reseller,Completed,3,465.63,1396.89,0.0335,46.8,1350.09,242.52,727.56,Exact Duplicate sales_key
+145068,ORD-2025-174140,1,20251103,2025-11-03,1736,11,1,3,1,United States,1,Direct Enterprise,Completed,1,1775.57,1775.57,0.0253,44.92,1730.65,981.25,981.25,Exact Duplicate sales_key
+145164,ORD-2025-174185,4,20251124,2025-11-24,108,1,1,1,5,France,1,Direct Enterprise,Completed,6,1318.93,7913.58,0.1354,1071.5,6842.08,880.36,5282.16,Exact Duplicate sales_key
+145984,ORD-2025-174615,2,20251201,2025-12-01,26,7,1,2,6,Netherlands,1,Direct Enterprise,Completed,7,629.54,4406.78,0.108,475.93,3930.85,374.61,2622.27,Exact Duplicate sales_key
+147607,ORD-2025-175422,1,20251231,2025-12-31,145,47,3,14,3,Germany,3,Direct Enterprise,Completed,4,511.81,2047.24,0.0695,142.28,1904.96,231.73,926.92,Exact Duplicate sales_key
+148436,ORD-2025-175830,2,20251208,2025-12-08,216,31,2,11,8,Australia,2,Direct Enterprise,Completed,2,1510.18,3020.36,0.011,33.22,2987.14,386.34,772.68,Exact Duplicate sales_key
+149524,ORD-2025-176380,1,20251228,2025-12-28,652,40,3,18,3,Germany,3,Partner / Reseller,Completed,1,1792.38,1792.38,0.0541,96.97,1695.41,934.78,934.78,Exact Duplicate sales_key
+149852,ORD-2025-176543,1,20251212,2025-12-12,11,41,3,17,2,Canada,3,Direct Enterprise,Completed,9,3610.83,32497.47,0.06,1949.85,30547.62,1745.46,15709.14,Exact Duplicate sales_key

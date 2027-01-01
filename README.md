@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%202%20Validated%20(Ready%20for%20Phase%203)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%203%20Validated%20(Ready%20for%20Phase%204)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -86,10 +86,16 @@ FinSight-Enterprise-Intelligence/
 ├── scripts/
 │   ├── generator_config.json              # Benchmark-calibrated ERP generator config (seed=42)
 │   ├── generate_nexora_erp_data.py        # Deterministic raw ERP data generator (150k+ rows)
-│   └── validate_phase2_generation.py      # 6-gate validation & SHA-256 reproducibility verifier
+│   ├── validate_phase2_generation.py      # Phase 2: 6-gate validation & SHA-256 reproducibility
+│   ├── audit_raw_data_quality.py          # Phase 3: Independent 6-dimension raw data profiler
+│   ├── clean_and_stage_data.py            # Phase 3: Immutable 01_raw -> 02_staging + quarantine ETL
+│   └── validate_phase3_cleaning.py        # Phase 3: Post-cleaning QA, 100% recall check & Excel builder
+├── excel/
+│   └── FinSight_Phase3_Control_Total_Reconciliation.xlsx  # Live-formula Excel audit workbook
 ├── data/
 │   ├── 00_ground_truth/                   # Separate anomaly ground-truth log (1,177 rows) & QA JSON
-│   ├── 01_raw/                            # Immutable generated raw CSVs (gitignored; reproducible via seed=42)
+│   ├── 01_raw/                            # Immutable raw CSVs (gitignored; reproducible via seed=42)
+│   ├── 02_staging/                        # Cleaned staging CSVs (gitignored) + audit JSONs & quarantine
 │   └── samples/                           # 50-row validated CSV samples for GitHub inspection
 └── documentation/
     ├── design-system.md                   # FinSight visual identity, tokens, typography & Power BI rules
@@ -110,7 +116,8 @@ FinSight-Enterprise-Intelligence/
     ├── project-progress.md                # Live milestone tracker (phase, status, validation, commits)
     ├── changelog.md                       # Detailed documentation & milestone change log
     ├── phase-1-business-discovery/        # Complete Phase 1 discovery deliverables (10 documents)
-    └── phase-2-data-research/             # Public dataset evaluation, benchmarks & data design spec
+    ├── phase-2-data-research/             # Public dataset evaluation, benchmarks & baseline QA
+    └── phase-3-data-cleaning/             # Phase 3 data quality audit, cleaning & Excel recon index
 ```
 
 ---
@@ -121,9 +128,10 @@ FinSight-Enterprise-Intelligence/
 | :--- | :--- | :--- | :---: |
 | **Phase 0** | Workspace Optimization, Rules, Skills, Design System & Automated Git/Docs Setup | Completed & Verified | 100% |
 | **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed & Approved | 100% |
-| **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Validated (6/6 Pass) | 100% |
-| **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning Pipeline `01_raw` → `02_staging`, Reconciliation vs. Ground Truth) | Ready — Awaiting Approval | 0% |
-| **Phases 4–11** | SQL DW → Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 5–16) | 0% |
+| **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Approved (6/6 Pass) | 100% |
+| **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning & Quarantine Pipeline, 100% Recall/Precision, `$0.00` Excel Recon) | Completed & Validated (5/5 Pass) | 100% |
+| **Phase 4** | SQL & Data Warehouse (PostgreSQL `staging`/`dw`/`mart` Star Schema DDL, Load & Analytical SQL) | Ready — Awaiting Approval (+ PostgreSQL Setup) | 0% |
+| **Phases 5–11** | Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 7–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 

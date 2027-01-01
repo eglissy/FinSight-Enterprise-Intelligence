@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "raw_immutability_sha256": {
+      "passed": true,
+      "detail": {
+        "raw_files_verified": 12,
+        "mismatches": []
+      }
+    },
+    "post_cleaning_six_dimension_qa": {
+      "passed": true,
+      "detail": {
+        "total_remaining_defects": 0,
+        "defect_breakdown": {
+          "dim_customer_blank_industry": 0,
+          "fact_sales_blank_channel": 0,
+          "fact_budget_blank_version": 0,
+          "fact_sales_duplicates": 0,
+          "fact_expenses_duplicates": 0,
+          "fact_budget_duplicates": 0,
+          "fact_sales_non_iso_dates": 0,
+          "fact_sales_invalid_qty_or_status": 0,
+          "fact_sales_non_canonical_country": 0,
+          "fact_expenses_non_canonical_country": 0,
+          "fact_budget_non_canonical_country": 0,
+          "fact_sales_orphan_cust": 0,
+          "fact_sales_orphan_prod": 0,
+          "fact_sales_orphan_geo": 0,
+          "fact_sales_orphan_date": 0,
+          "fact_expenses_orphan_dept": 0,
+          "fact_expenses_orphan_acct": 0,
+          "fact_budget_orphan_acct": 0
+        },
+        "max_math_errors_usd": {
+          "gross": 0.0,
+          "net": 0.0,
+          "cogs": 0.0
+        }
+      }
+    },
+    "raw_to_staging_reconciliation": {
+      "passed": true,
+      "detail": {
+        "row_diffs": {
+          "sales": 0,
+          "expenses": 0,
+          "budget": 0
+        },
+        "usd_diffs": {
+          "sales_net_revenue": -0.0,
+          "sales_cogs": 0.0,
+          "expenses": 0.0,
+          "budget": 0.0
+        }
+      }
+    },
+    "ground_truth_precision_and_recall": {
+      "passed": true,
+      "detail": {
+        "ground_truth_count": 1177,
+        "remediation_count": 1177,
+        "matched_count": 1177,
+        "missed_count": 0,
+        "false_positive_count": 0,
+        "recall_pct": 100.0,
+        "precision_pct": 100.0
+      }
+    },
+    "excel_reconciliation_workbook_created": {
+      "passed": true,
+      "detail": {
+        "path": "excel\\FinSight_Phase3_Control_Total_Reconciliation.xlsx",
+        "size_bytes": 10821,
+        "annual_pnl_clean": [
+          {
+            "fiscal_year": 2022,
+            "revenue": 181875431.89,
+            "cogs": 95197497.11,
+            "opex": 50575893.01,
+            "nonop_tax": 8757339.67
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 201379744.62,
+            "cogs": 103637334.38,
+            "opex": 55491393.31,
+            "nonop_tax": 10085894.44
+          },
+          {
+            "fiscal_year": 2024,
+            "revenue": 220850987.2,
+            "cogs": 114238844.01,
+            "opex": 60720263.8,
+            "nonop_tax": 11125541.64
+          },
+          {
+            "fiscal_year": 2025,
+            "revenue": 243839379.9,
+            "cogs": 125813238.57,
+            "opex": 66113816.88,
+            "nonop_tax": 12422409.01
+          }
+        ]
+      }
+    }
+  },
+  "passed": true
+}
