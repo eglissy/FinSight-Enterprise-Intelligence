@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 7 (`QA-06B`) Live Power BI Sign-Off, PostgreSQL M Fix & Real Screenshots Archived
+- **What Was Done**:
+  - Applied live visual audit refinements (`hundredPercentStackedColumnChart` on Page 2, `sortDefinition` across Modules 1–3 visuals, `7.5pt` scrollbar-free subtitles) and permanently resolved the Power Query PostgreSQL cyclic FK metadata issue via `[CreateNavigationProperties=false]` (`9e94707`).
+  - Verified all 3 pages (`Executive Overview`, `Financial Performance`, `Customer & Product`) live in Power BI Desktop `2.161.851.0` with exact `$0.00` reconciliation (`$847,945,543.61` Revenue, `$438,886,914.07` COGS, `$232.90M` OpEx, `$133.77M` Net Profit, `-698 bps` Peak Supplier Shock).
+  - Archived all 3 real Power BI Desktop screenshots under `documentation/screenshots/` (`01`, `02`, `03`) and updated `README.md`, `testing-and-validation.md`, `project-progress.md`, `phase-7-financial-commercial/README.md`, and `CHANGELOG.md`.
+
+---
+
 ## 2027-01-01 — Phase 7 (Part 2): Modules 2 (`2A`) & 3 (`3A`) Built Natively in `.pbip` + 19 DAX Measures + Business Insights
 - **What Was Done**:
   - Logged `ADR-016` (`2A Institutional P&L Command`) and `ADR-017` (`3A Commercial & Margin Diagnostics`) in `design-system.md` & `technical-decisions.md`.

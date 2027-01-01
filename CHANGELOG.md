@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ## [Unreleased]
 
+### Fixed & Verified
+- **Phase 7 (`QA-06B`) Live Power BI Desktop Verification, PostgreSQL M Fix & Screenshot Archival** (`2027-01-01`):
+  - Replaced unsupported `stackedColumnChart` with native PBIR `hundredPercentStackedColumnChart` on Module 2 (`Financial Performance`) and added executive `sortDefinition` across Modules 1–3 visuals (`770a9e4`).
+  - Added `[CreateNavigationProperties=false]` to all 12 PostgreSQL Power Query M partitions (`9e94707`), permanently eliminating the PostgreSQL FK cyclic metadata error on `dim_customer` and preserving local `.pbi/` cache across rebuilds.
+  - Verified all 3 dashboards live inside Power BI Desktop `2.161.851.0` (`$0.00` variance, zero visual defects), archived spotless real screenshots (`01-executive-dashboard-powerbi.png`, `02-financial-performance-powerbi.png`, `03-customer-product-powerbi.png`), and embedded all 3 previews in `README.md`.
+
 ### Added
 - **Phase 7 (Part 2): Native Power BI Implementation of Module 2 (`2A`) & Module 3 (`3A`) + Validated Business Insights** (`2027-01-01`):
   - Recorded approved design decisions **`ADR-016` (Module 2 Alternative 2A: Institutional P&L Command)** and **`ADR-017` (Module 3 Alternative 3A: Commercial & Margin Diagnostics)** in `documentation/design-system.md` and `documentation/technical-decisions.md`.
