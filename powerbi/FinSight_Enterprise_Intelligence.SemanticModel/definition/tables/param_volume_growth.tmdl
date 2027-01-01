@@ -1,0 +1,18 @@
+table param_volume_growth
+	lineageTag: b7f4fd22-06d6-52e6-9ca1-1ed7b5385f22
+
+	column volume_growth_pct
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: volume_growth_pct
+
+	partition param_volume_growth = m
+		mode: import
+		source =
+			let
+				Steps = List.Transform({-15..15}, each _ / 100),
+				Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"volume_growth_pct"}),
+				Typed = Table.TransformColumnTypes(Tbl, {{"volume_growth_pct", type number}})
+			in
+				Typed

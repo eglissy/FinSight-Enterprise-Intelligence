@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 8 (Part 2): Live PostgreSQL `dw.fact_forecast` Verification & Native Power BI Implementation of Modules 4 (`4A`) & 5 (`5A`)** (`2027-01-01`):
+  - Verified live PostgreSQL `dw.fact_forecast` load (`6,912` rows, `$0.00` tie-out: Base Rev `$265,783,073.50`, Base NP `$47,235,983.53`, Best NP `$57,535,214.79`, Worst NP `$35,441,471.52`) in `phase8_postgres_reconciliation.csv`.
+  - Recorded approved design decisions **`ADR-018` (Module 4 Alternative 4A: Trajectory & Accuracy Command)** and **`ADR-019` (Module 5 Alternative 5A: Executive What-If Simulator)** in `documentation/design-system.md` and `documentation/technical-decisions.md`.
+  - Authored `powerbi/tmdl/06_phase8_forecast_and_scenarios.tmdl` adding `fact_forecast`, 4 interactive What-If Parameter tables (`param_volume_growth`, `param_pricing_lever`, `param_cogs_inflation`, `param_opex_shift`), 3 analytical helper dims (`dim_backtest_models`, `dim_scenario_compare`, `dim_tornado_levers`), 5 active Star Schema relationships (`21` total), and 46 new DAX measures (`132` total).
+  - Created `finsight_forecasting_bg.svg` & `finsight_scenarios_bg.svg` and rebuilt `powerbi/FinSight_Enterprise_Intelligence.pbip` with `6` pages & `64` native visuals (`validate_pbip_integrity.py` `PASS`: `78/78` JSONs, `25/25` TMDLs, `0` errors).
 - **Phase 8 (Part 1): Python ETS Forecasting Engine, Holdout Backtesting, SQL `dw.fact_forecast` Loader & Modules 4–5 Design Review** (`2027-01-01`):
   - Built deterministic forecasting & backtesting engine (`scripts/run_phase8_forecasting.py`, `seed=42`) evaluating `Seasonal Naive (Drift)`, `Holt-Winters Multiplicative ETS`, and `Damped-Trend ETS` on a strict unseen `FY2025` holdout split (`Champion Blended ETS` won with `2.53%` Rev WAPE vs `2.76%` benchmark, `1.59%` OpEx WAPE, `6.81%` Net Profit WAPE, `-1.68%` conservative bias).
   - Generated `6,912` penny-reconciled rows (`$0.00` diff) in `data/02_staging/fact_forecast_clean.csv` + `data/samples/fact_forecast_sample.csv` covering FY2025 holdout predictions and FY2026 **Worst (`$35.44M` NP)**, **Base (`$47.24M` NP)**, and **Best (`$57.54M` NP)** scenarios plus `80%` prediction intervals and `BQ-19` Tornado sensitivities (`+1%` Pricing `+$2.11M` = `2.0×` Volume, `3.8×` OpEx).

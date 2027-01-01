@@ -19,4 +19,12 @@ ref table fact_sales
 ref table fact_expenses
 ref table fact_budget
 ref table dim_waterfall_bridge
+ref table fact_forecast
+ref table param_volume_growth
+ref table param_pricing_lever
+ref table param_cogs_inflation
+ref table param_opex_shift
+ref table dim_backtest_models
+ref table dim_scenario_compare
+ref table dim_tornado_levers
 ref table _Measures

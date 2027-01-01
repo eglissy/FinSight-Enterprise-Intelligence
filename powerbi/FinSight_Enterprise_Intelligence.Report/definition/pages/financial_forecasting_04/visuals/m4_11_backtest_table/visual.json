@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "m4_11_backtest_table",
+  "position": {
+    "x": 740,
+    "y": 440,
+    "z": 4100,
+    "height": 244,
+    "width": 524,
+    "tabOrder": 4100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_backtest_models"
+                    }
+                  },
+                  "Property": "model_label"
+                }
+              },
+              "queryRef": "dim_backtest_models.model_label",
+              "nativeQueryRef": "model_label",
+              "displayName": "Candidate Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_backtest_models"
+                    }
+                  },
+                  "Property": "rev_wape"
+                }
+              },
+              "queryRef": "dim_backtest_models.rev_wape",
+              "nativeQueryRef": "rev_wape",
+              "displayName": "Rev WAPE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_backtest_models"
+                    }
+                  },
+                  "Property": "rev_bias"
+                }
+              },
+              "queryRef": "dim_backtest_models.rev_bias",
+              "nativeQueryRef": "rev_bias",
+              "displayName": "Bias %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_backtest_models"
+                    }
+                  },
+                  "Property": "opex_wape"
+                }
+              },
+              "queryRef": "dim_backtest_models.opex_wape",
+              "nativeQueryRef": "opex_wape",
+              "displayName": "OpEx WAPE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_backtest_models"
+                    }
+                  },
+                  "Property": "net_profit_wape"
+                }
+              },
+              "queryRef": "dim_backtest_models.net_profit_wape",
+              "nativeQueryRef": "net_profit_wape",
+              "displayName": "Net Pft WAPE"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2025 Unseen Holdout Backtest Scorecard (Train FY22-24 -> Test FY25)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Champion Blended ETS Beats Seasonal Naive Across Revenue, OpEx & Net Profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

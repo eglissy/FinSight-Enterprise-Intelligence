@@ -1,0 +1,79 @@
+table fact_forecast
+	lineageTag: bc3e2d9d-c76e-5e5e-a267-1df0e1b74440
+
+	column forecast_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: forecast_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column geography_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column business_unit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit_key
+
+	column account_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+
+	column scenario_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column model_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column is_holdout_test
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_holdout_test
+
+	column forecast_amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: forecast_amount
+
+	column lower_bound
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: lower_bound
+
+	column upper_bound
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: upper_bound
+
+	partition fact_forecast = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
+				dw_fact_forecast = Source{[Schema="dw",Item="fact_forecast"]}[Data]
+			in
+				dw_fact_forecast

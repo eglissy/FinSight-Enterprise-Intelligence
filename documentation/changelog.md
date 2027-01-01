@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 8 (Part 2): PostgreSQL `dw.fact_forecast` Verified Live & Modules 4 (`4A`) + 5 (`5A`) Built in `.pbip`
+- **What Was Done**:
+  - Verified live PostgreSQL `dw.fact_forecast` load via `phase8_postgres_reconciliation.csv` (exact `$0.00` penny match on FY2026 Base/Best/Worst P&L).
+  - Logged `ADR-018` (`4A`) and `ADR-019` (`5A`), authored `powerbi/tmdl/06_phase8_forecast_and_scenarios.tmdl` (`fact_forecast`, 4 What-If Parameter tables, 3 analytical dims, 5 active Star Schema links → `21` total, 46 DAX measures → `132` total), created Module 4 & 5 SVG shells, and rebuilt `FinSight_Enterprise_Intelligence.pbip` (`6` pages, `64` visuals).
+- **Validation**: `scripts/validate_pbip_integrity.py` `PASS` (`78/78` JSONs, `25/25` TMDLs, `132` defined measures, `21` active relationships, `0` errors). Ready for live Power BI Desktop verification & screenshot archival.
+
+---
+
 ## 2027-01-01 — Phase 8 (Part 1): Python ETS Forecasting, Holdout Backtest, SQL Loader & Modules 4–5 Design Review
 - **What Was Done**:
   - Built `scripts/run_phase8_forecasting.py` (`seed=42`) evaluating 3 candidate models on unseen `FY2025` holdout (`Champion Blended ETS`: `2.53%` Rev WAPE, `1.59%` OpEx WAPE, `6.81%` Net Profit WAPE), extracting 4-year seasonal indices (`1.313×` Dec peak vs `0.841×` Jan trough), and generating `6,912` penny-reconciled rows (`$0.00` diff) for `dw.fact_forecast`.

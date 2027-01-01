@@ -1,0 +1,54 @@
+table dim_backtest_models
+	lineageTag: aeae8480-0d35-59b5-80d8-e820262ed53d
+
+	column model_order
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: model_order
+
+	column model_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_label
+		sortByColumn: model_order
+
+	column rev_wape
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: rev_wape
+
+	column rev_bias
+		dataType: double
+		formatString: +0.00%;-0.00%;0.00%
+		summarizeBy: none
+		sourceColumn: rev_bias
+
+	column opex_wape
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: opex_wape
+
+	column net_profit_wape
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: net_profit_wape
+
+	partition dim_backtest_models = m
+		mode: import
+		source =
+			let
+				Source = #table(
+					type table [model_order = Int64.Type, model_label = text, rev_wape = number, rev_bias = number, opex_wape = number, net_profit_wape = number],
+					{
+						{1, "Champion Blended ETS (Winner)", 0.0253, -0.0168, 0.0159, 0.0681},
+						{2, "Seasonal Naive (Drift Benchmark)", 0.0276, -0.0117, 0.0185, 0.0829},
+						{3, "Holt-Winters Multiplicative ETS", 0.0305, -0.0257, 0.0182, 0.0718},
+						{4, "Damped-Trend Multiplicative ETS", 0.0371, -0.0350, 0.0249, 0.0808}
+					}
+				)
+			in
+				Source

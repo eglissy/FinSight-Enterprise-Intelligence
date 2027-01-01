@@ -1,0 +1,18 @@
+table param_opex_shift
+	lineageTag: f1c5e836-c09b-5f10-86c5-99a30ac1d225
+
+	column opex_shift_pct
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: opex_shift_pct
+
+	partition param_opex_shift = m
+		mode: import
+		source =
+			let
+				Steps = List.Transform({-10..10}, each _ / 100),
+				Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"opex_shift_pct"}),
+				Typed = Table.TransformColumnTypes(Tbl, {{"opex_shift_pct", type number}})
+			in
+				Typed

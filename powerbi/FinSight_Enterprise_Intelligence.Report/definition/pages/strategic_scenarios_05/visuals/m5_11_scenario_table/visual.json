@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "m5_11_scenario_table",
+  "position": {
+    "x": 512,
+    "y": 440,
+    "z": 4000,
+    "height": 244,
+    "width": 388,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_scenario_compare"
+                    }
+                  },
+                  "Property": "scenario_label"
+                }
+              },
+              "queryRef": "dim_scenario_compare.scenario_label",
+              "nativeQueryRef": "scenario_label",
+              "displayName": "Scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scenario Compare Revenue"
+                }
+              },
+              "queryRef": "_Measures.Scenario Compare Revenue",
+              "nativeQueryRef": "Scenario Compare Revenue",
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scenario Compare Gross Margin %"
+                }
+              },
+              "queryRef": "_Measures.Scenario Compare Gross Margin %",
+              "nativeQueryRef": "Scenario Compare Gross Margin %",
+              "displayName": "GM %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scenario Compare Net Profit"
+                }
+              },
+              "queryRef": "_Measures.Scenario Compare Net Profit",
+              "nativeQueryRef": "Scenario Compare Net Profit",
+              "displayName": "Net Profit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scenario Compare Net Margin %"
+                }
+              },
+              "queryRef": "_Measures.Scenario Compare Net Margin %",
+              "nativeQueryRef": "Scenario Compare Net Margin %",
+              "displayName": "NM %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scenario P&L Summary Matrix'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY25 Actual, FY26 Worst/Base/Best & Live What-If'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

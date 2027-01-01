@@ -93,3 +93,28 @@ relationship rel_fact_budget_dim_account
 	toColumn: dim_account.account_key
 	crossFilteringBehavior: oneDirection
 	isActive: true
+
+relationship rel_fact_forecast_date
+	fromColumn: fact_forecast.date_key
+	toColumn: dim_date.date_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_forecast_geography
+	fromColumn: fact_forecast.geography_key
+	toColumn: dim_geography.geography_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_forecast_bu
+	fromColumn: fact_forecast.business_unit_key
+	toColumn: dim_business_unit.business_unit_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_forecast_account
+	fromColumn: fact_forecast.account_key
+	toColumn: dim_account.account_key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_fact_forecast_scenario
+	fromColumn: fact_forecast.scenario_key
+	toColumn: dim_scenario.scenario_key
+	crossFilteringBehavior: oneDirection

@@ -55,6 +55,16 @@
           "name": "finsight_customer_product_bg.svg",
           "path": "finsight_customer_product_bg.svg",
           "type": "Image"
+        },
+        {
+          "name": "finsight_forecasting_bg.svg",
+          "path": "finsight_forecasting_bg.svg",
+          "type": "Image"
+        },
+        {
+          "name": "finsight_scenarios_bg.svg",
+          "path": "finsight_scenarios_bg.svg",
+          "type": "Image"
         }
       ]
     }

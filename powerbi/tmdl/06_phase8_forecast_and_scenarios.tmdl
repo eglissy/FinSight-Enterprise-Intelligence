@@ -1,0 +1,683 @@
+createOrReplace
+
+	table fact_forecast
+
+		column forecast_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: forecast_key
+
+		column date_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: date_key
+
+		column geography_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: geography_key
+
+		column business_unit_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: business_unit_key
+
+		column account_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: account_key
+
+		column scenario_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: scenario_key
+
+		column model_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: model_name
+
+		column is_holdout_test
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: is_holdout_test
+
+		column forecast_amount
+			dataType: decimal
+			isHidden
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			summarizeBy: none
+			sourceColumn: forecast_amount
+
+		column lower_bound
+			dataType: decimal
+			isHidden
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			summarizeBy: none
+			sourceColumn: lower_bound
+
+		column upper_bound
+			dataType: decimal
+			isHidden
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			summarizeBy: none
+			sourceColumn: upper_bound
+
+		partition fact_forecast = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
+					dw_fact_forecast = Source{[Schema="dw",Item="fact_forecast"]}[Data]
+				in
+					dw_fact_forecast
+
+	table param_volume_growth
+
+		column volume_growth_pct
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: volume_growth_pct
+
+		partition param_volume_growth = m
+			mode: import
+			source =
+				let
+					Steps = List.Transform({-15..15}, each _ / 100),
+					Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"volume_growth_pct"}),
+					Typed = Table.TransformColumnTypes(Tbl, {{"volume_growth_pct", type number}})
+				in
+					Typed
+
+	table param_pricing_lever
+
+		column pricing_lever_pct
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: pricing_lever_pct
+
+		partition param_pricing_lever = m
+			mode: import
+			source =
+				let
+					Steps = List.Transform({-10..16}, each _ / 200),
+					Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"pricing_lever_pct"}),
+					Typed = Table.TransformColumnTypes(Tbl, {{"pricing_lever_pct", type number}})
+				in
+					Typed
+
+	table param_cogs_inflation
+
+		column cogs_inflation_pct
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: cogs_inflation_pct
+
+		partition param_cogs_inflation = m
+			mode: import
+			source =
+				let
+					Steps = List.Transform({-8..10}, each _ / 100),
+					Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"cogs_inflation_pct"}),
+					Typed = Table.TransformColumnTypes(Tbl, {{"cogs_inflation_pct", type number}})
+				in
+					Typed
+
+	table param_opex_shift
+
+		column opex_shift_pct
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: opex_shift_pct
+
+		partition param_opex_shift = m
+			mode: import
+			source =
+				let
+					Steps = List.Transform({-10..10}, each _ / 100),
+					Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"opex_shift_pct"}),
+					Typed = Table.TransformColumnTypes(Tbl, {{"opex_shift_pct", type number}})
+				in
+					Typed
+
+	table dim_backtest_models
+
+		column model_order
+			dataType: int64
+			isKey
+			summarizeBy: none
+			sourceColumn: model_order
+
+		column model_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: model_label
+			sortByColumn: model_order
+
+		column rev_wape
+			dataType: double
+			formatString: 0.00%
+			summarizeBy: none
+			sourceColumn: rev_wape
+
+		column rev_bias
+			dataType: double
+			formatString: +0.00%;-0.00%;0.00%
+			summarizeBy: none
+			sourceColumn: rev_bias
+
+		column opex_wape
+			dataType: double
+			formatString: 0.00%
+			summarizeBy: none
+			sourceColumn: opex_wape
+
+		column net_profit_wape
+			dataType: double
+			formatString: 0.00%
+			summarizeBy: none
+			sourceColumn: net_profit_wape
+
+		partition dim_backtest_models = m
+			mode: import
+			source =
+				let
+					Source = #table(
+						type table [model_order = Int64.Type, model_label = text, rev_wape = number, rev_bias = number, opex_wape = number, net_profit_wape = number],
+						{
+							{1, "Champion Blended ETS (Winner)", 0.0253, -0.0168, 0.0159, 0.0681},
+							{2, "Seasonal Naive (Drift Benchmark)", 0.0276, -0.0117, 0.0185, 0.0829},
+							{3, "Holt-Winters Multiplicative ETS", 0.0305, -0.0257, 0.0182, 0.0718},
+							{4, "Damped-Trend Multiplicative ETS", 0.0371, -0.0350, 0.0249, 0.0808}
+						}
+					)
+				in
+					Source
+
+	table dim_scenario_compare
+
+		column scenario_order
+			dataType: int64
+			isKey
+			summarizeBy: none
+			sourceColumn: scenario_order
+
+		column scenario_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scenario_label
+			sortByColumn: scenario_order
+
+		partition dim_scenario_compare = m
+			mode: import
+			source =
+				let
+					Source = #table(
+						type table [scenario_order = Int64.Type, scenario_label = text],
+						{
+							{1, "FY2025 Actual"},
+							{2, "FY2026 Worst Case"},
+							{3, "FY2026 Base Case"},
+							{4, "FY2026 Best Case"},
+							{5, "Custom What-If"}
+						}
+					)
+				in
+					Source
+
+	table dim_tornado_levers
+
+		column lever_order
+			dataType: int64
+			isKey
+			summarizeBy: none
+			sourceColumn: lever_order
+
+		column lever_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: lever_name
+			sortByColumn: lever_order
+
+		partition dim_tornado_levers = m
+			mode: import
+			source =
+				let
+					Source = #table(
+						type table [lever_order = Int64.Type, lever_name = text],
+						{
+							{1, "Pricing (+1%)"},
+							{2, "COGS Reduction (-1%)"},
+							{3, "Volume Growth (+1%)"},
+							{4, "OpEx Optimization (-1%)"}
+						}
+					)
+				in
+					Source
+
+	relationship rel_fact_forecast_date
+		fromColumn: fact_forecast.date_key
+		toColumn: dim_date.date_key
+		crossFilteringBehavior: oneDirection
+
+	relationship rel_fact_forecast_geography
+		fromColumn: fact_forecast.geography_key
+		toColumn: dim_geography.geography_key
+		crossFilteringBehavior: oneDirection
+
+	relationship rel_fact_forecast_bu
+		fromColumn: fact_forecast.business_unit_key
+		toColumn: dim_business_unit.business_unit_key
+		crossFilteringBehavior: oneDirection
+
+	relationship rel_fact_forecast_account
+		fromColumn: fact_forecast.account_key
+		toColumn: dim_account.account_key
+		crossFilteringBehavior: oneDirection
+
+	relationship rel_fact_forecast_scenario
+		fromColumn: fact_forecast.scenario_key
+		toColumn: dim_scenario.scenario_key
+		crossFilteringBehavior: oneDirection
+
+	ref table _Measures
+
+		measure 'Forecast Revenue (Forward)' =
+				VAR _hasScen = ISFILTERED(dim_scenario[scenario_name])
+				RETURN
+					IF(
+						_hasScen,
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_account[statement_section] = "Revenue"
+						),
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_scenario[scenario_name] = "Base Case",
+							dim_account[statement_section] = "Revenue"
+						)
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Revenue Lower 80%' =
+				CALCULATE(
+					SUM(fact_forecast[lower_bound]),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "Revenue"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Revenue Upper 80%' =
+				CALCULATE(
+					SUM(fact_forecast[upper_bound]),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "Revenue"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast COGS (Forward)' =
+				VAR _hasScen = ISFILTERED(dim_scenario[scenario_name])
+				RETURN
+					IF(
+						_hasScen,
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_account[statement_section] = "COGS"
+						),
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_scenario[scenario_name] = "Base Case",
+							dim_account[statement_section] = "COGS"
+						)
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast OpEx (Forward)' =
+				VAR _hasScen = ISFILTERED(dim_scenario[scenario_name])
+				RETURN
+					IF(
+						_hasScen,
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_account[statement_section] = "Operating Expenses"
+						),
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_scenario[scenario_name] = "Base Case",
+							dim_account[statement_section] = "Operating Expenses"
+						)
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Non-Op & Tax (Forward)' =
+				VAR _hasScen = ISFILTERED(dim_scenario[scenario_name])
+				RETURN
+					IF(
+						_hasScen,
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_account[statement_section] = "Non-Operating & Tax"
+						),
+						CALCULATE(
+							SUM(fact_forecast[forecast_amount]),
+							fact_forecast[is_holdout_test] = FALSE(),
+							dim_scenario[scenario_name] = "Base Case",
+							dim_account[statement_section] = "Non-Operating & Tax"
+						)
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Gross Profit (Forward)' = [Forecast Revenue (Forward)] - [Forecast COGS (Forward)]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast EBIT (Forward)' = [Forecast Gross Profit (Forward)] - [Forecast OpEx (Forward)]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Net Profit (Forward)' = [Forecast EBIT (Forward)] - [Forecast Non-Op & Tax (Forward)]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Forecast Net Margin %' = DIVIDE([Forecast Net Profit (Forward)], [Forecast Revenue (Forward)])
+			formatString: 0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Holdout Forecast Revenue' =
+				CALCULATE(
+					SUM(fact_forecast[forecast_amount]),
+					fact_forecast[is_holdout_test] = TRUE(),
+					dim_account[statement_section] = "Revenue"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Holdout Revenue WAPE %' =
+				VAR _months =
+					ADDCOLUMNS(
+						VALUES(dim_date[year_month]),
+						"_act", CALCULATE([Total Revenue], dim_date[fiscal_year] = 2025),
+						"_fc", [Holdout Forecast Revenue]
+					)
+				VAR _absErr = SUMX(_months, IF(NOT ISBLANK([_fc]), ABS([_fc] - [_act]), 0))
+				VAR _sumAct = SUMX(_months, IF(NOT ISBLANK([_fc]), [_act], 0))
+				RETURN
+					DIVIDE(_absErr, _sumAct)
+			formatString: 0.00%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Revenue Seasonal Index' =
+				VAR _mTot = CALCULATE([Total Revenue], KEEPFILTERS(dim_date[fiscal_year] <= 2025))
+				VAR _allAvg =
+					DIVIDE(
+						CALCULATE([Total Revenue], REMOVEFILTERS(dim_date[month_short], dim_date[month_num]), dim_date[fiscal_year] <= 2025),
+						12
+					)
+				RETURN
+					DIVIDE(_mTot, _allAvg)
+			formatString: 0.00"x"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'OpEx Seasonal Index' =
+				VAR _mTot = CALCULATE([Operating Expenses], KEEPFILTERS(dim_date[fiscal_year] <= 2025))
+				VAR _allAvg =
+					DIVIDE(
+						CALCULATE([Operating Expenses], REMOVEFILTERS(dim_date[month_short], dim_date[month_num]), dim_date[fiscal_year] <= 2025),
+						12
+					)
+				RETURN
+					DIVIDE(_mTot, _allAvg)
+			formatString: 0.00"x"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Base FY26 Revenue' =
+				CALCULATE(
+					SUM(fact_forecast[forecast_amount]),
+					REMOVEFILTERS(dim_date),
+					REMOVEFILTERS(dim_scenario),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "Revenue"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Base FY26 COGS' =
+				CALCULATE(
+					SUM(fact_forecast[forecast_amount]),
+					REMOVEFILTERS(dim_date),
+					REMOVEFILTERS(dim_scenario),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "COGS"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Base FY26 OpEx' =
+				CALCULATE(
+					SUM(fact_forecast[forecast_amount]),
+					REMOVEFILTERS(dim_date),
+					REMOVEFILTERS(dim_scenario),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "Operating Expenses"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Base FY26 EBIT' = [Base FY26 Revenue] - [Base FY26 COGS] - [Base FY26 OpEx]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Base FY26 Net Profit' =
+				[Base FY26 EBIT] -
+				CALCULATE(
+					SUM(fact_forecast[forecast_amount]),
+					REMOVEFILTERS(dim_date),
+					REMOVEFILTERS(dim_scenario),
+					fact_forecast[is_holdout_test] = FALSE(),
+					dim_scenario[scenario_name] = "Base Case",
+					dim_account[statement_section] = "Non-Operating & Tax"
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Selected Volume Lever %' = SELECTEDVALUE(param_volume_growth[volume_growth_pct], 0)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Selected Pricing Lever %' = SELECTEDVALUE(param_pricing_lever[pricing_lever_pct], 0)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Selected COGS Lever %' = SELECTEDVALUE(param_cogs_inflation[cogs_inflation_pct], 0)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Selected OpEx Lever %' = SELECTEDVALUE(param_opex_shift[opex_shift_pct], 0)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 Revenue' = [Base FY26 Revenue] * (1 + [Selected Volume Lever %]) * (1 + [Selected Pricing Lever %])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 COGS' = [Base FY26 COGS] * (1 + [Selected Volume Lever %]) * (1 + [Selected COGS Lever %])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 Gross Profit' = [Simulated FY26 Revenue] - [Simulated FY26 COGS]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 Gross Margin %' = DIVIDE([Simulated FY26 Gross Profit], [Simulated FY26 Revenue])
+			formatString: 0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 OpEx' = [Base FY26 OpEx] * (1 + [Selected OpEx Lever %])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 EBIT' = [Simulated FY26 Gross Profit] - [Simulated FY26 OpEx]
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated FY26 Net Profit' = [Base FY26 Net Profit] + ([Simulated FY26 EBIT] - [Base FY26 EBIT]) * (1 - 0.2076)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Simulated Net Margin %' = DIVIDE([Simulated FY26 Net Profit], [Simulated FY26 Revenue])
+			formatString: 0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Tornado 1% Net Profit Impact' =
+				VAR _ord = SELECTEDVALUE(dim_tornado_levers[lever_order])
+				VAR _taxFactor = 1 - 0.2076
+				RETURN
+					SWITCH(
+						_ord,
+						1, [Base FY26 Revenue] * 0.01 * _taxFactor,
+						2, [Base FY26 COGS] * 0.01 * _taxFactor,
+						3, ([Base FY26 Revenue] - [Base FY26 COGS]) * 0.01 * _taxFactor,
+						4, [Base FY26 OpEx] * 0.01 * _taxFactor,
+						BLANK()
+					)
+			formatString: +\$#,0.00;(\$#,0.00);\$0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Scenario Compare Revenue' =
+				VAR _ord = SELECTEDVALUE(dim_scenario_compare[scenario_order])
+				RETURN
+					SWITCH(
+						_ord,
+						1, CALCULATE([Total Revenue], REMOVEFILTERS(dim_date), dim_date[fiscal_year] = 2025),
+						2, CALCULATE(SUM(fact_forecast[forecast_amount]), REMOVEFILTERS(dim_date), fact_forecast[is_holdout_test] = FALSE(), dim_scenario[scenario_name] = "Worst Case", dim_account[statement_section] = "Revenue"),
+						3, [Base FY26 Revenue],
+						4, CALCULATE(SUM(fact_forecast[forecast_amount]), REMOVEFILTERS(dim_date), fact_forecast[is_holdout_test] = FALSE(), dim_scenario[scenario_name] = "Best Case", dim_account[statement_section] = "Revenue"),
+						5, [Simulated FY26 Revenue],
+						BLANK()
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Scenario Compare Net Profit' =
+				VAR _ord = SELECTEDVALUE(dim_scenario_compare[scenario_order])
+				RETURN
+					SWITCH(
+						_ord,
+						1, CALCULATE([Net Profit], REMOVEFILTERS(dim_date), dim_date[fiscal_year] = 2025),
+						2, CALCULATE([Forecast Net Profit (Forward)], REMOVEFILTERS(dim_date), dim_scenario[scenario_name] = "Worst Case"),
+						3, [Base FY26 Net Profit],
+						4, CALCULATE([Forecast Net Profit (Forward)], REMOVEFILTERS(dim_date), dim_scenario[scenario_name] = "Best Case"),
+						5, [Simulated FY26 Net Profit],
+						BLANK()
+					)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Scenario Compare Gross Margin %' =
+				VAR _ord = SELECTEDVALUE(dim_scenario_compare[scenario_order])
+				RETURN
+					SWITCH(
+						_ord,
+						1, CALCULATE([Gross Margin %], REMOVEFILTERS(dim_date), dim_date[fiscal_year] = 2025),
+						2, DIVIDE(CALCULATE([Forecast Gross Profit (Forward)], REMOVEFILTERS(dim_date), dim_scenario[scenario_name] = "Worst Case"), [Scenario Compare Revenue]),
+						3, DIVIDE([Base FY26 Revenue] - [Base FY26 COGS], [Base FY26 Revenue]),
+						4, DIVIDE(CALCULATE([Forecast Gross Profit (Forward)], REMOVEFILTERS(dim_date), dim_scenario[scenario_name] = "Best Case"), [Scenario Compare Revenue]),
+						5, [Simulated FY26 Gross Margin %],
+						BLANK()
+					)
+			formatString: 0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Scenario Compare Net Margin %' = DIVIDE([Scenario Compare Net Profit], [Scenario Compare Revenue])
+			formatString: 0.0%
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Dynamic Fcst Subtitle' =
+				VAR _sc = IF(HASONEVALUE(dim_scenario[scenario_name]), SELECTEDVALUE(dim_scenario[scenario_name]), "Base Case")
+				VAR _reg = IF(HASONEVALUE(dim_geography[region_name]), SELECTEDVALUE(dim_geography[region_name]), "All Regions")
+				VAR _bu = IF(HASONEVALUE(dim_business_unit[bu_code]), SELECTEDVALUE(dim_business_unit[bu_code]), "All BUs")
+				RETURN
+					"FY2022-FY2026 | " & _sc & " | " & _reg & " | " & _bu & " | USD"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'Dynamic Scen Subtitle' =
+				"Vol " & FORMAT([Selected Volume Lever %], "+0.0%;-0.0%;0.0%") &
+				" | Price " & FORMAT([Selected Pricing Lever %], "+0.0%;-0.0%;0.0%") &
+				" | COGS " & FORMAT([Selected COGS Lever %], "+0.0%;-0.0%;0.0%") &
+				" | OpEx " & FORMAT([Selected OpEx Lever %], "+0.0%;-0.0%;0.0%")
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Fcst Rev Sublabel' =
+				VAR _fy25 = CALCULATE([Total Revenue], REMOVEFILTERS(dim_date), dim_date[fiscal_year] = 2025)
+				VAR _yoy = DIVIDE([Forecast Revenue (Forward)] - _fy25, _fy25)
+				RETURN
+					UNICHAR(9650) & " " & FORMAT(_yoy, "+0.0%;-0.0%;0.0%") & " vs FY25 | 80% Band"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Fcst OpEx Sublabel' =
+				VAR _rat = DIVIDE([Forecast OpEx (Forward)], [Forecast Revenue (Forward)])
+				RETURN
+					FORMAT(_rat, "0.0%") & " of Rev | -38 bps Leverage"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Fcst NP Sublabel' =
+				VAR _fy25 = CALCULATE([Net Profit], REMOVEFILTERS(dim_date), dim_date[fiscal_year] = 2025)
+				VAR _yoy = DIVIDE([Forecast Net Profit (Forward)] - _fy25, _fy25)
+				RETURN
+					"Margin " & FORMAT([Forecast Net Margin %], "0.0%") & " | " & FORMAT(_yoy, "+0.0%;-0.0%;0.0%") & " YoY"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Fcst WAPE Sublabel' = "Beats Naive 2.76% | Bias -1.68%"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Sim Rev Sublabel' =
+				VAR _d = DIVIDE([Simulated FY26 Revenue] - [Base FY26 Revenue], 1000000)
+				RETURN
+					"vs Base " & FORMAT(_d, "+$#,0.00;-$#,0.00;$0.00") & "M"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Sim GM Sublabel' =
+				VAR _baseGM = DIVIDE([Base FY26 Revenue] - [Base FY26 COGS], [Base FY26 Revenue])
+				VAR _bps = ([Simulated FY26 Gross Margin %] - _baseGM) * 10000
+				RETURN
+					"Base " & FORMAT(_baseGM, "0.0%") & " (" & FORMAT(_bps, "+#,0;-#,0;0") & " bps)"
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Sim EBIT Sublabel' =
+				"EBIT Margin " & FORMAT(DIVIDE([Simulated FY26 EBIT], [Simulated FY26 Revenue]), "0.0%")
+			displayFolder: 08_Phase8_Forecast_and_Scenarios
+
+		measure 'KPI Sim NP Sublabel' =
+				VAR _d = DIVIDE([Simulated FY26 Net Profit] - [Base FY26 Net Profit], 1000000)
+				RETURN
+					"vs Base " & FORMAT(_d, "+$#,0.00;-$#,0.00;$0.00") & "M | NM " & FORMAT([Simulated Net Margin %], "0.0%")
+			displayFolder: 08_Phase8_Forecast_and_Scenarios

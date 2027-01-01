@@ -1,14 +1,15 @@
 # DAX & Power BI Semantic Model Documentation — FinSight Enterprise Intelligence
 
-**Status**: Phase 5–7 Production Semantic Model (`14` Tables, `16` Active Star Schema Relationships, **`86` Explicit DAX Measures**) — Verified Live in Power BI Desktop (`QA-05` `$0.00` 3-Way Reconciliation Pass)  
+**Status**: Phase 5–8 Production Semantic Model (`22` Tables, `21` Active Star Schema Relationships, **`132` Explicit DAX Measures**) — Modules 1–3 Verified Live (`QA-06B` Pass), Modules 4–5 Built & Validated (`78/78` JSONs `PASS`)  
 **Last Updated**: 2027-01-01  
-**Target Platform**: Microsoft Power BI Desktop (`2.161.851.0` verified locally) + PostgreSQL `19.0` (`finsight_dw`, Import Mode)  
+**Target Platform**: Microsoft Power BI Desktop (`2.161.851.0` verified locally) + PostgreSQL `19.0` (`finsight_dw`, Import Mode, `[CreateNavigationProperties=false]`)  
 **Executable TMDL Scripts**:
 - [01_load_star_schema_tables.tmdl](../powerbi/tmdl/01_load_star_schema_tables.tmdl)
 - [02_star_schema_relationships.tmdl](../powerbi/tmdl/02_star_schema_relationships.tmdl)
 - [03_finsight_dax_measures.tmdl](../powerbi/tmdl/03_finsight_dax_measures.tmdl)
 - [04_phase6_executive_dashboard_extras.tmdl](../powerbi/tmdl/04_phase6_executive_dashboard_extras.tmdl)
 - [05_phase7_financial_commercial_measures.tmdl](../powerbi/tmdl/05_phase7_financial_commercial_measures.tmdl)
+- [06_phase8_forecast_and_scenarios.tmdl](../powerbi/tmdl/06_phase8_forecast_and_scenarios.tmdl)
 - Unified script: [FinSight_ALL_IN_ONE.tmdl](../powerbi/tmdl/FinSight_ALL_IN_ONE.tmdl)
 - Native Power BI Project: [FinSight_Enterprise_Intelligence.pbip](../powerbi/FinSight_Enterprise_Intelligence.pbip)
 - Visual theme: [powerbi/theme/finsight-theme.json](../powerbi/theme/finsight-theme.json)
@@ -30,7 +31,7 @@
 
 ---
 
-## 2. Explicit DAX Measure Catalog (`86` Measures across `7` Folders)
+## 2. Explicit DAX Measure Catalog (`132` Measures across `8` Folders)
 
 | Display Folder | Measure Count | Key Measures & Design Pattern |
 | :--- | :---: | :--- |
@@ -41,6 +42,7 @@
 | **`05_UX_and_Polarity`** | 4 | WCAG AA conditional formatting color measures (`Revenue Var Color`, `OpEx Var Color` with inverted cost polarity, `Net Profit Var Color`) returning `#15803D` / `#B91C1C` / `#475569` + `Data Disclosure Footer` |
 | **`06_Executive_Dashboard_UX`** | 8 | Phase 6 Waterfall Bridge (`Net Profit Bridge Value` over disconnected `dim_waterfall_bridge`), 5 dynamic KPI sublabels (`KPI Revenue/Gross Profit/OpEx/EBIT/Net Profit Sublabel`), `Dynamic Exec Subtitle`, `Regional Rev Var Label` |
 | **`07_Phase7_Financial_Commercial`** | 19 | Phase 7 operating leverage (`COGS % of Revenue`), P&L formatting (`PnL Line % of Revenue`, `PnL Line Var % Label`), Supplier COGS Shock isolation (`Pre-Jul2024 Gross Margin %`, `Post-Jul2024 Gross Margin %`, `Supplier Shock GM Delta (bps)`, `Supplier Shock Max (bps)`), `Customer Segment Share %`, and 11 dynamic Module 2 & 3 subtitles/KPI reference labels |
+| **`08_Phase8_Forecast_and_Scenarios`** | 46 | Phase 8 FY2026 forecast measures (`Forecast Revenue/OpEx/Net Profit (Forward)`, `Lower/Upper 80%`), FY2025 Holdout Backtest (`Holdout Revenue WAPE %`), dynamic `Revenue/OpEx Seasonal Index`, 4 What-If lever selectors (`Selected Volume/Pricing/COGS/OpEx Lever %`), live `Simulated FY26 Revenue/COGS/GM/OpEx/EBIT/Net Profit`, `Tornado 1% Net Profit Impact`, `Scenario Compare` matrix measures, and 10 Module 4–5 subtitles & KPI labels |
 
 ---
 

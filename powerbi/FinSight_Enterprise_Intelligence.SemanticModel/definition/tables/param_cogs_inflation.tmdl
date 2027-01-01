@@ -1,0 +1,18 @@
+table param_cogs_inflation
+	lineageTag: ac0c21dc-90f1-5ace-948d-60c39383b49f
+
+	column cogs_inflation_pct
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: cogs_inflation_pct
+
+	partition param_cogs_inflation = m
+		mode: import
+		source =
+			let
+				Steps = List.Transform({-8..10}, each _ / 100),
+				Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"cogs_inflation_pct"}),
+				Typed = Table.TransformColumnTypes(Tbl, {{"cogs_inflation_pct", type number}})
+			in
+				Typed

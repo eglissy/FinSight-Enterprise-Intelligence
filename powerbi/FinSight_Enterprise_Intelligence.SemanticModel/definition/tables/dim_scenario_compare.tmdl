@@ -1,0 +1,31 @@
+table dim_scenario_compare
+	lineageTag: 2d9dba91-2f37-516d-b06e-24e0dfa93971
+
+	column scenario_order
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	column scenario_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario_label
+		sortByColumn: scenario_order
+
+	partition dim_scenario_compare = m
+		mode: import
+		source =
+			let
+				Source = #table(
+					type table [scenario_order = Int64.Type, scenario_label = text],
+					{
+						{1, "FY2025 Actual"},
+						{2, "FY2026 Worst Case"},
+						{3, "FY2026 Base Case"},
+						{4, "FY2026 Best Case"},
+						{5, "Custom What-If"}
+					}
+				)
+			in
+				Source

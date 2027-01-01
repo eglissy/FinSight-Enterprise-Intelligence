@@ -1,0 +1,18 @@
+table param_pricing_lever
+	lineageTag: 66bbddec-649a-5270-9e4d-0ab4f3326548
+
+	column pricing_lever_pct
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: pricing_lever_pct
+
+	partition param_pricing_lever = m
+		mode: import
+		source =
+			let
+				Steps = List.Transform({-10..16}, each _ / 200),
+				Tbl = Table.FromList(Steps, Splitter.SplitByNothing(), {"pricing_lever_pct"}),
+				Typed = Table.TransformColumnTypes(Tbl, {{"pricing_lever_pct", type number}})
+			in
+				Typed
