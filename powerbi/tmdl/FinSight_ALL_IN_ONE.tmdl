@@ -1208,3 +1208,136 @@ createOrReplace
 				RETURN
 					IF(ISBLANK(_v), "-", _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%"))
 			displayFolder: 06_Executive_Dashboard_UX
+
+	ref table _Measures
+
+		measure 'COGS % of Revenue' = DIVIDE([COGS], [Total Revenue])
+			formatString: 0.0%
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'PnL Line % of Revenue' =
+				DIVIDE(
+					[PnL Line Actual],
+					CALCULATE([Total Revenue], ALLSELECTED(dim_account))
+				)
+			formatString: 0.0%
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'PnL Line Var % Label' =
+				VAR _sec = SELECTEDVALUE(dim_account[statement_section])
+				VAR _v = [PnL Line Variance %]
+				VAR _isRev = (_sec = "Revenue")
+				VAR _fav = IF(_isRev, _v >= 0, _v <= 0)
+				VAR _arrow = IF(_v >= 0, UNICHAR(9650), UNICHAR(9660))
+				VAR _tag = IF(ABS(_v) < 0.0005, "Plan", IF(_fav, "Fav", "Over"))
+				RETURN
+					IF(ISBLANK(_v), "-", _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " " & _tag)
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Dynamic Fin Subtitle' =
+				VAR _yr = IF(HASONEVALUE(dim_date[fiscal_year]), "FY" & SELECTEDVALUE(dim_date[fiscal_year]), "FY2022-FY2025")
+				VAR _reg = IF(HASONEVALUE(dim_geography[region_name]), SELECTEDVALUE(dim_geography[region_name]), "All Regions")
+				VAR _dep = IF(HASONEVALUE(dim_department[dept_name]), SELECTEDVALUE(dim_department[dept_name]), "All Departments")
+				RETURN
+					_yr & "  |  " & _reg & "  |  " & _dep & "  |  USD"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Dynamic Comm Subtitle' =
+				VAR _yr = IF(HASONEVALUE(dim_date[fiscal_year]), "FY" & SELECTEDVALUE(dim_date[fiscal_year]), "FY2022-FY2025")
+				VAR _seg = IF(HASONEVALUE(dim_customer[segment]), SELECTEDVALUE(dim_customer[segment]), "All Segments")
+				VAR _bu = IF(HASONEVALUE(dim_business_unit[bu_code]), SELECTEDVALUE(dim_business_unit[bu_code]), "All Business Units")
+				RETURN
+					_yr & "  |  " & _seg & "  |  " & _bu & "  |  USD"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Fin OpEx Sublabel' =
+				VAR _v = [OpEx Var vs Budget %]
+				VAR _budM = DIVIDE([Budget OpEx], 1000000)
+				VAR _arrow = IF(_v <= 0, UNICHAR(9660), UNICHAR(9650))
+				VAR _tag = IF(_v <= 0, "Fav", "Over")
+				RETURN
+					_arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " " & _tag & "  |  Bud $" & FORMAT(_budM, "#,0.00") & "M"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Fin GM Sublabel' =
+				VAR _budGM = DIVIDE([Budget Gross Profit], [Budget Revenue])
+				VAR _bps = [Gross Margin Var vs Budget (bps)]
+				VAR _arrow = IF(_bps >= 0, UNICHAR(9650), UNICHAR(9660))
+				RETURN
+					_arrow & " " & FORMAT(_bps, "+#,0;-#,0;0") & " bps  |  Plan " & FORMAT(_budGM, "0.0%")
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Fin Leverage Sublabel' =
+				"EBIT " & FORMAT([Operating Margin %], "0.0%") & "  |  COGS " & FORMAT([COGS % of Revenue], "0.0%")
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Fin COGS Sublabel' =
+				VAR _v = DIVIDE([COGS] - [Budget COGS], ABS([Budget COGS]))
+				VAR _budM = DIVIDE([Budget COGS], 1000000)
+				VAR _arrow = IF(_v <= 0, UNICHAR(9660), UNICHAR(9650))
+				VAR _tag = IF(_v <= 0, "Fav", "Over")
+				RETURN
+					_arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " " & _tag & "  |  Bud $" & FORMAT(_budM, "#,0.00") & "M"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Pre-Jul2024 Gross Margin %' =
+				CALCULATE(
+					[Gross Margin %],
+					REMOVEFILTERS(dim_date),
+					dim_date[full_date] < DATE(2024, 7, 1)
+				)
+			formatString: 0.0%
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Post-Jul2024 Gross Margin %' =
+				CALCULATE(
+					[Gross Margin %],
+					REMOVEFILTERS(dim_date),
+					dim_date[full_date] >= DATE(2024, 7, 1)
+				)
+			formatString: 0.0%
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Supplier Shock GM Delta (bps)' =
+				VAR _pre = [Pre-Jul2024 Gross Margin %]
+				VAR _post = [Post-Jul2024 Gross Margin %]
+				RETURN
+					IF(ISBLANK(_pre) || ISBLANK(_post), BLANK(), (_post - _pre) * 10000)
+			formatString: +#,0 "bps";-#,0 "bps";0 "bps"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Supplier Shock Max (bps)' =
+				MINX(
+					ALLSELECTED(dim_supplier[supplier_key]),
+					[Supplier Shock GM Delta (bps)]
+				)
+			formatString: +#,0 "bps";-#,0 "bps";0 "bps"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'Customer Segment Share %' =
+				DIVIDE(
+					[Total Revenue],
+					CALCULATE([Total Revenue], ALLSELECTED(dim_customer[segment]))
+				)
+			formatString: 0.0%
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Comm Cust Sublabel' =
+				"ARPC $" & FORMAT([ARPC], "#,0") & "  |  " & FORMAT([Order Count], "#,0") & " Orders"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Comm Conc Sublabel' =
+				"Top-10 $" & FORMAT(DIVIDE([Top 10 Customers Revenue], 1000000), "#,0.0") & "M  |  Diversified"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Comm Disc Sublabel' =
+				"Total Disc $" & FORMAT(DIVIDE([Total Discounts], 1000000), "#,0.0") & "M  |  FR/UK Watch"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Comm GM Sublabel' =
+				"GP $" & FORMAT(DIVIDE([Gross Profit], 1000000), "#,0.0") & "M  |  SW 74% vs HW 34%"
+			displayFolder: 07_Phase7_Financial_Commercial
+
+		measure 'KPI Comm Shock Sublabel' =
+				"SUP-001 & SUP-004 Post-Jul 2024"
+			displayFolder: 07_Phase7_Financial_Commercial

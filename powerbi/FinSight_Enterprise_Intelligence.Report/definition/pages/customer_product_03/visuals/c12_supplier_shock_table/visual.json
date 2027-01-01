@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c12_supplier_shock_table",
+  "position": {
+    "x": 204,
+    "y": 440,
+    "z": 4000,
+    "height": 244,
+    "width": 524,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_supplier"
+                    }
+                  },
+                  "Property": "supplier_name"
+                }
+              },
+              "queryRef": "dim_supplier.supplier_name",
+              "nativeQueryRef": "supplier_name",
+              "displayName": "Supplier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "COGS"
+                }
+              },
+              "queryRef": "_Measures.COGS",
+              "nativeQueryRef": "COGS",
+              "displayName": "COGS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pre-Jul2024 Gross Margin %"
+                }
+              },
+              "queryRef": "_Measures.Pre-Jul2024 Gross Margin %",
+              "nativeQueryRef": "Pre-Jul2024 Gross Margin %",
+              "displayName": "Pre-Jul24"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Post-Jul2024 Gross Margin %"
+                }
+              },
+              "queryRef": "_Measures.Post-Jul2024 Gross Margin %",
+              "nativeQueryRef": "Post-Jul2024 Gross Margin %",
+              "displayName": "Post-Jul24"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Supplier Shock GM Delta (bps)"
+                }
+              },
+              "queryRef": "_Measures.Supplier Shock GM Delta (bps)",
+              "nativeQueryRef": "Supplier Shock GM Delta (bps)",
+              "displayName": "Shock bps"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supplier COGS Exposure & Post-Jul 2024 Margin Shock'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pre vs. Post Jul 2024 GM % Delta (bps) \u2014 SUP-001 & SUP-004 Alert (-697 bps)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

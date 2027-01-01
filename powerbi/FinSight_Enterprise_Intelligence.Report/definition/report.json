@@ -45,6 +45,16 @@
           "name": "finsight_exec_boardroom_bg.svg",
           "path": "finsight_exec_boardroom_bg.svg",
           "type": "Image"
+        },
+        {
+          "name": "finsight_financial_perf_bg.svg",
+          "path": "finsight_financial_perf_bg.svg",
+          "type": "Image"
+        },
+        {
+          "name": "finsight_customer_product_bg.svg",
+          "path": "finsight_customer_product_bg.svg",
+          "type": "Image"
         }
       ]
     }

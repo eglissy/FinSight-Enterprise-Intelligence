@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- FinSight Enterprise Intelligence — Module 3: Customer & Product (Alternative 3A: Commercial & Margin Diagnostics) -->
+  <!-- Neutral Canvas Background -->
+  <rect x="0" y="0" width="1280" height="720" fill="#F4F6F8"/>
+
+  <!-- Left Navy Navigation Rail (188px — Unified ADR-015 Shell) -->
+  <rect x="0" y="0" width="188" height="696" fill="#14243A"/>
+  <line x1="16" y1="68" x2="172" y2="68" stroke="#243B55" stroke-width="1"/>
+  <text x="18" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="1">FINSIGHT</text>
+  <text x="18" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94A3B8">NEXORA GLOBAL · BI Suite</text>
+
+  <!-- Navigation Items (Module 3 Active) -->
+  <text x="18" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Executive Overview</text>
+  <text x="18" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Financial Performance</text>
+  <rect x="0" y="154" width="188" height="36" fill="#203954"/>
+  <rect x="0" y="154" width="3.5" height="36" fill="#14B8A6"/>
+  <text x="18" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Customer &amp; Product</text>
+  <text x="18" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Financial Forecasting</text>
+  <text x="18" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Strategic Scenarios</text>
+  <text x="18" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Executive Reports</text>
+
+  <!-- Left Rail Metadata Footer -->
+  <line x1="16" y1="620" x2="172" y2="620" stroke="#243B55" stroke-width="1"/>
+  <text x="18" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#E2E8F0">NEXORA GLOBAL</text>
+  <text x="18" y="656" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#94A3B8">Currency: USD ($)</text>
+  <text x="18" y="672" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#94A3B8">Source: PostgreSQL DW</text>
+
+  <!-- Page Header Title -->
+  <text x="204" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#14243A">Customer, Product &amp; Margin Diagnostics</text>
+
+  <!-- 5 KPI Card Top Accent Bars (Aligned to exact Power BI visual coordinates: 204, 418, 632, 846, 1060; width 204) -->
+  <rect x="204" y="72" width="204" height="3" rx="1.5" fill="#14243A"/>
+  <rect x="418" y="72" width="204" height="3" rx="1.5" fill="#14B8A6"/>
+  <rect x="632" y="72" width="204" height="3" rx="1.5" fill="#DC5656"/>
+  <rect x="846" y="72" width="204" height="3" rx="1.5" fill="#14243A"/>
+  <rect x="1060" y="72" width="204" height="3" rx="1.5" fill="#DC5656"/>
+
+  <!-- Bottom Governance & Synthetic Data Disclosure Bar -->
+  <rect x="0" y="696" width="1280" height="24" fill="#F8FAFC"/>
+  <line x1="0" y1="696" x2="1280" y2="696" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="16" y="712" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748B">FinSight Enterprise Intelligence · NEXORA GLOBAL · Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</text>
+  <text x="1264" y="712" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748B">PostgreSQL finsight_dw · Reconciled ($0.00 Variance)</text>
+</svg>

@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 7 (Part 2): Native Power BI Implementation of Module 2 (`2A`) & Module 3 (`3A`) + Validated Business Insights** (`2027-01-01`):
+  - Recorded approved design decisions **`ADR-016` (Module 2 Alternative 2A: Institutional P&L Command)** and **`ADR-017` (Module 3 Alternative 3A: Commercial & Margin Diagnostics)** in `documentation/design-system.md` and `documentation/technical-decisions.md`.
+  - Authored `powerbi/tmdl/05_phase7_financial_commercial_measures.tmdl` adding **19 new Phase 7 DAX measures** (`COGS % of Revenue`, `PnL Line % of Revenue`, `PnL Line Var % Label`, `Pre-Jul2024 Gross Margin %`, `Post-Jul2024 Gross Margin %`, `Supplier Shock GM Delta (bps)`, `Supplier Shock Max (bps)`, `Customer Segment Share %`, and dynamic Module 2/3 subtitles & KPI sublabels — bringing total semantic model library to **`86` explicit DAX measures**).
+  - Created matching `1280 × 720` unified `ADR-015` SVG backgrounds (`finsight_financial_perf_bg.svg`, `finsight_customer_product_bg.svg`) and upgraded `scripts/build_powerbi_pbip.py` to generate **Page 2 (`Financial Performance`, 11 visuals)** and **Page 3 (`Customer & Product`, 13 visuals)** inside `powerbi/FinSight_Enterprise_Intelligence.pbip` (now `4` pages, `41` native visuals total).
+  - Created `scripts/validate_pbip_integrity.py` and verified `PASS` across `53/53` JSONs, `17/17` TMDLs, `86` DAX measures, `52` bound visual measures, and `0` schema/ASCII/indentation errors.
+  - Published 4 auditable, reconciled business insights (`INS-01`–`INS-04`) in `documentation/business-insights.md` and updated `documentation/dax-documentation.md`.
 - **Phase 7 (Part 1): Modules 2 & 3 — Three Visual Design Alternatives & Browser Verification** (`2027-01-01`):
   - Extracted reconciled FY2025 & 4-year metrics from validated staging data (`$66.11M` OpEx `-0.7%` Fav across 5/6 departments, `-70 bps` operating leverage since FY2022, `2,355` active customers, `16.8%` Top-10 share, `SUP-001/SUP-004` `-697 bps` post-Jul 2024 COGS shock, France `10.5%` & UK `9.3%` discounting leakage).
   - Authored formal Design Review Gate specification (`documentation/phase-7-financial-commercial/01-phase7-design-review.md` & `README.md`) presenting **3 distinct visual design alternatives** (with pros/cons & best-fit use cases) for **Module 2 (`2A`, `2B`, `2C`)** and **Module 3 (`3A`, `3B`, `3C`)**, all inheriting `ADR-015`'s unified `188px` Left Navy Rail.

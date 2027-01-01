@@ -7,6 +7,15 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 7 (Part 2): Modules 2 (`2A`) & 3 (`3A`) Built Natively in `.pbip` + 19 DAX Measures + Business Insights
+- **What Was Done**:
+  - Logged `ADR-016` (`2A Institutional P&L Command`) and `ADR-017` (`3A Commercial & Margin Diagnostics`) in `design-system.md` & `technical-decisions.md`.
+  - Created `powerbi/tmdl/05_phase7_financial_commercial_measures.tmdl` (`19` new measures → `86` total), `finsight_financial_perf_bg.svg`, `finsight_customer_product_bg.svg`, and updated `scripts/build_powerbi_pbip.py` to rebuild `powerbi/FinSight_Enterprise_Intelligence.pbip` with `4` native pages (`Executive Overview`, `Financial Performance`, `Customer & Product`, `QA Reconciliation`) and `41` native PBIR visuals.
+  - Created reusable validator `scripts/validate_pbip_integrity.py` (`PASS`: `53/53` JSONs, `17/17` TMDLs, `86` defined measures, `0` errors).
+  - Published 4 evidence-backed insights (`INS-01`–`INS-04`) in `documentation/business-insights.md` and updated `dax-documentation.md`, `README.md`, `project-progress.md`, and `CHANGELOG.md`.
+
+---
+
 ## 2027-01-01 — Phase 7 (Part 1): Modules 2 & 3 Three-Alternatives Design Review & Browser Visual Audit
 - **What Was Done**:
   - Extracted verified FY2025 & FY2022–FY2025 analytical metrics from `data/02_staging/` covering 18-account P&L variances (`BQ-05`), departmental OpEx (`BQ-06`), 4-year operating leverage & cost behavior (`BQ-07`, `BQ-08`), customer concentration & segments (`BQ-09`, `BQ-10`), product category & bottom-SKU margin diluters (`BQ-11`), supplier COGS shock (`BQ-12`), and country discounting leakage (`BQ-13`).

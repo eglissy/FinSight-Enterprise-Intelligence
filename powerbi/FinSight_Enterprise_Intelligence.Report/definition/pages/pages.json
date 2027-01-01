@@ -2,7 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
     "executive_overview_01",
-    "qa_reconciliation_02"
+    "financial_performance_02",
+    "customer_product_03",
+    "qa_reconciliation_04"
   ],
   "activePageName": "executive_overview_01"
 }
