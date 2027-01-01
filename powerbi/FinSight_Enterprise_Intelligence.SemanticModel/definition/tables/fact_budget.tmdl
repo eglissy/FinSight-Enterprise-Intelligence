@@ -52,7 +52,7 @@ table fact_budget
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_fact_budget = Source{[Schema="dw",Item="fact_budget"]}[Data]
 			in
 				dw_fact_budget

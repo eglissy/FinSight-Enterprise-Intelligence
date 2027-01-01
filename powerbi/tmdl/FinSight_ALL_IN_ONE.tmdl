@@ -72,7 +72,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_date = Source{[Schema="dw",Item="dim_date"]}[Data]
 				in
 					dw_dim_date
@@ -117,7 +117,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_geography = Source{[Schema="dw",Item="dim_geography"]}[Data]
 				in
 					dw_dim_geography
@@ -151,7 +151,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_business_unit = Source{[Schema="dw",Item="dim_business_unit"]}[Data]
 				in
 					dw_dim_business_unit
@@ -184,7 +184,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_department = Source{[Schema="dw",Item="dim_department"]}[Data]
 				in
 					dw_dim_department
@@ -240,7 +240,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_account = Source{[Schema="dw",Item="dim_account"]}[Data]
 				in
 					dw_dim_account
@@ -268,7 +268,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_scenario = Source{[Schema="dw",Item="dim_scenario"]}[Data]
 				in
 					dw_dim_scenario
@@ -311,7 +311,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_supplier = Source{[Schema="dw",Item="dim_supplier"]}[Data]
 				in
 					dw_dim_supplier
@@ -368,7 +368,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_product = Source{[Schema="dw",Item="dim_product"]}[Data]
 				in
 					dw_dim_product
@@ -418,7 +418,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_dim_customer = Source{[Schema="dw",Item="dim_customer"]}[Data]
 				in
 					dw_dim_customer
@@ -541,7 +541,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_fact_sales = Source{[Schema="dw",Item="fact_sales"]}[Data]
 				in
 					dw_fact_sales
@@ -588,7 +588,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_fact_expenses = Source{[Schema="dw",Item="fact_expenses"]}[Data]
 				in
 					dw_fact_expenses
@@ -646,7 +646,7 @@ createOrReplace
 			mode: import
 			source =
 				let
-					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 					dw_fact_budget = Source{[Schema="dw",Item="fact_budget"]}[Data]
 				in
 					dw_fact_budget

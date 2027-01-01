@@ -117,7 +117,7 @@ table fact_sales
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_fact_sales = Source{[Schema="dw",Item="fact_sales"]}[Data]
 			in
 				dw_fact_sales

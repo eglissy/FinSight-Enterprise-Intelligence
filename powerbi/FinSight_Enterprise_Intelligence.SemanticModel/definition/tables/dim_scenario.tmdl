@@ -22,7 +22,7 @@ table dim_scenario
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_scenario = Source{[Schema="dw",Item="dim_scenario"]}[Data]
 			in
 				dw_dim_scenario

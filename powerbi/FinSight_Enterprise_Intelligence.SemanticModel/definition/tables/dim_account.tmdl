@@ -50,7 +50,7 @@ table dim_account
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_account = Source{[Schema="dw",Item="dim_account"]}[Data]
 			in
 				dw_dim_account

@@ -39,7 +39,7 @@ table dim_geography
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_geography = Source{[Schema="dw",Item="dim_geography"]}[Data]
 			in
 				dw_dim_geography

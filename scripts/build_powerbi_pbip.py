@@ -893,9 +893,10 @@ def build_pbip() -> dict[str, Any]:
     rpt_reg_res = rpt_dir / "StaticResources" / "RegisteredResources"
     rpt_shr_res = rpt_dir / "StaticResources" / "SharedResources" / "BaseThemes"
 
-    for d in (sm_dir, rpt_dir):
-        if d.exists():
-            shutil.rmtree(d)
+    # Preserve local Power BI Desktop cache (.pbi/) across rebuilds so users do not lose cached data unnecessarily
+    for sub in (sm_def, rpt_def, rpt_dir / "StaticResources"):
+        if sub.exists():
+            shutil.rmtree(sub)
 
     sm_tables.mkdir(parents=True, exist_ok=True)
     rpt_pages.mkdir(parents=True, exist_ok=True)

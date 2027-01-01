@@ -28,7 +28,7 @@ table dim_business_unit
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_business_unit = Source{[Schema="dw",Item="dim_business_unit"]}[Data]
 			in
 				dw_dim_business_unit

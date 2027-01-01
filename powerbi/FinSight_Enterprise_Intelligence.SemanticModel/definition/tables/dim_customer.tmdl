@@ -44,7 +44,7 @@ table dim_customer
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_customer = Source{[Schema="dw",Item="dim_customer"]}[Data]
 			in
 				dw_dim_customer

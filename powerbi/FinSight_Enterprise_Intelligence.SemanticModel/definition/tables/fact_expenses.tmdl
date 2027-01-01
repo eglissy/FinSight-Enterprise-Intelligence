@@ -41,7 +41,7 @@ table fact_expenses
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_fact_expenses = Source{[Schema="dw",Item="fact_expenses"]}[Data]
 			in
 				dw_fact_expenses

@@ -37,7 +37,7 @@ table dim_supplier
 		mode: import
 		source =
 			let
-				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
 				dw_dim_supplier = Source{[Schema="dw",Item="dim_supplier"]}[Data]
 			in
 				dw_dim_supplier
