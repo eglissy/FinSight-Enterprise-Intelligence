@@ -1,34 +1,81 @@
-# Data Dictionary — FinSight Enterprise Intelligence
+# Physical Data Dictionary — FinSight Enterprise Intelligence (`finsight_dw`)
 
-**Status**: Phase 2 Logical Column Blueprint Defined — Physical Verified DDL Populated in Phase 4  
+**Status**: Phase 4 Verified Physical PostgreSQL Schema (`dw` Schema on PostgreSQL 19.0)  
 **Last Updated**: 2027-01-01  
-**Detailed Blueprint**: [Phase 2 Final Data Design Specification (FS-P2-02)](./phase-2-data-research/02-final-data-design-specification.md) · [Conceptual Architecture](./phase-1-business-discovery/07-proposed-architecture.md)
-
-> **Integrity Note**: No raw CSV files or PostgreSQL tables have been generated yet (awaiting Phase 2 approval). Exact planned column names, PostgreSQL data types (`NUMERIC(18,2)`, `INT`, `DATE`), and mathematical identities are specified in [02-final-data-design-specification.md](./phase-2-data-research/02-final-data-design-specification.md) and will be verified against physical tables in Phases 3–4.
+**Data Classification**: **Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, `seed=42`)**  
+**DDL Source**: [sql/03_dw_dimensions.sql](../sql/03_dw_dimensions.sql) · [sql/04_dw_facts.sql](../sql/04_dw_facts.sql)
 
 ---
 
-## 1. Planned Fact Tables (`dw` Schema)
+## 1. Conformed Fact Tables (`dw.fact_*`)
 
-| Table Name | Planned Grain | Key Measures | Status |
+### 1.1 `dw.fact_sales` (`149,880` verified rows)
+- **Grain**: 1 row per completed sales order line item per transaction date (`UNIQUE (order_id, order_line_num)`).
+- **Indexes**: PK `sales_key` + 7 B-tree FK indexes (`date_key`, `customer_key`, `product_key`, `business_unit_key`, `supplier_key`, `geography_key`, `account_key`).
+
+| Column | PostgreSQL Type | Constraints | Business Definition |
 | :--- | :--- | :--- | :--- |
-| `dw.fact_sales` | 1 row per sales order line item per transaction date | `quantity`, `gross_sales`, `discount_amount`, `net_revenue`, `cogs_amount` | Planned (Phase 4) |
-| `dw.fact_expenses` | 1 row per month × country × department × account | `expense_amount` | Planned (Phase 4) |
-| `dw.fact_budget` | 1 row per month × country × BU/department × account | `budget_amount` | Planned (Phase 4) |
-| `dw.fact_forecast` | 1 row per month × region/country × BU × account × scenario | `forecast_amount`, `lower_bound`, `upper_bound` | Planned (Phase 8) |
+| `sales_key` | `BIGINT` | `PRIMARY KEY` | Surrogate primary key for sales line item. |
+| `order_id` | `VARCHAR(25)` | `NOT NULL` | Natural ERP order identifier (`ORD-YYYY-XXXXXX`). |
+| `order_line_num` | `INTEGER` | `NOT NULL`, `> 0` | Line sequence inside order (unique with `order_id`). |
+| `date_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_date` | Transaction posting date (`YYYYMMDD`). |
+| `customer_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_customer` | Purchasing B2B customer account. |
+| `product_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_product` | Purchased SKU. |
+| `business_unit_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_business_unit` | Direct Star Schema FK to Business Unit (avoids snowflaking in Power BI). |
+| `supplier_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_supplier` | Direct Star Schema FK to product's primary Supplier. |
+| `geography_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_geography` | Country/Region of revenue recognition. |
+| `account_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_account` | Revenue P&L account (`1`, `2`, or `3`). |
+| `order_channel` | `VARCHAR(40)` | `NOT NULL` | Commercial channel (`Direct Enterprise`, `Partner / Reseller`, `Digital Portal`, or `Unspecified`). |
+| `quantity` | `INTEGER` | `NOT NULL`, `> 0` | Units/licenses sold. |
+| `unit_price` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | Realized list unit price (USD). |
+| `gross_sales` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | `ROUND(quantity * unit_price, 2)` (USD). |
+| `discount_rate` | `NUMERIC(6,4)` | `NOT NULL`, `0..1` | Applied commercial discount percentage (`0.0000`–`0.2200`). |
+| `discount_amount` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | `ROUND(gross_sales * discount_rate, 2)` (USD). |
+| `net_revenue` | `NUMERIC(18,2)` | `NOT NULL`, `= gross_sales - discount_amount` | Recognized net sales revenue (USD). |
+| `unit_cost` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | Direct unit COGS (includes mid-FY2024 supplier inflation shock on `SUP-001`/`SUP-004`). |
+| `cogs_amount` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | `ROUND(quantity * unit_cost, 2)` (USD, positive magnitude). |
 
-## 2. Planned Dimension Tables (`dw` Schema)
+### 1.2 `dw.fact_expenses` (`4,600` verified rows)
+- **Grain**: 1 row per Month-Start date × Country × Department × Expense/Tax Account (`UNIQUE (date_key, geography_key, department_key, account_key)`).
 
-| Table Name | Primary Key | Business Role | Status |
+| Column | PostgreSQL Type | Constraints | Business Definition |
 | :--- | :--- | :--- | :--- |
-| `dw.dim_date` | `date_key` (`INT`, `YYYYMMDD`) | Contiguous 5-year calendar & fiscal hierarchy for time intelligence | Planned (Phase 4) |
-| `dw.dim_customer` | `customer_key` (`INT`) | Customer name, segment (Enterprise/Mid-Market/SMB), industry, acquisition date | Planned (Phase 4) |
-| `dw.dim_product` | `product_key` (`INT`) | SKU, product name, category, list price, standard cost | Planned (Phase 4) |
-| `dw.dim_business_unit` | `business_unit_key` (`INT`) | 3 Business Units (Hardware, Software/Cloud, Parts & Services) | Planned (Phase 4) |
-| `dw.dim_supplier` | `supplier_key` (`INT`) | Strategic/regional suppliers linked to product COGS | Planned (Phase 4) |
-| `dw.dim_department` | `department_key` (`INT`) | 6 Corporate Departments (Sales, Marketing, R&D, Ops, Finance, HR/G&A) | Planned (Phase 4) |
-| `dw.dim_geography` | `geography_key` (`INT`) | 8 Countries grouped into 3 Regions (North America, EMEA, APAC) | Planned (Phase 4) |
-| `dw.dim_account` | `account_key` (`INT`) | Management P&L account hierarchy, cost behavior, and `display_order` | Planned (Phase 4) |
-| `dw.dim_scenario` | `scenario_key` (`INT`) | Forecast & scenario versions (Actual, Base, Best, Worst) | Planned (Phase 8) |
+| `expense_key` | `BIGINT` | `PRIMARY KEY` | Surrogate primary key. |
+| `date_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_date` | Month-Start accounting period (`YYYYMM01`). |
+| `geography_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_geography` | Country incurring the expense. |
+| `department_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_department` | Owning functional department (`1`–`6`). |
+| `account_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_account` | P&L expense (`7`–`16`) or Non-Op/Tax (`17`–`18`) account. |
+| `expense_amount` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | Monthly expense amount (USD, positive magnitude). |
 
-*Detailed column-by-column dictionary tables will be added automatically upon completion of Phase 2 and Phase 4.*
+### 1.3 `dw.fact_budget` (`6,912` verified rows)
+- **Grain**: 1 row per Month-Start date × Country × BU (Revenue/COGS) or Department (OpEx/Tax) × P&L Account.
+
+| Column | PostgreSQL Type | Constraints | Business Definition |
+| :--- | :--- | :--- | :--- |
+| `budget_key` | `BIGINT` | `PRIMARY KEY` | Surrogate primary key. |
+| `date_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_date` | Month-Start budget period (`YYYYMM01`). |
+| `geography_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_geography` | Country target. |
+| `business_unit_key` | `INTEGER` | `NULL`, `FK -> dw.dim_business_unit` | Populated on Revenue/COGS budget rows (`account_key` 1–6). |
+| `department_key` | `INTEGER` | `NULL`, `FK -> dw.dim_department` | Populated on OpEx/Non-Op budget rows (`account_key` 7–18). |
+| `account_key` | `INTEGER` | `NOT NULL`, `FK -> dw.dim_account` | P&L line budgeted (`1`–`18`). |
+| `budget_version` | `VARCHAR(40)` | `NOT NULL` | Budget plan version (`Approved Annual Plan` or `Unspecified`). |
+| `budget_amount` | `NUMERIC(18,2)` | `NOT NULL`, `>= 0` | Monthly approved plan amount (USD, positive magnitude). |
+
+### 1.4 `dw.fact_forecast` (`0` rows — Schema-Ready Shell for Phase 8)
+- Stores Phase 8 backtest holdout predictions (`is_holdout_test = TRUE`) and 12-month forward `FY2026` forecasts (`forecast_amount`, `lower_bound`, `upper_bound`) linked to `dim_date`, `dim_geography`, `dim_business_unit`, `dim_account`, and `dim_scenario`.
+
+---
+
+## 2. Conformed Dimension Tables (`dw.dim_*`)
+
+| Table | Verified Rows | Primary Key | Key Attributes & Constraints |
+| :--- | :---: | :--- | :--- |
+| **`dw.dim_date`** | `1,826` | `date_key` (`INT`) | `full_date` (`DATE UNIQUE`, `2022-01-01`..`2026-12-31`), `fiscal_year`, `fiscal_quarter`, `quarter_label`, `month_num`, `month_name`, `month_short`, `year_month`, `is_month_start`, `is_quarter_end`, `is_weekend`. |
+| **`dw.dim_geography`** | `8` | `geography_key` (`INT`) | `country_code` (`CHAR(2) UNIQUE`), `country_name` (`UNIQUE`), `region_name` (North America, EMEA, APAC), `market_tier`, `reporting_currency` (`USD`). |
+| **`dw.dim_business_unit`** | `3` | `business_unit_key` (`INT`) | `bu_code` (`BU-HW`, `BU-SW`, `BU-SV`), `bu_name`, `target_gross_margin_pct`. |
+| **`dw.dim_department`** | `6` | `department_key` (`INT`) | `dept_code` (`SALES`, `MKTG`, `RND`, `OPS`, `FIN`, `HRGA`), `dept_name`, `cost_center_type`. |
+| **`dw.dim_account`** | `18` | `account_key` (`INT`) | `account_code` (`4000`–`7200`), `account_name`, `statement_section`, `expense_category`, `cost_behavior`, `default_department_key` (`FK`), `display_order` (`UNIQUE`, `10`–`180`). |
+| **`dw.dim_scenario`** | `4` | `scenario_key` (`INT`) | `scenario_name` (`Actual`, `Base Case`, `Best Case`, `Worst Case`), `model_version`. |
+| **`dw.dim_supplier`** | `24` | `supplier_key` (`INT`) | `supplier_id` (`SUP-001`–`SUP-024`), `supplier_name`, `supplier_region`, `supplier_tier`, `lead_time_days`. |
+| **`dw.dim_product`** | `48` | `product_key` (`INT`) | `sku_code`, `product_name`, `category`, `business_unit_key` (`FK`), `supplier_key` (`FK`), `list_price` (`> 0`), `standard_unit_cost` (`>= 0`). |
+| **`dw.dim_customer`** | `2,400` | `customer_key` (`INT`) | `customer_id`, `customer_name`, `segment` (Enterprise/Mid-Market/SMB), `industry`, `primary_geography_key` (`FK`), `acquisition_date`. |

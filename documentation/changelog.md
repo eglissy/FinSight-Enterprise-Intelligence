@@ -7,6 +7,18 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 4: PostgreSQL Star Schema Warehouse & 6 Analytical Marts Validated
+- **What Was Done**:
+  - Created `sql/01_create_schemas.sql` through `sql/06_reconciliation_checks.sql` and `scripts/load_and_validate_postgres.ps1`.
+  - Created and loaded `finsight_dw` on PostgreSQL `19.0` (`staging` → `dw` Star Schema with 9 dimensions, 3 active facts, `fact_forecast` shell, PK/FK/CHECK constraints, 16 FK B-tree indexes → `mart` 6 analytical views).
+  - Updated `documentation/sql-documentation.md`, `documentation/data-dictionary.md`, `documentation/phase-4-sql-warehouse/README.md`, `phase4_postgres_reconciliation.csv`, `README.md`, `CHANGELOG.md`, `project-progress.md`, `technical-decisions.md`, and `testing-and-validation.md`.
+- **Technical Fixes Caught During Validation**:
+  - Caught pandas float serialization (`1.0`) on nullable `dim_account.default_department_key` prior to `\copy` and handled cleanly via `staging` `NUMERIC(10,1)` → `dw` `::INTEGER` cast without altering immutable raw files (`ADR-013`).
+  - Fixed null-handling in `load_and_validate_postgres.ps1` when checking non-existent database `finsight_dw`.
+- **Validation**: `QA-04` passed `8 / 8` live PostgreSQL reconciliation gates (`$0.00` variance on 7-way join fan-out check, staging-to-DW counts, and exact tie-out to Phase 3 Excel control totals).
+
+---
+
 ## 2027-01-01 — Phase 3: Data Cleaning, Six-Dimension Audit & Excel Reconciliation Passed
 - **What Was Done**:
   - Built `scripts/audit_raw_data_quality.py`, `scripts/clean_and_stage_data.py`, and `scripts/validate_phase3_cleaning.py`.

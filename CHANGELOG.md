@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 4: PostgreSQL Star Schema Data Warehouse & Analytical Marts Complete** (`2027-01-01`):
+  - Authored 6 modular PostgreSQL scripts (`sql/01_create_schemas.sql` through `sql/06_reconciliation_checks.sql`) plus secure automated PowerShell loader (`scripts/load_and_validate_postgres.ps1`).
+  - Built and populated `finsight_dw` on PostgreSQL `19.0` with `staging`, `dw` (9 Conformed Dimensions, `dw.fact_sales` `149,880` rows, `dw.fact_expenses` `4,600` rows, `dw.fact_budget` `6,912` rows, Phase 8 `dw.fact_forecast` shell, strict PK/FK/CHECK constraints, 16 B-tree indexes), and `mart` (6 analytical CTE/Window-Function SQL views).
+  - Verified `8 / 8` SQL reconciliation gates (`PASS`, `$0.00` variance) proving zero join fan-out across a 7-way Star Schema join and exact penny tie-out to Phase 3 audited Excel control totals (`$847,945,543.61` Net Revenue, `$438,886,914.07` COGS, `$275,292,551.76` Expenses, `$133,766,077.78` Net Profit, `$1,552,846,288.99` Budget).
+  - Finalized physical `documentation/data-dictionary.md` and `documentation/sql-documentation.md`.
 - **Phase 3: Six-Dimension Data Quality Audit, Cleaning Pipeline & Excel Reconciliation Complete** (`2027-01-01`):
   - Built independent 6-dimension raw profiler (`scripts/audit_raw_data_quality.py`), reproducible cleaning & quarantine ETL (`scripts/clean_and_stage_data.py`), and post-cleaning QA + Excel builder (`scripts/validate_phase3_cleaning.py`).
   - Proved `12 / 12` immutable `data/01_raw/` SHA-256 matches, `0` remaining defects across all 12 cleaned staging tables (`149,880` clean sales, `4,600` clean expenses, `6,912` clean budgets), `$0.00` unexplained raw-to-staging variance, and `100.00%` Recall & Precision (`1,177 / 1,177` matched against ground truth).

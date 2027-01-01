@@ -1,0 +1,9 @@
+check_name,check_status,variance_amount,notes
+01_staging_to_dw_row_counts,PASS,0.00,"Sales=149,880 | Expenses=4,600 | Budget=6,912"
+02_fact_pk_uniqueness,PASS,0.00,Zero duplicate PKs across all 3 fact tables
+03_seven_way_star_join_no_fanout,PASS,0.00,7-way Star Schema join preserves exact Net Revenue total
+04_phase3_excel_revenue_tieout,PASS,0.00,"Matches Phase 3 Excel Control Total ($847,945,543.61)"
+05_phase3_excel_cogs_tieout,PASS,0.00,"Matches Phase 3 Excel Control Total ($438,886,914.07)"
+06_phase3_excel_expense_and_budget_tieout,PASS,0.00,"Expenses=$275,292,551.76 | Budget=$1,552,846,288.99"
+07_mart_executive_pnl_net_profit_tieout,PASS,0.00,"4-Yr Net Profit matches Phase 3 Excel Baseline ($133,766,077.78)"
+08_mart_bva_budget_and_pareto_tieout,PASS,0.00,BvA Mart Budget & Customer Pareto Mart Revenue reconcile to $0.00
