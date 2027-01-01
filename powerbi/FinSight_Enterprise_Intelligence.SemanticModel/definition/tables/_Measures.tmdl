@@ -354,7 +354,7 @@ table _Measures
 					5, -([Non-Operating & Tax] - [Budget Non-Op & Tax]),
 					[Net Profit]
 				)
-		formatString: +\$#,0.00,, "M";-\$#,0.00,, "M";\$0.00 "M"
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
 		displayFolder: 06_Executive_Dashboard_UX
 
 	measure 'KPI Revenue Sublabel' =
@@ -404,7 +404,7 @@ table _Measures
 			VAR _reg = IF(HASONEVALUE(dim_geography[region_name]), SELECTEDVALUE(dim_geography[region_name]), "All Regions")
 			VAR _bu = IF(HASONEVALUE(dim_business_unit[bu_code]), SELECTEDVALUE(dim_business_unit[bu_code]), "All Business Units")
 			RETURN
-				_yr & " Consolidated Performance  |  " & _reg & "  |  " & _bu & "  |  USD"
+				_yr & "  |  " & _reg & "  |  " & _bu & "  |  USD"
 		displayFolder: 06_Executive_Dashboard_UX
 
 	measure 'Regional Rev Var Label' =

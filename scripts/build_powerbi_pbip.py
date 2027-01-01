@@ -134,8 +134,8 @@ def write_json(path: Path, obj: dict[str, Any]) -> None:
 # PBIR Visual Container Helpers
 # ----------------------------------------------------------------------------
 
-def col_proj(entity: str, prop: str) -> dict[str, Any]:
-    return {
+def col_proj(entity: str, prop: str, display_name: str | None = None) -> dict[str, Any]:
+    out: dict[str, Any] = {
         "field": {
             "Column": {
                 "Expression": {"SourceRef": {"Entity": entity}},
@@ -145,10 +145,13 @@ def col_proj(entity: str, prop: str) -> dict[str, Any]:
         "queryRef": f"{entity}.{prop}",
         "nativeQueryRef": prop,
     }
+    if display_name:
+        out["displayName"] = display_name
+    return out
 
 
-def meas_proj(prop: str, entity: str = "_Measures") -> dict[str, Any]:
-    return {
+def meas_proj(prop: str, entity: str = "_Measures", display_name: str | None = None) -> dict[str, Any]:
+    out: dict[str, Any] = {
         "field": {
             "Measure": {
                 "Expression": {"SourceRef": {"Entity": entity}},
@@ -158,6 +161,9 @@ def meas_proj(prop: str, entity: str = "_Measures") -> dict[str, Any]:
         "queryRef": f"{entity}.{prop}",
         "nativeQueryRef": prop,
     }
+    if display_name:
+        out["displayName"] = display_name
+    return out
 
 
 def title_obj(title: str, subtitle: str | None = None) -> dict[str, Any]:
@@ -215,15 +221,15 @@ def make_visual(
 def build_executive_overview_visuals() -> list[dict[str, Any]]:
     visuals: list[dict[str, Any]] = []
 
-    # 1. Dynamic Subtitle Card (no border/bg)
+    # 1. Dynamic Subtitle Card (no border/bg, generous height so zero scrollbar)
     visuals.append(
         make_visual(
             "v01_subtitle",
             "card",
-            204, 38, 510, 26, 1000,
+            204, 34, 515, 32, 1000,
             {"Values": {"projections": [meas_proj("Dynamic Exec Subtitle")]}},
             objects={
-                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "9.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
+                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "8.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
                 "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
             },
             vc_objects={
@@ -234,7 +240,7 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
         )
     )
 
-    # 2-4. Top Global Dropdown Slicers
+    # 2-4. Top Global Dropdown Slicers (58px tall so Dropdown control never clips)
     slicer_specs = [
         ("v02_slicer_year", 734, "dim_date", "fiscal_year", "Fiscal Year", 160),
         ("v03_slicer_region", 904, "dim_geography", "region_name", "Region", 172),
@@ -245,11 +251,11 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
             make_visual(
                 vname,
                 "slicer",
-                x, 12, w, 50, 1000 + idx * 100,
+                x, 8, w, 58, 1000 + idx * 100,
                 {"Values": {"projections": [col_proj(ent, col)]}},
                 objects={
                     "data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Dropdown'"}}}}}],
-                    "header": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "text": {"expr": {"Literal": {"Value": f"'{lbl}'"}}}}}],
+                    "header": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "text": {"expr": {"Literal": {"Value": f"'{lbl}'"}}}, "textSize": {"expr": {"Literal": {"Value": "8.5D"}}}}}],
                 },
                 vc_objects={"title": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]},
             )
@@ -303,7 +309,7 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
             )
         )
 
-    # 10. Monthly Revenue vs. Budget & Net Margin % Combo Chart (Band 2 Left)
+    # 10. Monthly Revenue vs. Budget & Net Margin % Combo Chart (Band 2 Left — Y2 binds Net Margin %!)
     visuals.append(
         make_visual(
             "v10_combo_trend",
@@ -312,16 +318,25 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
             {
                 "Category": {"projections": [col_proj("dim_date", "month_short")]},
                 "Y": {"projections": [meas_proj("Total Revenue"), meas_proj("Budget Revenue")]},
-                "LineY": {"projections": [meas_proj("Net Profit Margin %")]},
+                "Y2": {"projections": [meas_proj("Net Profit Margin %")]},
+            },
+            objects={
+                "categoryAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "valueAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "secShow": {"expr": {"Literal": {"Value": "true"}}}, "secShowAxisTitle": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "dataPoint": [
+                    {"selector": {"metadata": "_Measures.Total Revenue"}, "properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#14243A'"}}}}}}},
+                    {"selector": {"metadata": "_Measures.Budget Revenue"}, "properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#CBD5E1'"}}}}}}},
+                    {"selector": {"metadata": "_Measures.Net Profit Margin %"}, "properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#14B8A6'"}}}}}}},
+                ],
             },
             vc_objects=title_obj(
                 "Monthly Revenue vs. Budget & Net Margin %",
-                "USD & Net Margin % | Actual vs. Approved Annual Plan",
+                "USD Millions (Bars) & Net Margin % (Teal Line)",
             ),
         )
     )
 
-    # 11. Budget-to-Actual Net Profit Waterfall Bridge (Band 2 Right)
+    # 11. Budget-to-Actual Net Profit Waterfall Bridge (Band 2 Right — clean $M labels, zero axis clutter)
     visuals.append(
         make_visual(
             "v11_waterfall_bridge",
@@ -331,14 +346,19 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
                 "Category": {"projections": [col_proj("dim_waterfall_bridge", "bridge_step")]},
                 "Y": {"projections": [meas_proj("Net Profit Bridge Value")]},
             },
+            objects={
+                "categoryAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "valueAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D"}}}}}],
+                "labels": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D"}}}, "labelPrecision": {"expr": {"Literal": {"Value": "2L"}}}}}],
+            },
             vc_objects=title_obj(
                 "Budget-to-Actual Net Profit Bridge",
-                "Variance Walk from Approved Plan to Realized Net Profit",
+                "USD Millions | Approved Plan to Realized Net Profit",
             ),
         )
     )
 
-    # 12. Business Unit Revenue Clustered Bar Chart (Band 3 Left)
+    # 12. Business Unit Revenue Clustered Bar Chart (Band 3 Left — direct data labels, clean axis)
     visuals.append(
         make_visual(
             "v12_bu_bar",
@@ -349,6 +369,11 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
                 "Y": {"projections": [meas_proj("Total Revenue")]},
                 "Tooltips": {"projections": [meas_proj("Gross Margin %"), meas_proj("BU Revenue Mix %")]},
             },
+            objects={
+                "categoryAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "maxMarginFactor": {"expr": {"Literal": {"Value": "42L"}}}}}],
+                "valueAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D"}}}}}],
+                "labels": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D"}}}, "labelPrecision": {"expr": {"Literal": {"Value": "1L"}}}}}],
+            },
             vc_objects=title_obj(
                 "Business Unit Revenue & Margin Mix",
                 "USD Net Revenue (Hover for Gross Margin % & Mix %)",
@@ -356,7 +381,7 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
         )
     )
 
-    # 13. Regional Performance Executive Summary Table (Band 3 Right)
+    # 13. Regional Performance Executive Summary Table (Band 3 Right — clean executive column aliases)
     visuals.append(
         make_visual(
             "v13_regional_table",
@@ -365,11 +390,11 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
             {
                 "Values": {
                     "projections": [
-                        col_proj("dim_geography", "region_name"),
-                        meas_proj("Total Revenue"),
-                        meas_proj("Budget Revenue"),
-                        meas_proj("Regional Rev Var Label"),
-                        meas_proj("Gross Margin %"),
+                        col_proj("dim_geography", "region_name", "Region"),
+                        meas_proj("Total Revenue", display_name="Actual Rev"),
+                        meas_proj("Budget Revenue", display_name="Budget Rev"),
+                        meas_proj("Regional Rev Var Label", display_name="Var vs Bud"),
+                        meas_proj("Gross Margin %", display_name="Gross Margin %"),
                     ]
                 }
             },

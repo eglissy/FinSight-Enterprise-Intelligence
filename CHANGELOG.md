@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ## [Unreleased]
 
+### Fixed & Verified
+- **Phase 5 (`QA-05`) & Phase 6 (`QA-06`) Live Power BI Verification & Visual Polish** (`2027-01-01`):
+  - Verified live three-way reconciliation (`PostgreSQL = Excel = Power BI`) inside Power BI Desktop `2.161.851.0` (`$847,945,543.61` Total Revenue, `$409.06M` Gross Profit / `48.2%`, `$232.90M` OpEx, `$176.16M` EBIT, `$133.77M` Net Profit / `15.8%`).
+  - Applied 6 post-implementation design refinements comparing live Power BI output against approved Alternative A: bound `Net Profit Margin %` to combo chart `Y2` secondary axis, fixed Waterfall `$M` display units & data labels, increased top slicer & subtitle heights to eliminate clipping/scrollbars, hid redundant axis titles, enabled BU bar data labels, and added clean executive column aliases in Regional Table.
+  - Archived real Power BI Desktop screenshot (`documentation/screenshots/01-executive-dashboard-powerbi.png`) and embedded preview in `README.md`.
+
 ### Added
 - **Phase 6 (Part 3): Native PBIR Executive Dashboard (Alternative A) & QA Page Generated in `.pbip`** (`2027-01-01`):
   - Fixed root `.pbip` `$schema` (`pbipProperties/1.0.0/schema.json`) and bundled genuine Microsoft `CY24SU10.json` BaseTheme into `StaticResources/SharedResources/BaseThemes/`.

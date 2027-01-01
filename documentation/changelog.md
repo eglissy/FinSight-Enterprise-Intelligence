@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 5 (`QA-05`) & Phase 6 (`QA-06`) Live Power BI Verification & 6 Visual Polish Fixes
+- **What Was Done**:
+  - Inspected real Power BI Desktop `2.161.851.0` screenshot of `FinSight_Enterprise_Intelligence.pbip` connected live to PostgreSQL `finsight_dw`, verifying exact `$0.00` three-way reconciliation (`$847,945,543.61` Revenue, `$409.06M` GP, `$232.90M` OpEx, `$176.16M` EBIT, `$133.77M` Net Profit).
+  - Applied 6 visual consistency fixes in `scripts/build_powerbi_pbip.py` & `04_phase6_executive_dashboard_extras.tmdl` (`Y2` combo line binding, `$M` Waterfall label formatting, 58px dropdown slicers, clean subtitle card, hidden redundant axis titles + direct data labels, clean Regional Table headers) and rebuilt `.pbip` (`27` valid JSONs, `17` valid TMDLs).
+  - Archived real Power BI screenshot to `documentation/screenshots/01-executive-dashboard-powerbi.png` and updated `README.md`, `project-progress.md`, `testing-and-validation.md`, and `CHANGELOG.md`.
+
+---
+
 ## 2027-01-01 — Phase 6 Native Power BI Executive Dashboard (Alternative A) Generated in `.pbip`
 - **What Was Done**:
   - Corrected `.pbip` root `$schema` to official `pbipProperties/1.0.0/schema.json` and bundled Microsoft's `CY24SU10.json` BaseTheme from Power BI Desktop `2.161.851.0`.

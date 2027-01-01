@@ -3,9 +3,9 @@
   "name": "v02_slicer_year",
   "position": {
     "x": 734,
-    "y": 12,
+    "y": 8,
     "z": 1100,
-    "height": 50,
+    "height": 58,
     "width": 160,
     "tabOrder": 1100
   },
@@ -62,6 +62,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Fiscal Year'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
                 }
               }
             }

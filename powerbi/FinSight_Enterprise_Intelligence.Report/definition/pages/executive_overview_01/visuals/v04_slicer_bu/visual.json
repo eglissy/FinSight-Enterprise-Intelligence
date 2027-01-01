@@ -3,9 +3,9 @@
   "name": "v04_slicer_bu",
   "position": {
     "x": 1086,
-    "y": 12,
+    "y": 8,
     "z": 1300,
-    "height": 50,
+    "height": 58,
     "width": 178,
     "tabOrder": 1300
   },
@@ -62,6 +62,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Business Unit'"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "v01_subtitle",
   "position": {
     "x": 204,
-    "y": 38,
+    "y": 34,
     "z": 1000,
-    "height": 26,
-    "width": 510,
+    "height": 32,
+    "width": 515,
     "tabOrder": 1000
   },
   "visual": {
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "8.5D"
                 }
               }
             },

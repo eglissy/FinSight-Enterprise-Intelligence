@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%206%20Design%20Review%20(3%20Alternatives%20Ready)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%206%20Verified%20in%20Power%20BI%20Desktop%20(Ready%20for%20Phase%207)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -146,9 +146,10 @@ FinSight-Enterprise-Intelligence/
 | **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Approved (6/6 Pass) | 100% |
 | **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning & Quarantine Pipeline, 100% Recall/Precision, `$0.00` Excel Recon) | Completed & Approved (5/5 Pass) | 100% |
 | **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Approved (8/8 Pass) | 100% |
-| **Phase 5** | Power BI Data Modeling (JSON Theme, `FinSight_ALL_IN_ONE.tmdl` applied in Power BI Desktop: 13 Tables, 16 Rels, 59 DAX Measures) | Applied in Power BI (Awaiting Final Save & 3-Way Tie-Out) | 90% |
-| **Phase 6** | Executive Dashboard (**Alternative A** approved, built natively in PBIR `.pbip`: 13 Executive visuals + 4 QA visuals + 67 DAX measures) | Built in `.pbip` — Awaiting Live PBI Visual Check & Screenshot | 85% |
-| **Phases 7–11** | Financial & Commercial BI → Forecasting & Scenarios → Executive Reports → QA → Portfolio | Planned (Weeks 11–16) | 0% |
+| **Phase 5** | Power BI Data Modeling (`14` TMDL tables, `16` pure `1:*` Star Schema rels, `67` DAX measures, Live 3-Way Reconciliation `$0.00` variance) | Completed & Verified (`QA-05` Pass) | 100% |
+| **Phase 6** | Executive Dashboard (**Alternative A: Executive Boardroom** built in `.pbip`, verified live in Power BI Desktop `2.161`, 6 visual polish items resolved) | Completed & Verified (`QA-06` Pass) | 100% |
+| **Phase 7** | Financial & Commercial Analytics (Module 2 P&L/Variance/Cost + Module 3 Customer/Product/Supplier BI) | Ready — Awaiting Approval | 0% |
+| **Phases 8–11** | Forecasting & Scenarios → Executive Reports → Master QA → Portfolio Preparation | Planned (Weeks 13–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 
@@ -156,7 +157,14 @@ Full live tracker with validation evidence and commit history: [documentation/pr
 
 ## 8. Dashboard Screenshots & Visual Previews
 
-*Dashboard implementation begins in **Phase 6 (Executive Dashboard)** after data validation, PostgreSQL warehousing, semantic modeling, and the mandatory **Three-Alternatives Executive Design Review Gate**. Real Power BI screenshots will be captured and added to `documentation/screenshots/` and linked here as each module is verified.*
+### Module 1 — Executive Business Intelligence Dashboard (*Approved Alternative A: Executive Boardroom*)
+
+Real Power BI Desktop (`2.161.851.0`) screenshot connected live to PostgreSQL `finsight_dw` (`149,880` cleaned sales lines, `$847,945,543.61` 4-year Net Revenue reconciled to `$0.00` variance against PostgreSQL and Excel):
+
+![FinSight Executive Business Intelligence Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/01-executive-dashboard-powerbi.png)
+
+- **Analytical Purpose**: Gives the CEO, CFO, and Board an immediate 60-second view of consolidated Revenue (`$847.95M`), Gross Profit (`$409.06M` / `48.2%`), Operating Expenses (`$232.90M` / `27.5%`), EBIT (`$176.16M` / `20.8%`), Net Profit (`$133.77M` / `15.8%`), Monthly Revenue vs. Budget & Net Margin %, Budget-to-Actual Net Profit Waterfall Bridge, Business Unit profitability, and Regional performance.
+- *Additional real Power BI screenshots for Modules 2–5 will be captured and added here as Phases 7–8 are verified.*
 
 ---
 
