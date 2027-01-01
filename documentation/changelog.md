@@ -7,6 +7,15 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 5 TMDL Applied in Power BI Desktop & Phase 6 Three Design Alternatives Verified
+- **What Was Done**:
+  - Removed invalid `//` comment lines from all TMDL scripts and created unified pure-ASCII `powerbi/tmdl/FinSight_ALL_IN_ONE.tmdl`; verified successful application inside Power BI Desktop `2.161.851.0` (`Tables (13)`, `Relationships (16)`, `Measures (59)`).
+  - Created Phase 6 Executive Dashboard Design Review Pack (`documentation/phase-6-executive-dashboard/01-executive-dashboard-design-review.md`, `executive-dashboard-3-alternatives.html`, `README.md`) presenting 3 distinct visual alternatives backed strictly by verified FY2025 reconciled NEXORA figures.
+  - Performed browser-based visual verification across all 3 alternatives (`1400x960` viewport, zero JS errors, zero overflow/clipping) and added crisp white label pills to Alternative A's Net Margin % endpoint labels for WCAG contrast.
+- **Next Gate**: Awaiting user selection of Executive Dashboard design (`Alternative A`, `Alternative B`, `Alternative C`, or hybrid) + saving the verified Power BI Desktop `.pbix` file prior to Power BI Executive Dashboard build.
+
+---
+
 ## 2027-01-01 — Phase 5 (Part 1): Power BI Theme, TMDL Star Schema & 59 DAX Measures Built
 - **What Was Done**:
   - Verified Microsoft Power BI Desktop `2.161.851.0` locally.

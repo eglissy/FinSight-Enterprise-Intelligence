@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%205%20In%20Progress%20(TMDL%20%26%20Theme%20Ready)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%206%20Design%20Review%20(3%20Alternatives%20Ready)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -131,7 +131,8 @@ FinSight-Enterprise-Intelligence/
     ├── phase-2-data-research/             # Public dataset evaluation, benchmarks & baseline QA
     ├── phase-3-data-cleaning/             # Phase 3 data quality audit, cleaning & Excel recon index
     ├── phase-4-sql-warehouse/             # Phase 4 PostgreSQL Star Schema & 8-gate QA evidence
-    └── phase-5-powerbi-modeling/          # Phase 5 TMDL setup & 3-way reconciliation guide
+    ├── phase-5-powerbi-modeling/          # Phase 5 TMDL setup & 3-way reconciliation guide
+    └── phase-6-executive-dashboard/       # Phase 6 Executive Dashboard 3-alternatives design review
 ```
 
 ---
@@ -145,8 +146,9 @@ FinSight-Enterprise-Intelligence/
 | **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Approved (6/6 Pass) | 100% |
 | **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning & Quarantine Pipeline, 100% Recall/Precision, `$0.00` Excel Recon) | Completed & Approved (5/5 Pass) | 100% |
 | **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Approved (8/8 Pass) | 100% |
-| **Phase 5** | Power BI Data Modeling (JSON Theme, 12-Table TMDL, 16 Pure Star Rels, 59 DAX Measures — Pending Live PBI Desktop Refresh) | In Progress (Static QA 4/4 Pass) | 80% |
-| **Phases 6–11** | Executive Dashboard → Financial & Commercial BI → Forecasting & Scenarios → Reports → QA → Portfolio | Planned (Weeks 9–16) | 0% |
+| **Phase 5** | Power BI Data Modeling (JSON Theme, `FinSight_ALL_IN_ONE.tmdl` applied in Power BI Desktop: 13 Tables, 16 Rels, 59 DAX Measures) | Applied in Power BI (Awaiting Final Save & 3-Way Tie-Out) | 90% |
+| **Phase 6** | Executive Dashboard — 3 Visual Design Alternatives Mockups (Browser-Verified) & Pros/Cons Review | Design Review Gate — Awaiting Selection | 40% |
+| **Phases 7–11** | Financial & Commercial BI → Forecasting & Scenarios → Executive Reports → QA → Portfolio | Planned (Weeks 11–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 

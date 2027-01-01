@@ -1,11 +1,5 @@
 createOrReplace
 
-	// =========================================================================
-	// FinSight Enterprise Intelligence — Phase 5 Power BI Semantic Model
-	// Script 01: Star Schema Tables & Query-Folded PostgreSQL M Partitions
-	// DATA CLASSIFICATION: SIMULATED / SYNTHETIC PORTFOLIO DATA (seed=42)
-	// =========================================================================
-
 	table dim_date
 		dataCategory: Time
 

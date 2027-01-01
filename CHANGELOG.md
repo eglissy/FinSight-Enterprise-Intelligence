@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 6 (Part 1): Executive Dashboard — Three Visual Design Alternatives & Browser Verification** (`2027-01-01`):
+  - Fixed TMDL comment syntax and generated unified pure-ASCII `powerbi/tmdl/FinSight_ALL_IN_ONE.tmdl` (verified applied cleanly inside Power BI Desktop `2.161.851.0`: `13` tables, `16` relationships, `59` DAX measures).
+  - Authored formal 3-option design review specification (`documentation/phase-6-executive-dashboard/01-executive-dashboard-design-review.md`) detailing audience, purpose, verified FY2025 KPIs, and pros/cons for **Alternative A (Executive Boardroom)**, **Alternative B (Bloomberg CFO Cockpit)**, and **Alternative C (Strategic Driver Focus)**.
+  - Built 1280×720 interactive HTML design mockups (`documentation/phase-6-executive-dashboard/executive-dashboard-3-alternatives.html`) backed by reconciled FY2025 NEXORA figures (`$243.84M` Revenue, `$39.49M` Net Profit) and verified all 3 layouts in browser (fixed Alternative A chart label halo for crisp legibility).
 - **Phase 5 (Part 1): Power BI Theme, TMDL Star Schema & 59-Measure DAX Library** (`2027-01-01`):
   - Verified local Microsoft Power BI Desktop `2.161.851.0` installation.
   - Created production Power BI JSON Theme (`powerbi/theme/finsight-theme.json`) implementing FinSight Design System tokens (`#14243A`, `#203954`, `#14B8A6`, `#16A34A`, `#DC5656`, `#F4F6F8`, `#FFFFFF`, `Segoe UI`).

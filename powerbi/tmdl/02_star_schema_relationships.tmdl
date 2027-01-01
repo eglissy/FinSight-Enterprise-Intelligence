@@ -1,13 +1,5 @@
 createOrReplace
 
-	// =========================================================================
-	// FinSight Enterprise Intelligence — Phase 5 Star Schema Relationships
-	// 16 Active Pure 1:* Single-Direction Relationships (Dimension -> Fact)
-	// ZERO Bi-Directional Filters · ZERO Snowflake Ambiguity Paths
-	// =========================================================================
-
-	// --- fact_sales (7 Active 1:* Relationships) ---
-
 	relationship rel_fact_sales_dim_date
 		fromColumn: fact_sales.date_key
 		toColumn: dim_date.date_key
@@ -50,8 +42,6 @@ createOrReplace
 		crossFilteringBehavior: oneDirection
 		isActive: true
 
-	// --- fact_expenses (4 Active 1:* Relationships) ---
-
 	relationship rel_fact_expenses_dim_date
 		fromColumn: fact_expenses.date_key
 		toColumn: dim_date.date_key
@@ -75,8 +65,6 @@ createOrReplace
 		toColumn: dim_account.account_key
 		crossFilteringBehavior: oneDirection
 		isActive: true
-
-	// --- fact_budget (5 Active 1:* Relationships) ---
 
 	relationship rel_fact_budget_dim_date
 		fromColumn: fact_budget.date_key

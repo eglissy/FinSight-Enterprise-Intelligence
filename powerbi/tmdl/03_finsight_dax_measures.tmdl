@@ -1,16 +1,6 @@
 createOrReplace
 
-	// =========================================================================
-	// FinSight Enterprise Intelligence — Phase 5 Explicit DAX Measure Library
-	// 44 Standardized Financial & Commercial KPI Measures in _Measures Table
-	// Standards: Ratio-of-Sums, DIVIDE() Zero-Safety, Polarity-Aware WCAG Colors
-	// =========================================================================
-
 	table _Measures
-
-		// ---------------------------------------------------------------------
-		// 01_Core_PnL
-		// ---------------------------------------------------------------------
 
 		measure 'Total Revenue' = SUM(fact_sales[net_revenue])
 			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
@@ -67,10 +57,6 @@ createOrReplace
 		measure 'Total Units Sold' = SUM(fact_sales[quantity])
 			formatString: #,0
 			displayFolder: 01_Core_PnL
-
-		// ---------------------------------------------------------------------
-		// 02_Margins_and_Growth
-		// ---------------------------------------------------------------------
 
 		measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Revenue])
 			formatString: 0.0%
@@ -137,10 +123,6 @@ createOrReplace
 					IF(ISBLANK(_gmPY), BLANK(), ([Gross Margin %] - _gmPY) * 10000)
 			formatString: +#,0 "bps";-#,0 "bps";0 "bps"
 			displayFolder: 02_Margins_and_Growth
-
-		// ---------------------------------------------------------------------
-		// 03_Budget_and_Variance
-		// ---------------------------------------------------------------------
 
 		measure 'Budget Revenue' =
 				CALCULATE(
@@ -272,10 +254,6 @@ createOrReplace
 			formatString: +0.0%;-0.0%;0.0%
 			displayFolder: 03_Budget_and_Variance
 
-		// ---------------------------------------------------------------------
-		// 04_Customer_and_Product
-		// ---------------------------------------------------------------------
-
 		measure 'Active Customers' = DISTINCTCOUNT(fact_sales[customer_key])
 			formatString: #,0
 			displayFolder: 04_Customer_and_Product
@@ -326,10 +304,6 @@ createOrReplace
 			formatString: 0.0%
 			displayFolder: 04_Customer_and_Product
 
-		// ---------------------------------------------------------------------
-		// 05_UX_and_Polarity (FinSight Design System WCAG AA Hex Tokens)
-		// ---------------------------------------------------------------------
-
 		measure 'Revenue Var Color' =
 				VAR _v = [Revenue Var vs Budget %]
 				RETURN
@@ -343,7 +317,6 @@ createOrReplace
 			displayFolder: 05_UX_and_Polarity
 
 		measure 'OpEx Var Color' =
-				// Lower OpEx than Budget = Favorable (Green #15803D); Over Budget = Unfavorable (Red #B91C1C)
 				VAR _v = [OpEx Var vs Budget %]
 				RETURN
 					SWITCH(
@@ -367,7 +340,7 @@ createOrReplace
 					)
 			displayFolder: 05_UX_and_Polarity
 
-		measure 'Data Disclosure Footer' = "FinSight Enterprise Intelligence · NEXORA GLOBAL · Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD"
+		measure 'Data Disclosure Footer' = "FinSight Enterprise Intelligence | NEXORA GLOBAL | Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) | USD"
 			displayFolder: 05_UX_and_Polarity
 
 		column Placeholder
