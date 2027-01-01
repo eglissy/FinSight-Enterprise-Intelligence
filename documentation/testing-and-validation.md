@@ -14,6 +14,7 @@
 | `QA-01` | Phase 1 (Business Discovery) | Completeness of all 10 discovery deliverables, 41 KPI specifications, Mermaid syntax, zero `TBD`/`TODO` placeholders, synthetic data disclosure. | All 10 deliverables + index verified; zero fabricated financial results. | **Passed (2027-01-01)** |
 | `QA-02` | Phase 0/1 (Git & Docs Automation) | Presence of all 16 canonical docs, root `README.md`, `CHANGELOG.md`, `.gitignore`, secret scan (zero tokens/credentials), clean Git commit. | All required files verified; zero secrets staged; clean local commit verified. | **Passed (2027-01-01)** |
 | `QA-02B` | Phase 2 (Data Research) | Verification of 5 public dataset specs via live web search, public industrial-tech financial benchmarks, logical schema blueprint, zero placeholders, secret scan. | All Phase 2 deliverables verified; zero fabricated data; synthetic disclosure explicit. | **Passed (2027-01-01)** |
+| `QA-02C` | Phase 2 (Generation & Baseline QA) | `scripts/validate_phase2_generation.py`: record counts, `<1%` anomaly rates, FK integrity vs. ground truth, `$0.00` row-math errors, benchmark corridor, and dual-run SHA-256 reproducibility. | `6 / 6` validation checks passed (`OVERALL_PASSED = True`); `13 / 13` identical SHA-256 hashes. | **Passed (2027-01-01)** |
 | `QA-03` | Phase 3 (Data Quality) | Six-dimension Data Quality Audit + Raw-to-Staging row & monetary control-total tie-out. | Zero unresolved Blocker defects; 100% reconciliation. | Pending Phase 3 |
 | `QA-04` | Phase 4 (PostgreSQL DW) | PK/FK constraints, zero orphan keys, zero join fan-out, Staging-to-DW monetary reconciliation. | 0.00% variance across all fact control totals. | Pending Phase 4 |
 | `QA-05` | Phase 5 (Power BI Model) | Three-way reconciliation: PostgreSQL vs. Excel vs. Power BI DAX measures across totals & slicers. | 0.00% unexplained discrepancy. | Pending Phase 5 |
@@ -46,3 +47,9 @@
 - Verified real specifications (row counts, structures, licenses) for 5 public datasets (Contoso, AdventureWorksDW, DataCo, Olist, Global Superstore) and public financial ratios for Schneider Electric, Rockwell Automation, and Honeywell via web search.
 - Verified all 3 Phase 2 documents (`FS-P2-01`, `FS-P2-02`, `README.md`) contain zero `TBD`/`TODO` placeholders and zero secret matches.
 - Verified local Python (`3.14.4`) availability and documented missing PostgreSQL (`psql`) as a Phase 4 prerequisite.
+
+### `QA-02C` — Phase 2 Deterministic Generation & SHA-256 Reproducibility Verification (2027-01-01)
+- Executed `scripts/generate_nexora_erp_data.py` (`seed=42`) and `scripts/validate_phase2_generation.py`: **`6 / 6` checks passed (`OVERALL_PASSED = True`)**.
+- Verified `150,220` raw sales rows (`150,000` clean + `220` duplicates), `4,620` raw expense rows, `6,912` raw budget rows, `48/48` consecutive monthly periods, and `1,177` ground-truth logged anomalies (`0.26%`–`0.76%` across fact tables).
+- Verified `$0.00` max error across all 4 row-level financial identities (`gross_sales`, `discount_amount`, `net_revenue`, `cogs_amount`) and `0` unexpected orphan foreign keys.
+- Verified **100% deterministic reproducibility**: dual independent runs matched on **`13 / 13` SHA-256 file checksums**. Full evidence in [04-data-quality-baseline-report.md](./phase-2-data-research/04-data-quality-baseline-report.md).

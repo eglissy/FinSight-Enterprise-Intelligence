@@ -41,19 +41,19 @@ Per FinSight's **Research-First Data Strategy**, we evaluated **five prominent p
 
 ---
 
-## 3. Public Industry Financial Benchmarks (Calibration Grounding)
+### 3. Public Industry Financial Benchmarks (Verified Official Filings)
 
-To ensure NEXORA GLOBAL's simulated financials mirror genuine multinational B2B Industrial & Commercial Technology economics (rather than arbitrary random numbers), we researched public financial ratios of three real-world industry leaders:
+To ensure NEXORA GLOBAL's simulated financials mirror genuine multinational B2B Industrial & Commercial Technology economics (rather than arbitrary random numbers), we verified audited FY2024 public filings from three real-world industry leaders (full citations, filing dates, and assumptions documented in [03-benchmark-sources-and-methodology.md](./03-benchmark-sources-and-methodology.md)):
 
-| Benchmark Metric | **Schneider Electric** | **Rockwell Automation** | **Honeywell** | **Target NEXORA GLOBAL Calibration Corridor** |
+| Benchmark Metric | **Schneider Electric** *(2024 URD, Mar 26, 2025)* | **Rockwell Automation** *(FY24 10-K, Nov 12, 2024)* | **Honeywell** *(2024 10-K, Feb 2025)* | **Target NEXORA GLOBAL Calibration Corridor** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Consolidated Gross Margin %** | 42.1% – 42.5% | 48.0% – 50.0% | 37.0% – 38.0% | **44.0% – 47.0%** *(blended across 3 BUs)* |
-| **Operating / Segment Margin %** | 18.7% – 19.3% *(Adj. EBITA)* | ~22.2% *(Enterprise Operating)* | 14.0% – 15.0% *(GAAP Operating)* | **16.5% – 19.5%** *(EBIT Margin)* |
-| **R&D Intensity (% of Revenue)** | ~5.8% | 5.0% – 6.0% | ~5.0% | **5.5% – 6.0%** |
-| **Total OpEx / SG&A + R&D (% of Revenue)** | ~28% – 29% *(~23% SFC + ~5.8% R&D)* | ~27% – 30% | ~21% – 23% | **26.5% – 28.5%** |
-| **Segment Margin Divergence** | Energy Mgmt ~22% vs. Industrial Auto ~14% | Software & Control ~31%–34%, Intelligent Devices ~18%–21%, Lifecycle Services ~14% | Aerospace/Building ~23%–26% segment | **BU1 Hardware**: ~35%–38% GM<br>**BU2 Software/Cloud**: ~72%–76% GM<br>**BU3 Parts & Services**: ~44%–48% GM |
+| **Consolidated Gross Margin %** | **42.6%** | **46.6%** (`$3,851M / $8,264M`) | **45.0%** (`$17,314M / $38,498M`) | **45.0% – 47.5%** *(blended across 3 BUs)* |
+| **Operating / Segment Margin %** | **18.6%** *(Adj. EBITA)* | **14.4%** GAAP / **19.3%** Segment | **19.3%** (`$7,441M / $38,498M`) | **16.5% – 19.5%** *(EBIT Margin)* |
+| **R&D Intensity (% of Revenue)** | **5.9%** | **5.8%** (`$477.3M` note; in COGS) | **4.0%** co-funded (`6.9%` total) | **5.5% – 5.9%** *(dedicated R&D OpEx)* |
+| **Net / Pre-Tax Margin Reference** | **11.2%** *(Group Net Income)* | **13.3%** *(Pre-tax margin)* | — | **12.5% – 14.8%** *(Management Net Margin)* |
+| **Segment Margin Divergence** | Energy Mgmt vs. Industrial Auto | Software & Control **24.2%**, Intelligent Devices **18.4%**, Lifecycle Services **16.1%** | Multi-industrial portfolio | **BU1 Hardware**: ~35%–37% GM<br>**BU2 Software/Cloud**: ~73%–75% GM<br>**BU3 Parts & Services**: ~45%–47% GM |
 
-*Sources: Publicly reported financial ratios for Schneider Electric, Rockwell Automation, and Honeywell retrieved during Phase 2 research.*
+*Note: Benchmarks inform synthetic business assumptions only; generated records never represent actual company data.*
 
 ---
 

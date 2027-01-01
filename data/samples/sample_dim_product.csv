@@ -1,0 +1,49 @@
+product_key,sku_code,product_name,category,business_unit_key,supplier_key,list_price,standard_unit_cost
+1,NX-HW-001,NexCore PLC-400 Controller,Smart PLC Controllers,1,1,2450.0,1466.81
+2,NX-HW-002,NexCore PLC-800 Pro Controller,Smart PLC Controllers,1,1,4850.0,2822.43
+3,NX-HW-003,NexCore Compact Edge PLC,Smart PLC Controllers,1,2,1420.0,856.16
+4,NX-HW-004,NexCore Redundant Safety PLC,Smart PLC Controllers,1,2,6200.0,3688.18
+5,NX-HW-005,VibraSense Tri-Axis Sensor,Industrial IoT Sensors,1,6,480.0,271.06
+6,NX-HW-006,ThermoGrid IR Array Module,Industrial IoT Sensors,1,8,790.0,480.94
+7,NX-HW-007,FlowPulse Ultrasonic Meter,Industrial IoT Sensors,1,2,1180.0,705.71
+8,NX-HW-008,PressGuard Smart Transducer,Industrial IoT Sensors,1,6,620.0,371.57
+9,NX-HW-009,VoltDrive VFD-15kW Inverter,Power & Drive Systems,1,5,1950.0,1104.49
+10,NX-HW-010,VoltDrive VFD-50kW Heavy Duty,Power & Drive Systems,1,5,4400.0,2563.08
+11,NX-HW-011,GridShield Smart Breaker Panel,Power & Drive Systems,1,3,3150.0,1822.4
+12,NX-HW-012,ServoAxis Precision Actuator,Power & Drive Systems,1,4,2680.0,1624.99
+13,NX-HW-013,ServoAxis High-Torque Drive,Power & Drive Systems,1,4,3890.0,2303.63
+14,NX-HW-014,EdgeLink 5G IIoT Gateway,Industrial Gateways,1,1,1340.0,805.53
+15,NX-HW-015,EdgeLink Rugged Plant Switch,Industrial Gateways,1,7,960.0,558.88
+16,NX-HW-016,NexVision HMI 15-Inch Panel,Industrial Gateways,1,4,2150.0,1228.43
+17,NX-SW-017,NexOS SCADA Enterprise Seat,SCADA & Plant Control,2,9,4200.0,1017.17
+18,NX-SW-018,NexOS Multi-Site Command License,SCADA & Plant Control,2,9,11800.0,2626.12
+19,NX-SW-019,NexOS Historian Data Engine,SCADA & Plant Control,2,10,6500.0,1645.18
+20,NX-SW-020,NexOS Batch Automation Suite,SCADA & Plant Control,2,10,8400.0,2060.24
+21,NX-SW-021,NexCloud Asset Health Annual,Predictive Analytics Cloud,2,9,5400.0,1351.75
+22,NX-SW-022,NexCloud Energy Optimizer Pro,Predictive Analytics Cloud,2,10,7200.0,1686.1
+23,NX-SW-023,NexCloud Digital Twin Module,Predictive Analytics Cloud,2,9,14500.0,3753.0
+24,NX-SW-024,NexCloud Fleet Telemetry Pack,Predictive Analytics Cloud,2,11,3600.0,920.61
+25,NX-SW-025,ShieldOT Network Monitor,OT Cybersecurity,2,12,4900.0,1230.56
+26,NX-SW-026,ShieldOT Zero-Trust Gateway Lic,OT Cybersecurity,2,12,6800.0,1548.94
+27,NX-SW-027,ShieldOT Compliance Audit Suite,OT Cybersecurity,2,12,3900.0,930.81
+28,NX-SW-028,ShieldOT Endpoint Defense 50-Node,OT Cybersecurity,2,11,5200.0,1153.11
+29,NX-SW-029,NexAPI Enterprise Connector,Developer & Edge APIs,2,22,2200.0,497.58
+30,NX-SW-030,NexAPI ERP Integration Bridge,Developer & Edge APIs,2,22,4600.0,1137.68
+31,NX-SW-031,NexEdge Firmware OTA Manager,Developer & Edge APIs,2,11,2950.0,736.88
+32,NX-SW-032,NexCloud Sandbox Dev Tier,Developer & Edge APIs,2,9,1450.0,375.12
+33,NX-SV-033,Spare Power Supply Module 24V,Replacement Components,3,19,310.0,150.75
+34,NX-SV-034,Precision Bearing Rebuild Kit,Replacement Components,3,15,440.0,214.95
+35,NX-SV-035,Industrial Seal & Gasket Pack,Replacement Components,3,23,210.0,103.63
+36,NX-SV-036,PLC I/O Expansion Cartridge,Replacement Components,3,21,590.0,282.89
+37,NX-SV-037,Cooling Fan & Thermal Assembly,Replacement Components,3,19,380.0,181.07
+38,NX-SV-038,Actuator Calibration Sensor Kit,Replacement Components,3,13,720.0,355.53
+39,NX-SV-039,Bronze Annual Preventive SLA,Maintenance Contracts,3,18,1650.0,794.22
+40,NX-SV-040,Silver 24x7 Remote Support SLA,Maintenance Contracts,3,18,3400.0,1711.87
+41,NX-SV-041,Gold On-Site Rapid Response SLA,Maintenance Contracts,3,17,6800.0,3344.63
+42,NX-SV-042,Platinum Mission-Critical SLA,Maintenance Contracts,3,16,10500.0,5372.16
+43,NX-SV-043,On-Site Commissioning Day Pack,Field Engineering,3,13,2400.0,1212.03
+44,NX-SV-044,Factory Calibration & Audit,Field Engineering,3,13,1950.0,946.96
+45,NX-SV-045,Legacy Control Retrofit Package,Field Engineering,3,16,5600.0,2865.03
+46,NX-SV-046,Emergency Breakdown Dispatch,Field Engineering,3,17,1480.0,755.15
+47,NX-SV-047,Operator Certification Workshop,Training & Certification,3,14,920.0,450.22
+48,NX-SV-048,Site Automation Engineer Bootcamp,Training & Certification,3,24,1850.0,896.17

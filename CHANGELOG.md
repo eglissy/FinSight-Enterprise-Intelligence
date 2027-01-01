@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 2: Deterministic Raw Data Generation, Benchmark Registry & Baseline Validation** (`2027-01-01`):
+  - Documented verifiable public FY2024 filings and publication dates (Schneider Electric 2024 URD, Rockwell Automation FY2024 Form 10-K, Honeywell 2024 Form 10-K) and explicit 48-month forecasting limitations in `documentation/phase-2-data-research/03-benchmark-sources-and-methodology.md` and `02-final-data-design-specification.md`.
+  - Built deterministic generator (`scripts/generate_nexora_erp_data.py`, `scripts/generator_config.json`, `seed=42`) producing immutable raw datasets (`150,220` raw sales rows, `4,620` raw expense rows, `6,912` raw budget rows, 9 dimensions), 50-row GitHub preview samples (`data/samples/`), and a separate 1,177-row Anomaly Ground-Truth Log (`data/00_ground_truth/anomaly_ground_truth_log.csv`, strictly `<1.0%` on every fact table).
+  - Built and passed 6-gate validation suite (`scripts/validate_phase2_generation.py`) confirming `$0.00` row-math error, exact FK integrity vs. ground truth, calibrated financial corridor (`48.24%` GM, `20.74%` EBIT, `5.61%` R&D, `15.71%` Net Margin), and `13 / 13` identical dual-run SHA-256 checksums (`04-data-quality-baseline-report.md`).
+  - Updated `documentation/design-system.md` and `.agents/rules/dashboard-design.md` with `Aptos` font support and mandatory 3-option design review + post-build design comparison for every major dashboard.
 - **Phase 2: Data Research Complete** (`2027-01-01`):
   - Evaluated and scored 5 public commercial/BI datasets (`SQLBI Contoso Data Generator`, `AdventureWorksDW`, `DataCo Smart Supply Chain`, `Olist Brazilian E-Commerce`, `Global Superstore`) in `documentation/phase-2-data-research/01-public-dataset-evaluation.md`.
   - Grounded NEXORA GLOBAL's financial calibration corridor in publicly reported industrial-technology financial ratios (Schneider Electric, Rockwell Automation, Honeywell).

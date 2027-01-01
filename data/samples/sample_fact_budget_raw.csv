@@ -1,0 +1,51 @@
+budget_key,date_key,budget_date_raw,geography_key,country_raw,business_unit_key,department_key,account_key,budget_version,budget_amount
+1,20220101,2022-01-01,1,United States,1,,1,Approved Annual Plan,1936626.97
+2,20220101,2022-01-01,1,United States,1,,4,Approved Annual Plan,1169801.06
+3,20220101,2022-01-01,1,United States,2,,2,Approved Annual Plan,1062291.96
+4,20220101,2022-01-01,1,United States,2,,5,Approved Annual Plan,271357.61
+5,20220101,2022-01-01,1,United States,3,,3,Approved Annual Plan,1060835.58
+6,20220101,2022-01-01,1,United States,3,,6,Approved Annual Plan,566978.11
+7,20220101,2022-01-01,2,Canada,1,,1,Approved Annual Plan,465751.08
+8,20220101,2022-01-01,2,Canada,1,,4,Approved Annual Plan,302953.99
+9,20220101,2022-01-01,2,Canada,2,,2,Approved Annual Plan,97742.06
+10,20220101,2022-01-01,2,Canada,2,,5,Approved Annual Plan,25583.04
+11,20220101,2022-01-01,2,Canada,3,,3,Approved Annual Plan,215992.66
+12,20220101,2022-01-01,2,Canada,3,,6,Approved Annual Plan,117725.06
+13,20220101,2022-01-01,3,Germany,1,,1,Approved Annual Plan,1035404.29
+14,20220101,2022-01-01,3,Germany,1,,4,Approved Annual Plan,637571.49
+15,20220101,2022-01-01,3,Germany,2,,2,Approved Annual Plan,597394.88
+16,20220101,2022-01-01,3,Germany,2,,5,Approved Annual Plan,154971.17
+17,20220101,2022-01-01,3,Germany,3,,3,Approved Annual Plan,467855.29
+18,20220101,2022-01-01,3,Germany,3,,6,Approved Annual Plan,242498.18
+19,20220101,2022-01-01,4,United Kingdom,1,,1,Approved Annual Plan,917122.32
+20,20220101,2022-01-01,4,United Kingdom,1,,4,Approved Annual Plan,579084.82
+21,20220101,2022-01-01,4,United Kingdom,2,,2,Approved Annual Plan,374427.32
+22,20220101,2022-01-01,4,United Kingdom,2,,5,Approved Annual Plan,100071.75
+23,20220101,2022-01-01,4,United Kingdom,3,,3,Approved Annual Plan,514037.82
+24,20220101,2022-01-01,4,United Kingdom,3,,6,Approved Annual Plan,267670.9
+25,20220101,2022-01-01,5,France,1,,1,Approved Annual Plan,849242.81
+26,20220101,2022-01-01,5,France,1,,4,Approved Annual Plan,543191.79
+27,20220101,2022-01-01,5,France,2,,2,Approved Annual Plan,278640.86
+28,20220101,2022-01-01,5,France,2,,5,Approved Annual Plan,73231.04
+29,20220101,2022-01-01,5,France,3,,3,Approved Annual Plan,426296.31
+30,20220101,2022-01-01,5,France,3,,6,Approved Annual Plan,234088.89
+31,20220101,2022-01-01,6,Netherlands,1,,1,Approved Annual Plan,406065.97
+32,20220101,2022-01-01,6,Netherlands,1,,4,Approved Annual Plan,253569.82
+33,20220101,2022-01-01,6,Netherlands,2,,2,Approved Annual Plan,143991.49
+34,20220101,2022-01-01,6,Netherlands,2,,5,Approved Annual Plan,37425.56
+35,20220101,2022-01-01,6,Netherlands,3,,3,Approved Annual Plan,220510.2
+36,20220101,2022-01-01,6,Netherlands,3,,6,Approved Annual Plan,115619.94
+37,20220101,2022-01-01,7,Japan,1,,1,Approved Annual Plan,685317.24
+38,20220101,2022-01-01,7,Japan,1,,4,Approved Annual Plan,429094.24
+39,20220101,2022-01-01,7,Japan,2,,2,Approved Annual Plan,179998.75
+40,20220101,2022-01-01,7,Japan,2,,5,Approved Annual Plan,46537.46
+41,20220101,2022-01-01,7,Japan,3,,3,Approved Annual Plan,230411.68
+42,20220101,2022-01-01,7,Japan,3,,6,Approved Annual Plan,118767.66
+43,20220101,2022-01-01,8,Australia,1,,1,Approved Annual Plan,285867.79
+44,20220101,2022-01-01,8,Australia,1,,4,Approved Annual Plan,178411.95
+45,20220101,2022-01-01,8,Australia,2,,2,Approved Annual Plan,113054.65
+46,20220101,2022-01-01,8,Australia,2,,5,Approved Annual Plan,27940.28
+47,20220101,2022-01-01,8,AUS,3,,3,Approved Annual Plan,143017.62
+48,20220101,2022-01-01,8,Australia,3,,6,Approved Annual Plan,74850.13
+49,20220201,2022-02-01,1,United States,1,,1,Approved Annual Plan,2465944.52
+50,20220201,2022-02-01,1,United States,1,,4,Approved Annual Plan,1514917.72

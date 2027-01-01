@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%202%20Complete%20(Awaiting%20Approval)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%202%20Validated%20(Ready%20for%20Phase%203)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -83,6 +83,14 @@ FinSight-Enterprise-Intelligence/
 ├── .agents/
 │   ├── rules/                             # 5 specialized BI, Finance, Data Quality, Design & Doc rules
 │   └── skills/                            # 6 reusable analytical & consulting workflow skills
+├── scripts/
+│   ├── generator_config.json              # Benchmark-calibrated ERP generator config (seed=42)
+│   ├── generate_nexora_erp_data.py        # Deterministic raw ERP data generator (150k+ rows)
+│   └── validate_phase2_generation.py      # 6-gate validation & SHA-256 reproducibility verifier
+├── data/
+│   ├── 00_ground_truth/                   # Separate anomaly ground-truth log (1,177 rows) & QA JSON
+│   ├── 01_raw/                            # Immutable generated raw CSVs (gitignored; reproducible via seed=42)
+│   └── samples/                           # 50-row validated CSV samples for GitHub inspection
 └── documentation/
     ├── design-system.md                   # FinSight visual identity, tokens, typography & Power BI rules
     ├── project-overview.md                # Living project overview
@@ -113,8 +121,8 @@ FinSight-Enterprise-Intelligence/
 | :--- | :--- | :--- | :---: |
 | **Phase 0** | Workspace Optimization, Rules, Skills, Design System & Automated Git/Docs Setup | Completed & Verified | 100% |
 | **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed & Approved | 100% |
-| **Phase 2** | Data Research (5 Public Datasets Scored, Industry Margin Benchmarks, Final Data Design Spec) | Completed — Awaiting Approval | 100% |
-| **Phase 3** | Data Cleaning & Quality (Raw Generation, 6-Dimension Audit, Cleaning Pipeline & Reconciliation) | Pending Phase 2 Approval | 0% |
+| **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Validated (6/6 Pass) | 100% |
+| **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning Pipeline `01_raw` → `02_staging`, Reconciliation vs. Ground Truth) | Ready — Awaiting Approval | 0% |
 | **Phases 4–11** | SQL DW → Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 5–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
@@ -143,7 +151,7 @@ As implementation phases roll out (starting Phase 2–4), the local analytical e
 
 1. **Git**: Clone this repository locally (`git clone <repository-url>`).
 2. **PostgreSQL** *(Phase 4)*: Install PostgreSQL 15+ and execute scripts in `sql/` in numbered order (`01_staging`, `02_dw_ddl`, `03_dw_load`, `04_marts`, `05_reconciliation`).
-3. **Python 3.10+** *(Phases 2, 3, 8)*: Create a virtual environment and install dependencies from `requirements.txt` (added in Phase 2/3) to run profiling, data calibration, and forecasting scripts.
+3. **Python 3.10+** *(Active from Phase 2)*: Run `python scripts/generate_nexora_erp_data.py` to reproduce the exact byte-for-byte identical raw datasets (`data/01_raw/`, `seed=42`), and `python scripts/validate_phase2_generation.py` to verify all 6 validation gates and SHA-256 checksums.
 4. **Microsoft Power BI Desktop** *(Phase 5+)*: Open the FinSight `.pbip` / `.pbix` report, configure the local PostgreSQL connection parameters, and refresh.
 5. **Microsoft Excel** *(Phase 3+)*: Open reconciliation workbooks under `excel/` to audit control totals against PostgreSQL and Power BI.
 

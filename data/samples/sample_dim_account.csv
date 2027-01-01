@@ -1,0 +1,19 @@
+account_key,account_code,account_name,statement_section,expense_category,cost_behavior,default_department_key,display_order
+1,4000,Hardware & Devices Revenue,Revenue,Product Revenue,Variable,,10
+2,4100,Enterprise Software & Cloud Revenue,Revenue,Subscription & License,Variable,,20
+3,4200,Aftermarket Parts & Services Revenue,Revenue,Service Revenue,Variable,,30
+4,5000,Hardware Cost of Goods Sold,COGS,Direct Materials & Mfg,Variable,,40
+5,5100,Cloud Hosting & Delivery COGS,COGS,Cloud & Delivery,Variable,,50
+6,5200,Parts & Field Service COGS,COGS,Service Delivery,Variable,,60
+7,6100,Sales & Commercial Payroll,Operating Expenses,Payroll & Benefits,Semi-Variable,1.0,70
+8,6150,Sales Commissions & Travel,Operating Expenses,Commercial Variable,Variable,1.0,80
+9,6200,Marketing Campaigns & Demand Gen,Operating Expenses,Marketing,Variable,2.0,90
+10,6300,R&D Engineering & Product Dev,Operating Expenses,R&D Payroll,Fixed,3.0,100
+11,6350,R&D Cloud & Testing Lab,Operating Expenses,R&D Infrastructure,Semi-Variable,3.0,110
+12,6400,Supply Chain & Logistics Ops,Operating Expenses,Logistics & Ops,Semi-Variable,4.0,120
+13,6450,Facilities & Plant Support,Operating Expenses,Facilities,Fixed,4.0,130
+14,6500,"Finance, Audit & Legal",Operating Expenses,Finance & Compliance,Fixed,5.0,140
+15,6600,"HR, Talent & Corporate G&A",Operating Expenses,General & Admin,Fixed,6.0,150
+16,6650,Corporate IT & Enterprise Systems,Operating Expenses,Enterprise IT,Fixed,6.0,160
+17,7100,Net Interest Expense,Non-Operating & Tax,Financing,Fixed,5.0,170
+18,7200,Corporate Income Tax Expense,Non-Operating & Tax,Income Tax,Variable,5.0,180

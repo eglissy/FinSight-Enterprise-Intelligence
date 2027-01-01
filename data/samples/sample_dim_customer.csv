@@ -1,0 +1,51 @@
+customer_key,customer_id,customer_name,segment,industry,primary_geography_key,acquisition_date
+1,CUST-00001,Kestrel Automation #0001,Enterprise,Data Centers & Infrastructure,5,2019-01-10
+2,CUST-00002,Thames Automation #0002,Enterprise,Chemicals & Materials,4,2019-04-03
+3,CUST-00003,Vortex Automation #0003,Enterprise,Logistics & Warehousing,1,2020-04-24
+4,CUST-00004,Atlas Automation #0004,Enterprise,Semiconductors & Electronics,6,2024-04-20
+5,CUST-00005,Continental Automation #0005,Enterprise,Chemicals & Materials,5,2021-10-02
+6,CUST-00006,Halcyon Automation #0006,Enterprise,Pharmaceuticals & Life Sciences,5,2023-04-03
+7,CUST-00007,Summit Automation #0007,Enterprise,Aerospace & Defense,1,2021-06-20
+8,CUST-00008,Stratos Automation #0008,Enterprise,Pharmaceuticals & Life Sciences,1,2020-01-15
+9,CUST-00009,Quantum Automation #0009,Enterprise,Pharmaceuticals & Life Sciences,7,2021-03-23
+10,CUST-00010,Vanguard Automation #0010,Enterprise,Energy & Utilities,3,2019-07-20
+11,CUST-00011,Cobalt Automation #0011,Enterprise,Metals & Mining,2,2023-08-14
+12,CUST-00012,Caspian Automation #0012,Enterprise,Energy & Utilities,3,2020-02-06
+13,CUST-00013,Sterling Automation #0013,Enterprise,Automotive Manufacturing,4,2021-04-04
+14,CUST-00014,Orion Automation #0014,Enterprise,Metals & Mining,8,2024-11-16
+15,CUST-00015,Kyoto Automation #0015,Enterprise,Aerospace & Defense,1,2022-07-20
+16,CUST-00016,Crestline Automation #0016,Enterprise,Food & Beverage Processing,7,2021-10-01
+17,CUST-00017,Kestrel Automation #0017,Enterprise,Chemicals & Materials,1,2022-04-04
+18,CUST-00018,Thames Automation #0018,Enterprise,Pharmaceuticals & Life Sciences,4,2023-09-14
+19,CUST-00019,Vortex Automation #0019,Enterprise,Energy & Utilities,4,2020-07-11
+20,CUST-00020,Atlas Automation #0020,Enterprise,Chemicals & Materials,1,2022-10-25
+21,CUST-00021,Continental Automation #0021,Enterprise,Energy & Utilities,1,2024-03-26
+22,CUST-00022,Halcyon Automation #0022,Enterprise,Aerospace & Defense,3,2022-06-07
+23,CUST-00023,Summit Automation #0023,Enterprise,Metals & Mining,8,2021-09-04
+24,CUST-00024,Stratos Automation #0024,Enterprise,Metals & Mining,4,2019-11-14
+25,CUST-00025,Quantum Automation #0025,Enterprise,Pharmaceuticals & Life Sciences,7,2020-06-27
+26,CUST-00026,Vanguard Automation #0026,Enterprise,Chemicals & Materials,6,2024-09-02
+27,CUST-00027,Cobalt Automation #0027,Enterprise,Logistics & Warehousing,3,2022-03-31
+28,CUST-00028,Caspian Automation #0028,Enterprise,Food & Beverage Processing,6,2020-10-21
+29,CUST-00029,Sterling Automation #0029,Enterprise,Energy & Utilities,1,2021-07-05
+30,CUST-00030,Orion Automation #0030,Enterprise,Pharmaceuticals & Life Sciences,1,2022-06-19
+31,CUST-00031,Kyoto Automation #0031,Enterprise,Logistics & Warehousing,6,2022-03-23
+32,CUST-00032,Crestline Automation #0032,Enterprise,Metals & Mining,6,2023-03-13
+33,CUST-00033,Kestrel Automation #0033,Enterprise,Automotive Manufacturing,1,2020-07-17
+34,CUST-00034,Thames Automation #0034,Enterprise,Chemicals & Materials,3,2022-11-22
+35,CUST-00035,Vortex Automation #0035,Enterprise,Data Centers & Infrastructure,4,2021-08-27
+36,CUST-00036,Atlas Automation #0036,Enterprise,Metals & Mining,7,2024-08-21
+37,CUST-00037,Continental Automation #0037,Enterprise,Food & Beverage Processing,4,2019-12-12
+38,CUST-00038,Halcyon Automation #0038,Enterprise,Energy & Utilities,3,2019-11-22
+39,CUST-00039,Summit Automation #0039,Enterprise,Semiconductors & Electronics,2,2021-10-08
+40,CUST-00040,Stratos Automation #0040,Enterprise,Data Centers & Infrastructure,3,2022-01-18
+41,CUST-00041,Quantum Automation #0041,Enterprise,Data Centers & Infrastructure,4,2023-02-22
+42,CUST-00042,Vanguard Automation #0042,Enterprise,Logistics & Warehousing,7,2021-06-03
+43,CUST-00043,Cobalt Automation #0043,Enterprise,Energy & Utilities,3,2024-06-24
+44,CUST-00044,Caspian Automation #0044,Enterprise,Energy & Utilities,1,2021-11-04
+45,CUST-00045,Sterling Automation #0045,Enterprise,Food & Beverage Processing,1,2019-10-11
+46,CUST-00046,Orion Automation #0046,Enterprise,Aerospace & Defense,5,2019-09-19
+47,CUST-00047,Kyoto Automation #0047,Enterprise,Automotive Manufacturing,6,2024-11-01
+48,CUST-00048,Crestline Automation #0048,Enterprise,Logistics & Warehousing,1,2019-10-21
+49,CUST-00049,Kestrel Automation #0049,Enterprise,Aerospace & Defense,1,2024-09-06
+50,CUST-00050,Thames Automation #0050,Enterprise,Automotive Manufacturing,4,2020-08-31

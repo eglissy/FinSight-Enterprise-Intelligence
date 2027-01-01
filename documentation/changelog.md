@@ -7,6 +7,18 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 2 Generation, Benchmark Transparency & SHA-256 Validation Passed
+- **What Was Done**:
+  - Updated `documentation/design-system.md` (added `Aptos` typography + mandatory post-build design comparison) and `.agents/rules/dashboard-design.md` (3 design alternatives for every major dashboard).
+  - Authored `03-benchmark-sources-and-methodology.md` citing verified official FY2024 filings (Schneider Electric Mar 26, 2025 URD; Rockwell Automation Nov 12, 2024 10-K; Honeywell Feb 2025 10-K) and added explicit 48-month forecasting limitations to `02-final-data-design-specification.md`.
+  - Built `scripts/generator_config.json`, `scripts/generate_nexora_erp_data.py` (`seed=42`), and `scripts/validate_phase2_generation.py`.
+  - Generated immutable `data/01_raw/` datasets (`150,220` raw sales, `4,620` raw expenses, `6,912` raw budget, 9 dimensions), separate 1,177-row `data/00_ground_truth/anomaly_ground_truth_log.csv`, and 50-row `data/samples/` previews.
+  - Authored `04-data-quality-baseline-report.md` and updated `data-quality-report.md`, `testing-and-validation.md`, `technical-decisions.md`, `project-progress.md`, `README.md`, and `CHANGELOG.md`.
+- **Calibration Decision**: Initial run yielded `38.6%` Software revenue share (`22.35%` EBIT) and `35.1%` Top-10 customer concentration; re-calibrated BU order-line weights and Enterprise Pareto parameters in `generator_config.json` so all 6 validation gates passed squarely inside the benchmark corridor (`48.24%` GM, `20.74%` EBIT, `5.61%` R&D, `16.98%` Top-10 concentration, `-697 bps` hardware supplier inflation shock).
+- **Validation**: `QA-02C` passed `6 / 6` gates including `13 / 13` identical dual-run SHA-256 hashes. Raw data remains strictly untouched for Phase 3 cleaning.
+
+---
+
 ## 2027-01-01 — Phase 2: Data Research Completed & GitHub Remote Configured
 - **What Was Done**:
   - Recorded Phase 1 approval (`2027-01-01`) across tracker and ADR log.

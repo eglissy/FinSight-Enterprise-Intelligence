@@ -1,0 +1,231 @@
+{
+  "checks": {
+    "record_counts_and_48_months": {
+      "passed": true,
+      "detail": {
+        "row_counts": {
+          "dim_date": 1826,
+          "dim_geography": 8,
+          "dim_business_unit": 3,
+          "dim_department": 6,
+          "dim_account": 18,
+          "dim_scenario": 4,
+          "dim_supplier": 24,
+          "dim_product": 48,
+          "dim_customer": 2400,
+          "fact_sales_raw": 150220,
+          "fact_expenses_raw": 4620,
+          "fact_budget_raw": 6912
+        },
+        "distinct_months": {
+          "sales": 48,
+          "expenses": 48,
+          "budget": 48
+        }
+      }
+    },
+    "anomaly_rates_below_1_pct": {
+      "passed": true,
+      "detail": {
+        "fact_sales_raw_pct": 0.7323,
+        "fact_expenses_raw_pct": 0.7576,
+        "fact_budget_raw_pct": 0.2604,
+        "dim_customer_pct": 1.0,
+        "by_category": {
+          "Inconsistent Format": 725,
+          "Duplicate Record": 232,
+          "Invalid Business Relationship": 128,
+          "Missing Value": 92
+        }
+      }
+    },
+    "referential_integrity_matches_ground_truth": {
+      "passed": true,
+      "detail": {
+        "orphan_customer_sales": {
+          "found": 25,
+          "expected_gt": 25
+        },
+        "orphan_product_sales": {
+          "found": 20,
+          "expected_gt": 20
+        },
+        "orphan_dept_expenses": {
+          "found": 8,
+          "expected_gt": 8
+        },
+        "unexpected_orphans": 0
+      }
+    },
+    "row_level_financial_identities": {
+      "passed": true,
+      "detail": {
+        "max_gross_err": 0.0,
+        "max_disc_err": 0.0,
+        "max_net_err": 0.0,
+        "max_cogs_err": 0.0
+      }
+    },
+    "financial_benchmark_and_realism_corridor": {
+      "passed": true,
+      "detail": {
+        "consolidated_4yr": {
+          "revenue_m": 848.15,
+          "gross_margin_pct": 48.24,
+          "opex_ratio_pct": 27.51,
+          "rnd_pct": 5.61,
+          "ebit_margin_pct": 20.74,
+          "net_margin_pct": 15.71
+        },
+        "yearly_pnl": [
+          {
+            "fiscal_year": 2022,
+            "revenue_m": 181.93,
+            "budget_rev_m": 184.83,
+            "rev_var_vs_budget_pct": -1.57,
+            "gross_margin_pct": 47.66,
+            "opex_ratio_pct": 27.8,
+            "opex_var_vs_budget_pct": 0.62,
+            "rnd_pct": 5.69,
+            "ebit_margin_pct": 19.85,
+            "net_margin_pct": 15.01
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue_m": 201.44,
+            "budget_rev_m": 198.13,
+            "rev_var_vs_budget_pct": 1.67,
+            "gross_margin_pct": 48.54,
+            "opex_ratio_pct": 27.6,
+            "opex_var_vs_budget_pct": 0.17,
+            "rnd_pct": 5.64,
+            "ebit_margin_pct": 20.94,
+            "net_margin_pct": 15.86
+          },
+          {
+            "fiscal_year": 2024,
+            "revenue_m": 220.9,
+            "budget_rev_m": 222.57,
+            "rev_var_vs_budget_pct": -0.75,
+            "gross_margin_pct": 48.27,
+            "opex_ratio_pct": 27.5,
+            "opex_var_vs_budget_pct": 0.95,
+            "rnd_pct": 5.6,
+            "ebit_margin_pct": 20.77,
+            "net_margin_pct": 15.74
+          },
+          {
+            "fiscal_year": 2025,
+            "revenue_m": 243.88,
+            "budget_rev_m": 239.18,
+            "rev_var_vs_budget_pct": 1.96,
+            "gross_margin_pct": 48.4,
+            "opex_ratio_pct": 27.21,
+            "opex_var_vs_budget_pct": -0.29,
+            "rnd_pct": 5.54,
+            "ebit_margin_pct": 21.19,
+            "net_margin_pct": 16.07
+          }
+        ],
+        "business_units": [
+          {
+            "business_unit_key": 1,
+            "rev": 430078090.41,
+            "cogs": 275095036.35,
+            "gm_pct": 36.04,
+            "rev_share_pct": 50.71
+          },
+          {
+            "business_unit_key": 2,
+            "rev": 216316156.75,
+            "cogs": 55711374.98,
+            "gm_pct": 74.25,
+            "rev_share_pct": 25.5
+          },
+          {
+            "business_unit_key": 3,
+            "rev": 201752752.42,
+            "cogs": 108179912.44,
+            "gm_pct": 46.38,
+            "rev_share_pct": 23.79
+          }
+        ],
+        "pareto_concentration": {
+          "top_10_customers_pct": 16.98,
+          "top_20_pct_customers_rev_share": 82.17
+        },
+        "seasonality": {
+          "jan_index": 0.841,
+          "dec_index": 1.31
+        },
+        "supplier_shock_hw_gm": {
+          "pre_jul2024_gm_pct": 37.04,
+          "post_jul2024_gm_pct": 30.07,
+          "compression_bps": -697
+        }
+      }
+    },
+    "deterministic_reproducibility_sha256": {
+      "passed": true,
+      "detail": {
+        "files_verified": 13,
+        "hashes": {
+          "01_raw/dim_account.csv": {
+            "sha256": "0441b8a5743f555e0cef3cef30b141eda5a52eb9f37c0c3a4a3b768f67e6f477",
+            "reproducible_match": true
+          },
+          "01_raw/dim_business_unit.csv": {
+            "sha256": "31b8890c33506860e2723e44c2b9c49d163e4e4cd3acb02d9329a83be5bc76ba",
+            "reproducible_match": true
+          },
+          "01_raw/dim_customer.csv": {
+            "sha256": "304cbbea4b51255066643c87116cf53cc3a1f5329b2fc7d6a4ea1742d9d50df5",
+            "reproducible_match": true
+          },
+          "01_raw/dim_date.csv": {
+            "sha256": "fbf9d589396dcd2a853d329589ac5f54619a4b05ef2409acd1434b45b600b4f5",
+            "reproducible_match": true
+          },
+          "01_raw/dim_department.csv": {
+            "sha256": "6aa37740e1b70c1d9d6d00df3353f57bcfa682e8d2f2498c4e1ec5d4448dbb7b",
+            "reproducible_match": true
+          },
+          "01_raw/dim_geography.csv": {
+            "sha256": "e344391bd1cba16d4e8960f90b3ddca78921fb209d9c5c188d90fbe9cc49cf98",
+            "reproducible_match": true
+          },
+          "01_raw/dim_product.csv": {
+            "sha256": "6b554ebe45e7c82f9ffa3b66de76df321509fe24560f05577cbda6a6b9f3a000",
+            "reproducible_match": true
+          },
+          "01_raw/dim_scenario.csv": {
+            "sha256": "0951fef4a0530a62289b1467aefb1b332707201b68d234667b6c56661830b297",
+            "reproducible_match": true
+          },
+          "01_raw/dim_supplier.csv": {
+            "sha256": "8679489bb64cd4298ad3472620063c31f9adea102a71a3299c55c4cbe493f59e",
+            "reproducible_match": true
+          },
+          "01_raw/fact_budget_raw.csv": {
+            "sha256": "15ef1148680f1accea3db8c05292f4a588ad2e719e837d8074e41d8b7f342aa1",
+            "reproducible_match": true
+          },
+          "01_raw/fact_expenses_raw.csv": {
+            "sha256": "807b4547af82ff80f859417f52855000efce89a42d4a143aa0ecbd312a16dc54",
+            "reproducible_match": true
+          },
+          "01_raw/fact_sales_raw.csv": {
+            "sha256": "77c4d0389370f2674b528fb71dea64806757533c29b30342cdd75e85f8abad97",
+            "reproducible_match": true
+          },
+          "00_ground_truth/anomaly_ground_truth_log.csv": {
+            "sha256": "c9f42162150b17569c2de375d2504f3dfcb612a2f32ee4c34b28f545285308d3",
+            "reproducible_match": true
+          }
+        }
+      }
+    }
+  },
+  "metrics": {},
+  "passed": true
+}
