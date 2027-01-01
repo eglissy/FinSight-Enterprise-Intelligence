@@ -171,7 +171,7 @@ Full live tracker with validation evidence and commit history: [documentation/pr
 
 Real Power BI Desktop (`2.161.851.0`) screenshot connected live to PostgreSQL `finsight_dw` (`149,880` cleaned sales lines, `$847,945,543.61` 4-year Net Revenue reconciled to `$0.00` variance against PostgreSQL and Excel):
 
-![FinSight Executive Business Intelligence Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/01-executive-dashboard-powerbi.png)
+![FinSight Executive Business Intelligence Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/01-executive-dashboard-powerbi.png?v=2)
 
 - **Analytical Purpose**: Gives the CEO, CFO, and Board an immediate 60-second view of consolidated Revenue (`$847.95M`), Gross Profit (`$409.06M` / `48.2%`), Operating Expenses (`$232.90M` / `27.5%`), EBIT (`$176.16M` / `20.8%`), Net Profit (`$133.77M` / `15.8%`), Monthly Revenue vs. Budget & Net Margin % (Teal secondary line), Budget-to-Actual Net Profit Waterfall Bridge (`$136.58M → $133.77M`), Business Unit profitability, and Regional performance.
 
@@ -179,25 +179,25 @@ Real Power BI Desktop (`2.161.851.0`) screenshot connected live to PostgreSQL `f
 
 Real Power BI Desktop (`2.161.851.0`) screenshot verifying the complete 18-account P&L statement (`4000–7200`), departmental OpEx accountability (`Marketing +$0.40M` overrun vs. `HR/Sales/Ops` savings), and 4-year Cost Structure & Operating Leverage (`COGS % + OpEx % + EBIT % = 100%`, showing EBIT expansion `19.85% → 21.29%`):
 
-![FinSight Financial Performance & P&L Variance Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/02-financial-performance-powerbi.png)
+![FinSight Financial Performance & P&L Variance Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/02-financial-performance-powerbi.png?v=2)
 
 ### Module 3 — Customer, Product & Margin Diagnostics (*Approved Alternative 3A: Commercial & Margin Diagnostics*)
 
 Real Power BI Desktop (`2.161.851.0`) screenshot verifying `2,400` active customers (`17.0%` Top-10 concentration), Segment & Product Category profitability, **Post-Jul 2024 Supplier COGS Shock** (`Apex Semiconductor -698 bps` and `Kuroda Micro-Actuators -696 bps` ranked top), and **Country Discounting Leakage** (`France 9.5% disc / 45.5% GM` and `UK 8.6% disc / 46.1% GM` vs. `US/Germany ~5.6% disc / ~50.0% GM`):
 
-![FinSight Customer, Product & Margin Diagnostics Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/03-customer-product-powerbi.png)
+![FinSight Customer, Product & Margin Diagnostics Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/03-customer-product-powerbi.png?v=2)
 
 ### Module 4 — Financial Forecasting & Seasonality Intelligence (*Approved Alternative 4A: Trajectory & Accuracy Command*)
 
 Real Power BI Desktop (`2.161.851.0`) screenshot verifying FY2026 Champion ETS projections (`$265.78M` Revenue, `$71.05M` OpEx, `$47.24M` Net Profit), 4-year detrended Seasonality (`1.31×` Dec peak vs. `0.84×` Jan trough), and FY2025 Unseen Holdout Backtest Scorecard (`2.53%` Rev WAPE beating `2.76%` Seasonal Naive):
 
-![FinSight Financial Forecasting & Seasonality Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/04-financial-forecasting-powerbi.png)
+![FinSight Financial Forecasting & Seasonality Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/04-financial-forecasting-powerbi.png?v=2)
 
 ### Module 5 — Strategic Scenario Analysis & Executive What-If Simulator (*Approved Alternative 5A*)
 
 Real Power BI Desktop (`2.161.851.0`) screenshot verifying the 4 interactive DAX What-If Levers (`Volume`, `Pricing`, `COGS`, `OpEx`), FY2026 Best (`$57.54M`) / Base (`$47.24M`) / Worst (`$35.44M`) Net Profit comparison (`$22.10M` strategic swing), penny-reconciled Scenario P&L Matrix, and `+1%` Lever Tornado Sensitivity (`#1 Pricing +$2.11M = 2.0× Volume`):
 
-![FinSight Strategic Scenario Analysis & What-If Simulator in Microsoft Power BI Desktop](./documentation/screenshots/05-strategic-scenarios-powerbi.png)
+![FinSight Strategic Scenario Analysis & What-If Simulator in Microsoft Power BI Desktop](./documentation/screenshots/05-strategic-scenarios-powerbi.png?v=2)
 
 ---
 
