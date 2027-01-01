@@ -48,15 +48,15 @@ Never jump straight into building a major dashboard page. Follow this gated sequ
 9. **Implement**: Build faithfully to the approved design and design system.
 10. **Validate**: Verify numbers, interactions, typography, contrast, and layout polish.
 
-### Executive Dashboard Three-Alternatives Rule
+### Mandatory Three-Alternatives Design Review Rule
 
-Before finalizing the design of the main **Executive Dashboard**, always create **three distinct visual design alternatives** (e.g., differing in layout emphasis, information density, or narrative flow). For each alternative, explicitly explain:
+Before implementing **each major dashboard** (starting with the flagship Executive Dashboard and continuing across major analytical dashboards), always create **three distinct visual design alternatives** with visual mockups. For each alternative, explicitly explain:
 - **Layout & Visual Focus**
 - **Advantages**
 - **Disadvantages / Trade-Offs**
-- **Best-Fit Executive Use Case**
+- **Best-Fit Stakeholder Use Case**
 
-Wait for the user to choose or blend an option before implementing.
+Wait for the user to approve or blend an option before implementing. After implementation in Power BI, **explicitly compare the finished dashboard against the approved design**, correct any visual or layout inconsistencies, capture real screenshots under `documentation/screenshots/`, document approved decisions in `documentation/design-system.md`, and update GitHub documentation.
 
 ## 4. Verification Standards (HTML vs. Power BI)
 

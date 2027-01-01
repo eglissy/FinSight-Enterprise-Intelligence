@@ -84,8 +84,8 @@ Always assign multi-series chart colors in strict order—never pick random colo
 ## 3. Typography
 
 ### 3.1 Font Family Stack
-- **Power BI Reports (Native Standard)**: `Segoe UI` (headings/body) and `Segoe UI Semibold` / `DIN` (optional for tabular KPIs, keeping consistent weight hierarchy). `Segoe UI` guarantees crisp, zero-fallback rendering across Power BI Desktop, Power BI Service, and PDF/PPTX exports.
-- **HTML Prototypes / Web Mockups**: `'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif`.
+- **Power BI Reports (Native Standard)**: `Segoe UI` (headings/body) or `Aptos` (modern Microsoft 365 / Power BI clean corporate sans-serif), paired with `Segoe UI Semibold` for hierarchy. Both `Segoe UI` and `Aptos` deliver crisp, reliable rendering across Power BI Desktop, Microsoft Excel, and corporate exports.
+- **HTML Prototypes / Web Mockups**: `'Inter', 'Segoe UI', 'Aptos', -apple-system, BlinkMacSystemFont, sans-serif`.
 - **Numeric Tabular Alignment**: Always enable `font-variant-numeric: tabular-nums` in HTML/CSS and select consistent fixed-width decimal alignment in Power BI matrices/tables so columns of numbers align vertically by decimal point.
 
 ### 3.2 Typographic Scale
@@ -319,6 +319,11 @@ When FinSight enters the Power BI implementation phase, generate a dedicated Pow
 
 ## 15. Governance & Design Review Reminder
 
-- Every major dashboard page must pass the **10-step Design Review Process** defined in [.agents/rules/dashboard-design.md](../.agents/rules/dashboard-design.md) before implementation.
-- The main **Executive Dashboard** requires **three distinct visual design alternatives** (with documented advantages and disadvantages) reviewed and approved by the user prior to building.
+- Every major dashboard page must pass the **Design Review Workflow** defined in [.agents/rules/dashboard-design.md](../.agents/rules/dashboard-design.md):
+  1. Identify target audience, business purpose, and KPIs.
+  2. Propose **three distinct design alternatives** with visual mockups and documented pros/cons.
+  3. Review and wait for explicit approval.
+  4. Implement in the actual target BI tool (**Microsoft Power BI**—never confuse an HTML prototype with a finished Power BI report).
+  5. **Compare the final implementation against the approved design** and correct any spacing, typography, alignment, or visual inconsistencies.
+  6. Document approved design decisions in this file, capture real screenshots under `documentation/screenshots/`, and update GitHub documentation & `README.md`.
 - **Data Disclosure Footer**: Every page displaying simulated or synthetic data must include a clean, legible footer notice (e.g., *`FinSight Enterprise Intelligence · Simulated Dataset for Analytical Demonstration · USD`*).
