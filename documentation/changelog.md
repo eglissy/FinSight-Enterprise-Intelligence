@@ -7,6 +7,16 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 6 Alternative A Approved & Power BI Executive Build Pack Ready
+- **What Was Done**:
+  - Recorded user approval of **Alternative A ("Executive Boardroom")** (`ADR-015`) in `documentation/design-system.md` and `documentation/technical-decisions.md`.
+  - Created `powerbi/tmdl/04_phase6_executive_dashboard_extras.tmdl` adding disconnected `dim_waterfall_bridge` table + 8 dynamic KPI sublabel & Waterfall Bridge DAX measures (`06_Executive_Dashboard_UX`).
+  - Created `powerbi/assets/finsight_exec_boardroom_bg.svg` (1280×720 pixel-accurate canvas background with Left Navy Rail `#14243A`, Teal active indicator `#14B8A6`, KPI accents, and simulated-data disclosure bar).
+  - Authored pixel-coordinate Power BI build & post-implementation verification guide (`documentation/phase-6-executive-dashboard/02-powerbi-build-and-verification-guide.md`).
+- **Validation**: Verified `0` bad spaces, `0` `//` comments, `0` non-ASCII characters in TMDL `04`, and exact `$0.00` penny reconciliation on the FY2025 Net Profit Waterfall Bridge (`$37,996,522.09 + $4,656,711.66 - $3,347,244.43 + $436,841.15 - $252,915.03 = $39,489,915.44`).
+
+---
+
 ## 2027-01-01 — Phase 5 TMDL Applied in Power BI Desktop & Phase 6 Three Design Alternatives Verified
 - **What Was Done**:
   - Removed invalid `//` comment lines from all TMDL scripts and created unified pure-ASCII `powerbi/tmdl/FinSight_ALL_IN_ONE.tmdl`; verified successful application inside Power BI Desktop `2.161.851.0` (`Tables (13)`, `Relationships (16)`, `Measures (59)`).

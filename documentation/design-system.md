@@ -317,8 +317,15 @@ When FinSight enters the Power BI implementation phase, generate a dedicated Pow
 
 ---
 
-## 15. Governance & Design Review Reminder
+## 15. Governance, Approved Design Decisions & Review Log
 
+### Approved Dashboard Design Decisions
+- **Module 1 — Executive Dashboard (`ADR-015`, Approved `2027-01-01`)**: Selected **Alternative A ("Executive Boardroom")** after reviewing three browser-verified alternatives (`01-executive-dashboard-design-review.md`).
+  - **Approved Shell**: `1280 × 720` 16:9 canvas with `188px` Left Primary Navy (`#14243A`) navigation rail and `3.5px` Accent Teal (`#14B8A6`) active bar—adopted as the consistent navigation shell across all 6 FinSight Power BI modules.
+  - **Approved Page 1 Structure**: Top Header + 3 Global Dropdown Slicers → 5 uniform KPI Hero Cards (with polarity-aware reference labels) → Monthly Revenue vs. Budget & Net Margin % Combo Chart + Budget-to-Actual Net Profit Waterfall Bridge → Business Unit Profitability Bars + Regional Performance Summary Table → Persistent Simulated-Data Disclosure Footer.
+  - **Canvas Background Asset**: [powerbi/assets/finsight_exec_boardroom_bg.svg](../powerbi/assets/finsight_exec_boardroom_bg.svg).
+
+### Mandatory Design Review Workflow
 - Every major dashboard page must pass the **Design Review Workflow** defined in [.agents/rules/dashboard-design.md](../.agents/rules/dashboard-design.md):
   1. Identify target audience, business purpose, and KPIs.
   2. Propose **three distinct design alternatives** with visual mockups and documented pros/cons.

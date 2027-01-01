@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 6 (Part 2): Executive Dashboard (Alternative A) Power BI Build Pack** (`2027-01-01`):
+  - Recorded approved Executive Dashboard design (**Alternative A: Executive Boardroom**, `ADR-015`) in `documentation/design-system.md` and `documentation/technical-decisions.md`.
+  - Created `powerbi/tmdl/04_phase6_executive_dashboard_extras.tmdl` (`dim_waterfall_bridge` + 8 Executive UX & Net Profit Waterfall Bridge DAX measures reconciled to `$0.00`).
+  - Created 1280×720 SVG canvas background (`powerbi/assets/finsight_exec_boardroom_bg.svg`) and pixel-accurate Power BI Desktop build & verification guide (`documentation/phase-6-executive-dashboard/02-powerbi-build-and-verification-guide.md`).
 - **Phase 6 (Part 1): Executive Dashboard — Three Visual Design Alternatives & Browser Verification** (`2027-01-01`):
   - Fixed TMDL comment syntax and generated unified pure-ASCII `powerbi/tmdl/FinSight_ALL_IN_ONE.tmdl` (verified applied cleanly inside Power BI Desktop `2.161.851.0`: `13` tables, `16` relationships, `59` DAX measures).
   - Authored formal 3-option design review specification (`documentation/phase-6-executive-dashboard/01-executive-dashboard-design-review.md`) detailing audience, purpose, verified FY2025 KPIs, and pros/cons for **Alternative A (Executive Boardroom)**, **Alternative B (Bloomberg CFO Cockpit)**, and **Alternative C (Strategic Driver Focus)**.

@@ -1,0 +1,106 @@
+createOrReplace
+
+	table dim_waterfall_bridge
+
+		column step_order
+			dataType: int64
+			isKey
+			summarizeBy: none
+			sourceColumn: step_order
+
+		column bridge_step
+			dataType: string
+			summarizeBy: none
+			sourceColumn: bridge_step
+			sortByColumn: step_order
+
+		partition dim_waterfall_bridge = m
+			mode: import
+			source =
+				let
+					Source = #table(
+						type table [step_order = Int64.Type, bridge_step = text],
+						{
+							{1, "Budget Net Profit"},
+							{2, "Revenue Variance"},
+							{3, "COGS Variance"},
+							{4, "OpEx Variance"},
+							{5, "Non-Op & Tax Var"}
+						}
+					)
+				in
+					Source
+
+	ref table _Measures
+
+		measure 'Net Profit Bridge Value' =
+				VAR _step = SELECTEDVALUE(dim_waterfall_bridge[step_order])
+				RETURN
+					SWITCH(
+						_step,
+						1, [Budget Net Profit],
+						2, [Total Revenue] - [Budget Revenue],
+						3, -([COGS] - [Budget COGS]),
+						4, -([Operating Expenses] - [Budget OpEx]),
+						5, -([Non-Operating & Tax] - [Budget Non-Op & Tax]),
+						[Net Profit]
+					)
+			formatString: +\$#,0.00,, "M";-\$#,0.00,, "M";\$0.00 "M"
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'KPI Revenue Sublabel' =
+				VAR _v = [Revenue Var vs Budget %]
+				VAR _yoy = [Revenue YoY %]
+				VAR _arrow = IF(_v >= 0, UNICHAR(9650), UNICHAR(9660))
+				VAR _yoyTxt = IF(ISBLANK(_yoy), "Base Year", "YoY " & FORMAT(_yoy, "+0.0%;-0.0%;0.0%"))
+				RETURN
+					_arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " vs Bud  |  " & _yoyTxt
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'KPI Gross Profit Sublabel' =
+				VAR _gm = [Gross Margin %]
+				VAR _bps = [Gross Margin Var vs Budget (bps)]
+				VAR _arrow = IF(_bps >= 0, UNICHAR(9650), UNICHAR(9660))
+				RETURN
+					"GM " & FORMAT(_gm, "0.0%") & "  |  " & _arrow & " " & FORMAT(_bps, "+#,0;-#,0;0") & " bps vs Bud"
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'KPI OpEx Sublabel' =
+				VAR _v = [OpEx Var vs Budget %]
+				VAR _rat = [OpEx Ratio %]
+				VAR _arrow = IF(_v <= 0, UNICHAR(9660), UNICHAR(9650))
+				VAR _tag = IF(_v <= 0, "Fav", "Over")
+				RETURN
+					FORMAT(_rat, "0.0%") & " of Rev  |  " & _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " " & _tag
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'KPI EBIT Sublabel' =
+				VAR _m = [Operating Margin %]
+				VAR _v = DIVIDE([Operating Profit (EBIT)] - [Budget EBIT], ABS([Budget EBIT]))
+				VAR _arrow = IF(_v >= 0, UNICHAR(9650), UNICHAR(9660))
+				RETURN
+					"Margin " & FORMAT(_m, "0.0%") & "  |  " & _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " vs Bud"
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'KPI Net Profit Sublabel' =
+				VAR _m = [Net Profit Margin %]
+				VAR _v = [Net Profit Var vs Budget %]
+				VAR _arrow = IF(_v >= 0, UNICHAR(9650), UNICHAR(9660))
+				RETURN
+					"Margin " & FORMAT(_m, "0.0%") & "  |  " & _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%") & " vs Bud"
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'Dynamic Exec Subtitle' =
+				VAR _yr = IF(HASONEVALUE(dim_date[fiscal_year]), "FY" & SELECTEDVALUE(dim_date[fiscal_year]), "FY2022-FY2025")
+				VAR _reg = IF(HASONEVALUE(dim_geography[region_name]), SELECTEDVALUE(dim_geography[region_name]), "All Regions")
+				VAR _bu = IF(HASONEVALUE(dim_business_unit[bu_code]), SELECTEDVALUE(dim_business_unit[bu_code]), "All Business Units")
+				RETURN
+					_yr & " Consolidated Performance  |  " & _reg & "  |  " & _bu & "  |  USD"
+			displayFolder: 06_Executive_Dashboard_UX
+
+		measure 'Regional Rev Var Label' =
+				VAR _v = [Revenue Var vs Budget %]
+				VAR _arrow = IF(_v >= 0, UNICHAR(9650), UNICHAR(9660))
+				RETURN
+					IF(ISBLANK(_v), "-", _arrow & " " & FORMAT(_v, "+0.0%;-0.0%;0.0%"))
+			displayFolder: 06_Executive_Dashboard_UX
