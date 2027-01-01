@@ -1,0 +1,20 @@
+# Technical & Architectural Decisions Log (ADR) — FinSight Enterprise Intelligence
+
+**Status**: Active Living Document  
+**Last Updated**: 2027-01-01
+
+This document records major architectural, analytical, tooling, and design decisions along with alternatives evaluated and rationale.
+
+---
+
+| ADR ID | Date | Decision Area | Chosen Approach | Alternatives Evaluated | Rationale & Trade-Offs | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ADR-001` | 2027-01-01 | **Primary BI Interface** | Microsoft Power BI Desktop/Project (`.pbip`/`.pbix`) + Excel validation | Custom React/Flask web app; Tableau; Excel-only | Maximizes enterprise BI job relevance, avoids unnecessary web app maintenance, and directly demonstrates Power Query, DAX, and Star Schema skills. | Active |
+| `ADR-002` | 2027-01-01 | **Data Warehouse Engine** | Local **PostgreSQL** (`staging`, `dw`, `mart` schemas) | Flat CSVs directly in Power BI; SQLite; Cloud DW (Snowflake/BigQuery) | Free, industry-standard RDBMS supporting `NUMERIC(18,2)` precision, CTEs, window functions, PK/FK constraints, and zero cloud cost risk. | Active |
+| `ADR-003` | 2027-01-01 | **Design System Contrast Refinement** | Keep core brand tokens (`#14243A`, `#203954`, `#14B8A6`, `#16A34A`, `#DC5656`, `#F4F6F8`, `#FFFFFF`) and add accessible small-text pairs (`#0F766E`, `#15803D`, `#B91C1C`) | Use raw `#14B8A6`/`#16A34A`/`#DC5656` for all text sizes | Base teal/green/red meet ≥3:1 for charts/large KPIs but fall below WCAG AA 4.5:1 for small 11–13px text on white. Adding darkened text pairs preserves brand identity while guaranteeing accessibility. | Active |
+| `ADR-004` | 2027-01-01 | **Enterprise Scenario Industry** | NEXORA GLOBAL as B2B Industrial & Commercial Tech Group (Hardware + Software/Cloud + Services) | Pure E-commerce/Retail; Pure SaaS; Banking | Naturally activates every required dimension (including `DimSupplier` + COGS + high-margin Software + B2B Customer Concentration + R&D/Ops departments). | Pending Phase 1 Approval |
+| `ADR-005` | 2027-01-01 | **Dimensional Schema Design** | Multi-Fact Pure Star Schema (`FactSales`, `FactExpenses`, `FactBudget`, `FactForecast` + Conformed Dimensions including `DimAccount`, `DimBusinessUnit`, `DimScenario`) | Flat One-Big-Table (OBT); strict 3 facts / 6 dims only | Prevents cross-grain join fan-out (daily sales vs. monthly budget/OpEx), enables true financial P&L ordering via `DimAccount[display_order]`, and stores auditable forecasts. | Pending Phase 1 Approval |
+| `ADR-006` | 2027-01-01 | **Power BI Storage Mode** | **Import Mode** from PostgreSQL | DirectQuery; Composite Model | At 100k–200k rows, Import Mode offers sub-second VertiPaq compression and unrestricted DAX time intelligence. | Pending Phase 1 Approval |
+| `ADR-007` | 2027-01-01 | **Forecasting & Scenario Architecture** | Python statistical forecasting with holdout backtesting persisted into `FactForecast` + Power BI What-If Parameters (DAX) | Power BI built-in chart forecast pane only; static Excel scenarios | Built-in chart forecast cannot compute holdout MAPE/WAPE or feed dynamic What-If scenarios; hybrid Python → PostgreSQL → DAX architecture is fully auditable. | Pending Phase 1 Approval |
+| `ADR-008` | 2027-01-01 | **Data Strategy (Research-First)** | Evaluate public datasets first in Phase 2, then propose Hybrid or Benchmark-Calibrated Synthetic dataset (explicitly labeled synthetic) | Use unmodified public dataset regardless of missing OpEx/Budget; fabricate without research | Ensures financial coherence across Sales, OpEx, Budgets, and Suppliers while honoring research-first integrity and full synthetic disclosure. | Pending Phase 1 Approval |
+| `ADR-009` | 2027-01-01 | **Automated GitHub & Docs Governance** | Automated living documentation suite (`documentation/`), Conventional Commits, `.gitignore` secret protection, and automated push when remote is configured | Manual ad-hoc commits and end-of-project documentation | Keeps every milestone verifiable, traceable, and portfolio-ready without manual overhead. | Active |

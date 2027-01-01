@@ -1,0 +1,148 @@
+# FinSight Enterprise Intelligence
+
+**Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
+
+![Status](https://img.shields.io/badge/Phase-Phase%201%20Complete%20(Awaiting%20Approval)-14243A)
+![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
+![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
+![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
+
+> **Data & Scenario Notice**: **NEXORA GLOBAL** is a fictional multinational enterprise designed for the *FinSight Enterprise Intelligence* portfolio project. All datasets assembled from Phase 2 onward (public-grounded and/or calibrated synthetic supplementary data) are explicitly labeled as **Simulated / Synthetic Portfolio Data** and are never presented as real corporate financials.
+
+---
+
+## 1. Project Overview
+
+**FinSight Enterprise Intelligence** is an end-to-end enterprise Business Intelligence and Financial Analytics platform architected for **NEXORA GLOBAL**, a fictional multinational B2B Industrial & Commercial Technology Group operating across **3 regions (8 countries)**, **3 business units**, and **6 departments**.
+
+The project demonstrates production-grade BI consulting, dimensional data warehousing, financial analysis, forecasting, scenario modeling, and executive reporting—built specifically to showcase job-ready capabilities for **Business Intelligence Analyst**, **Data Analyst**, **Financial Data Analyst**, and **Junior BI Analyst** roles.
+
+---
+
+## 2. Business Objectives
+
+1. **Establish a Single Source of Truth**: Replace fragmented regional spreadsheets with a reconciled PostgreSQL Star Schema warehouse and explicit DAX semantic layer.
+2. **Accelerate Financial Visibility**: Provide C-suite and FP&A stakeholders with auditable P&L performance, Budget vs. Actual variance analysis (`$`, `%`, `bps`), and departmental OpEx governance.
+3. **Expose Commercial & Margin Drivers**: Uncover customer concentration risk (Top-10 / Pareto 80/20), segment profitability, SKU margin leakage, and supplier COGS exposure.
+4. **Enable Forward-Looking Decisions**: Deliver backtested 12-month revenue and expense forecasts (evaluated with MAPE, WAPE, and Bias) plus interactive **Best / Base / Worst Case** strategic scenario modeling.
+5. **Deliver Decision-Ready Reporting**: Translate validated BI findings into institutional Monthly and Quarterly executive reports.
+
+---
+
+## 3. Core Analytical Modules (Features)
+
+| Module | Scope & Capabilities | Target Status |
+| :--- | :--- | :--- |
+| **1. Executive Business Intelligence** | Revenue, Gross Profit, Net Profit, Profit Margins, Revenue Growth (YoY/MoM), Operating Expenses, Executive KPIs, P&L Variance Bridge. | Planned (Phase 6) |
+| **2. Financial Performance Analytics** | Structured P&L Matrix, Budget vs. Actual, Polarity-Aware Variance Analysis, Cost Structure, Departmental Performance, Financial Trends. | Planned (Phase 7) |
+| **3. Customer & Product Intelligence** | Customer Segmentation, ARPC, Top-10 Customer Concentration (Pareto), Product & Supplier Profitability, Geographic Performance. | Planned (Phase 7) |
+| **4. Financial Forecasting** | 12-Month Revenue & Expense Forecasting, Seasonality Decomposition, Holdout Backtesting (Forecast vs. Actual, MAPE, WAPE, Bias). | Planned (Phase 8) |
+| **5. Strategic Scenario Analysis** | Interactive Power BI What-If Parameters (Revenue Growth, Pricing, Cost Inflation, Cost Optimization) + Best, Base & Worst Case Comparison. | Planned (Phase 8) |
+| **6. Executive Reporting** | Monthly Financial Performance Reports, Quarterly Business Reviews (QBR), Data-Backed Business Findings & Strategic Recommendations. | Planned (Phase 9) |
+
+---
+
+## 4. Technology Stack
+
+- **Primary BI & Modeling**: Microsoft Power BI, Power Query (M), DAX
+- **Data Warehousing & Querying**: PostgreSQL, Analytical SQL (CTEs, Window Functions, Star Schema DDL/Views)
+- **Financial Validation**: Microsoft Excel (Reconciliation Workbooks & Audit Schedules)
+- **Targeted Analytics (Secondary)**: Python (Data Profiling, Reproducible Synthetic Calibration, Time-Series Forecasting & Backtesting)
+- **Version Control & Governance**: Git & GitHub
+
+*Architectural Principle*: Microsoft Power BI is the primary analytical interface—no unnecessary custom web application is built.
+
+---
+
+## 5. System Architecture
+
+```mermaid
+flowchart LR
+    A["Public & Synthetic Sources (Raw)"] --> B["6-Dimension Data Quality Audit & Cleaning"]
+    B --> C["PostgreSQL Warehouse (Star Schema: Facts & Dims)"]
+    C --> D["Python Forecasting Engine (Backtested)"]
+    D --> C
+    C --> E["Power BI Semantic Model (Power Query + DAX)"]
+    E --> F["6 Analytical Dashboard Modules"]
+    C --> G["Excel Reconciliation & Audit Pack"]
+    F --> H["Monthly & Quarterly Executive Reports"]
+```
+
+- Full conceptual Star Schema ERD, Enterprise Bus Matrix, and architectural trade-offs: [documentation/architecture.md](./documentation/architecture.md) and [07-proposed-architecture.md](./documentation/phase-1-business-discovery/07-proposed-architecture.md).
+
+---
+
+## 6. Repository Structure
+
+```text
+FinSight-Enterprise-Intelligence/
+├── GEMINI.md                              # Permanent project constitution & AI workflow governance
+├── README.md                              # Project overview & living portfolio homepage
+├── CHANGELOG.md                           # Canonical release & milestone changelog
+├── .gitignore                             # Security & repository hygiene rules
+├── .agents/
+│   ├── rules/                             # 5 specialized BI, Finance, Data Quality, Design & Doc rules
+│   └── skills/                            # 6 reusable analytical & consulting workflow skills
+└── documentation/
+    ├── design-system.md                   # FinSight visual identity, tokens, typography & Power BI rules
+    ├── project-overview.md                # Living project overview
+    ├── business-requirements.md           # Consolidated BRD & scope traceability
+    ├── project-scope.md                   # In-scope / out-of-scope boundaries & company profile
+    ├── architecture.md                    # System architecture & Star Schema overview
+    ├── data-dictionary.md                 # Schema & column definitions (populated Phase 2–4)
+    ├── data-quality-report.md             # 6-dimension audit evidence (populated Phase 3)
+    ├── kpi-definitions.md                 # Master KPI glossary & formulas (41 KPIs defined)
+    ├── financial-methodology.md           # P&L, polarity, basis points & reconciliation rules
+    ├── sql-documentation.md               # PostgreSQL DDL, ETL & analytical SQL log (Phase 4)
+    ├── dax-documentation.md               # DAX measure catalog & context notes (Phase 5)
+    ├── forecasting-methodology.md         # Time-series models & accuracy evaluation (Phase 8)
+    ├── business-insights.md               # Evidence-backed business findings (Phase 7–9)
+    ├── technical-decisions.md             # Architecture Decision Records (ADRs) & trade-offs
+    ├── testing-and-validation.md          # Reconciliation & QA test results (Phase 3–10)
+    ├── project-progress.md                # Live milestone tracker (phase, status, validation, commits)
+    ├── changelog.md                       # Detailed documentation & milestone change log
+    └── phase-1-business-discovery/        # Complete Phase 1 discovery deliverables (10 documents)
+```
+
+---
+
+## 7. Project Progress
+
+| Phase | Scope | Status | Progress |
+| :--- | :--- | :--- | :---: |
+| **Phase 0** | Workspace Optimization, Rules, Skills, Design System & Automated Git/Docs Setup | Completed & Verified | 100% |
+| **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed — Awaiting Approval | 100% |
+| **Phase 2** | Data Research (Public Dataset Evaluation & Final Data Strategy) | Pending Phase 1 Approval | 0% |
+| **Phases 3–11** | Data Quality → SQL DW → Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 3–16) | 0% |
+
+Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
+
+---
+
+## 8. Dashboard Screenshots & Visual Previews
+
+*Dashboard implementation begins in **Phase 6 (Executive Dashboard)** after data validation, PostgreSQL warehousing, semantic modeling, and the mandatory **Three-Alternatives Executive Design Review Gate**. Real Power BI screenshots will be captured and added to `documentation/screenshots/` and linked here as each module is verified.*
+
+---
+
+## 9. Documentation Hub
+
+- **Governance & Standards**: [GEMINI.md](./GEMINI.md) · [Design System](./documentation/design-system.md) · [Technical Decisions](./documentation/technical-decisions.md)
+- **Project Definition**: [Project Overview](./documentation/project-overview.md) · [Business Requirements](./documentation/business-requirements.md) · [Project Scope](./documentation/project-scope.md) · [Phase 1 Discovery Pack](./documentation/phase-1-business-discovery/README.md)
+- **Analytics & Financial Standards**: [KPI Definitions](./documentation/kpi-definitions.md) · [Financial Methodology](./documentation/financial-methodology.md) · [Architecture & Star Schema](./documentation/architecture.md)
+- **Data, Modeling & QA**: [Data Dictionary](./documentation/data-dictionary.md) · [Data Quality Report](./documentation/data-quality-report.md) · [SQL Documentation](./documentation/sql-documentation.md) · [DAX Documentation](./documentation/dax-documentation.md) · [Forecasting Methodology](./documentation/forecasting-methodology.md) · [Testing & Validation](./documentation/testing-and-validation.md)
+- **Insights & Tracking**: [Business Insights](./documentation/business-insights.md) · [Project Progress](./documentation/project-progress.md) · [Changelog](./CHANGELOG.md)
+
+---
+
+## 10. Local Setup Instructions
+
+As implementation phases roll out (starting Phase 2–4), the local analytical environment requires:
+
+1. **Git**: Clone this repository locally (`git clone <repository-url>`).
+2. **PostgreSQL** *(Phase 4)*: Install PostgreSQL 15+ and execute scripts in `sql/` in numbered order (`01_staging`, `02_dw_ddl`, `03_dw_load`, `04_marts`, `05_reconciliation`).
+3. **Python 3.10+** *(Phases 2, 3, 8)*: Create a virtual environment and install dependencies from `requirements.txt` (added in Phase 2/3) to run profiling, data calibration, and forecasting scripts.
+4. **Microsoft Power BI Desktop** *(Phase 5+)*: Open the FinSight `.pbip` / `.pbix` report, configure the local PostgreSQL connection parameters, and refresh.
+5. **Microsoft Excel** *(Phase 3+)*: Open reconciliation workbooks under `excel/` to audit control totals against PostgreSQL and Power BI.
+
+*Never commit database passwords, `.env` files, or access tokens—`.gitignore` enforces local secret exclusion.*
