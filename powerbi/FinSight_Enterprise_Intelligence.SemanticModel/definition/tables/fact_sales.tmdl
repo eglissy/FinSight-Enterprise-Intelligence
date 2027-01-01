@@ -1,0 +1,123 @@
+table fact_sales
+	lineageTag: 6b496f1d-289c-5c9f-be95-4ccfeb012702
+
+	column sales_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sales_key
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_line_num
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_line_num
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column business_unit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit_key
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column geography_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column account_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+
+	column order_channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_channel
+
+	column quantity
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column gross_sales
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: gross_sales
+
+	column discount_rate
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_rate
+
+	column discount_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+	column net_revenue
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: net_revenue
+
+	column unit_cost
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column cogs_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: cogs_amount
+
+	partition fact_sales = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_fact_sales = Source{[Schema="dw",Item="fact_sales"]}[Data]
+			in
+				dw_fact_sales

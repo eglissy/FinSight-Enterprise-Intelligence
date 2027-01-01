@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_date
+ref table dim_geography
+ref table dim_business_unit
+ref table dim_department
+ref table dim_account
+ref table dim_scenario
+ref table dim_supplier
+ref table dim_product
+ref table dim_customer
+ref table fact_sales
+ref table fact_expenses
+ref table fact_budget
+ref table _Measures

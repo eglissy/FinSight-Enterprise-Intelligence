@@ -1,0 +1,43 @@
+table dim_supplier
+	lineageTag: 7e6c562b-b525-56c2-b64d-2ba0e360fdfb
+
+	column supplier_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column supplier_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column supplier_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+	column supplier_region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_region
+
+	column supplier_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_tier
+
+	column lead_time_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+	partition dim_supplier = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_supplier = Source{[Schema="dw",Item="dim_supplier"]}[Data]
+			in
+				dw_dim_supplier

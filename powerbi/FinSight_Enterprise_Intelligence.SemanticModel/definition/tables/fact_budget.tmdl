@@ -1,0 +1,58 @@
+table fact_budget
+	lineageTag: 841a5b3c-972a-5619-ac82-6a35ad45ee89
+
+	column budget_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: budget_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column geography_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column business_unit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit_key
+
+	column department_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: department_key
+
+	column account_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+
+	column budget_version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: budget_version
+
+	column budget_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: budget_amount
+
+	partition fact_budget = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_fact_budget = Source{[Schema="dw",Item="fact_budget"]}[Data]
+			in
+				dw_fact_budget

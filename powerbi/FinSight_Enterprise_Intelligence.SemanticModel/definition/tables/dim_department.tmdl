@@ -1,0 +1,33 @@
+table dim_department
+	lineageTag: 6dbd480e-a51f-5ece-a0dd-5a8bfea18631
+
+	column department_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: department_key
+
+	column dept_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_code
+
+	column dept_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_name
+
+	column cost_center_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cost_center_type
+
+	partition dim_department = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_department = Source{[Schema="dw",Item="dim_department"]}[Data]
+			in
+				dw_dim_department

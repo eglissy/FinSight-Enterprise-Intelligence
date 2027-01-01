@@ -1,0 +1,50 @@
+table dim_customer
+	lineageTag: 7c42fe68-6f19-513a-b36c-db3cceef2245
+
+	column customer_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+	column industry
+		dataType: string
+		summarizeBy: none
+		sourceColumn: industry
+
+	column primary_geography_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: primary_geography_key
+
+	column acquisition_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: acquisition_date
+
+	partition dim_customer = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_customer = Source{[Schema="dw",Item="dim_customer"]}[Data]
+			in
+				dw_dim_customer

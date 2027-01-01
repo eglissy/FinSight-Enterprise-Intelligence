@@ -1,0 +1,28 @@
+table dim_scenario
+	lineageTag: edc1a734-c143-5553-9893-48bcdd819ea6
+
+	column scenario_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column scenario_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario_name
+
+	column model_version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_version
+
+	partition dim_scenario = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_scenario = Source{[Schema="dw",Item="dim_scenario"]}[Data]
+			in
+				dw_dim_scenario

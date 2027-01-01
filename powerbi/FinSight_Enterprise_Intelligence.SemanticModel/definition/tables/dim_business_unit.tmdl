@@ -1,0 +1,34 @@
+table dim_business_unit
+	lineageTag: a67ac563-2b7f-5fcc-95ab-4b0604d9c238
+
+	column business_unit_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit_key
+
+	column bu_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bu_code
+
+	column bu_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bu_name
+
+	column target_gross_margin_pct
+		dataType: decimal
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: target_gross_margin_pct
+
+	partition dim_business_unit = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_business_unit = Source{[Schema="dw",Item="dim_business_unit"]}[Data]
+			in
+				dw_dim_business_unit

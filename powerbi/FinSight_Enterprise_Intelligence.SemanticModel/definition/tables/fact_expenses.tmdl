@@ -1,0 +1,47 @@
+table fact_expenses
+	lineageTag: 2bf313f4-1113-51b1-a5dc-e2e8ccbe66f1
+
+	column expense_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: expense_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column geography_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column department_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: department_key
+
+	column account_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+
+	column expense_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: expense_amount
+
+	partition fact_expenses = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_fact_expenses = Source{[Schema="dw",Item="fact_expenses"]}[Data]
+			in
+				dw_fact_expenses

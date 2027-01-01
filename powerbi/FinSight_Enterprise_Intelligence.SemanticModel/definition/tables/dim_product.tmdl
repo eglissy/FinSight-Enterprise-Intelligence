@@ -1,0 +1,57 @@
+table dim_product
+	lineageTag: b77e95c0-2da7-54ac-ab53-144d7dbcc2df
+
+	column product_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column sku_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sku_code
+
+	column product_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column business_unit_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit_key
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column list_price
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: list_price
+
+	column standard_unit_cost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: standard_unit_cost
+
+	partition dim_product = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_product = Source{[Schema="dw",Item="dim_product"]}[Data]
+			in
+				dw_dim_product

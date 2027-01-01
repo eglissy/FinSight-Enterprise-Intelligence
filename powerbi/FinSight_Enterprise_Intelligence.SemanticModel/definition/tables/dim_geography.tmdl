@@ -1,0 +1,45 @@
+table dim_geography
+	lineageTag: 7762020b-cb8c-5d55-b0f5-642d1e651926
+
+	column geography_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column country_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column country_name
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_name
+
+	column region_name
+		dataType: string
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: region_name
+
+	column market_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: market_tier
+
+	column reporting_currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reporting_currency
+
+	partition dim_geography = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_geography = Source{[Schema="dw",Item="dim_geography"]}[Data]
+			in
+				dw_dim_geography

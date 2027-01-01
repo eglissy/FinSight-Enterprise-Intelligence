@@ -1,0 +1,77 @@
+table dim_date
+	lineageTag: e34df87e-50d5-5434-bf67-a6a491da0d05
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column fiscal_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	column quarter_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+	column month_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column month_short
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column is_month_start
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_month_start
+
+	column is_quarter_end
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_quarter_end
+
+	column is_weekend
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_date = Source{[Schema="dw",Item="dim_date"]}[Data]
+			in
+				dw_dim_date

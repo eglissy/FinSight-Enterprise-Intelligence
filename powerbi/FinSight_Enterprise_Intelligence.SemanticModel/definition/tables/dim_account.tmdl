@@ -1,0 +1,56 @@
+table dim_account
+	lineageTag: 5085acfa-5f08-55f9-9dc8-1ae3d2fbd968
+
+	column account_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+
+	column account_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_code
+		sortByColumn: display_order
+
+	column account_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_name
+		sortByColumn: display_order
+
+	column statement_section
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statement_section
+
+	column expense_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: expense_category
+
+	column cost_behavior
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cost_behavior
+
+	column default_department_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: default_department_key
+
+	column display_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: display_order
+
+	partition dim_account = m
+		mode: import
+		source =
+			let
+				Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+				dw_dim_account = Source{[Schema="dw",Item="dim_account"]}[Data]
+			in
+				dw_dim_account
