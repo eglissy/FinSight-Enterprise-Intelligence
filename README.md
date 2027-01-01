@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%206%20Verified%20in%20Power%20BI%20Desktop%20(Ready%20for%20Phase%207)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%207%20Design%20Review%20Gate%20(Modules%202%20%26%203)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -33,9 +33,9 @@ The project demonstrates production-grade BI consulting, dimensional data wareho
 
 | Module | Scope & Capabilities | Target Status |
 | :--- | :--- | :--- |
-| **1. Executive Business Intelligence** | Revenue, Gross Profit, Net Profit, Profit Margins, Revenue Growth (YoY/MoM), Operating Expenses, Executive KPIs, P&L Variance Bridge. | Planned (Phase 6) |
-| **2. Financial Performance Analytics** | Structured P&L Matrix, Budget vs. Actual, Polarity-Aware Variance Analysis, Cost Structure, Departmental Performance, Financial Trends. | Planned (Phase 7) |
-| **3. Customer & Product Intelligence** | Customer Segmentation, ARPC, Top-10 Customer Concentration (Pareto), Product & Supplier Profitability, Geographic Performance. | Planned (Phase 7) |
+| **1. Executive Business Intelligence** | Revenue, Gross Profit, Net Profit, Profit Margins, Revenue Growth (YoY/MoM), Operating Expenses, Executive KPIs, P&L Variance Bridge. | Completed & Verified (Phase 6) |
+| **2. Financial Performance Analytics** | Structured P&L Matrix, Budget vs. Actual, Polarity-Aware Variance Analysis, Cost Structure, Departmental Performance, Financial Trends. | Design Review Gate (Phase 7) |
+| **3. Customer & Product Intelligence** | Customer Segmentation, ARPC, Top-10 Customer Concentration (Pareto), Product & Supplier Profitability, Geographic Performance. | Design Review Gate (Phase 7) |
 | **4. Financial Forecasting** | 12-Month Revenue & Expense Forecasting, Seasonality Decomposition, Holdout Backtesting (Forecast vs. Actual, MAPE, WAPE, Bias). | Planned (Phase 8) |
 | **5. Strategic Scenario Analysis** | Interactive Power BI What-If Parameters (Revenue Growth, Pricing, Cost Inflation, Cost Optimization) + Best, Base & Worst Case Comparison. | Planned (Phase 8) |
 | **6. Executive Reporting** | Monthly Financial Performance Reports, Quarterly Business Reviews (QBR), Data-Backed Business Findings & Strategic Recommendations. | Planned (Phase 9) |
@@ -132,7 +132,8 @@ FinSight-Enterprise-Intelligence/
     ├── phase-3-data-cleaning/             # Phase 3 data quality audit, cleaning & Excel recon index
     ├── phase-4-sql-warehouse/             # Phase 4 PostgreSQL Star Schema & 8-gate QA evidence
     ├── phase-5-powerbi-modeling/          # Phase 5 TMDL setup & 3-way reconciliation guide
-    └── phase-6-executive-dashboard/       # Phase 6 Executive Dashboard 3-alternatives design review
+    ├── phase-6-executive-dashboard/       # Phase 6 Executive Dashboard 3-alternatives design review
+    └── phase-7-financial-commercial/      # Phase 7 Modules 2 & 3 3-alternatives design review & mockups
 ```
 
 ---
@@ -148,7 +149,7 @@ FinSight-Enterprise-Intelligence/
 | **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Approved (8/8 Pass) | 100% |
 | **Phase 5** | Power BI Data Modeling (`14` TMDL tables, `16` pure `1:*` Star Schema rels, `67` DAX measures, Live 3-Way Reconciliation `$0.00` variance) | Completed & Verified (`QA-05` Pass) | 100% |
 | **Phase 6** | Executive Dashboard (**Alternative A: Executive Boardroom** built in `.pbip`, verified live in Power BI Desktop `2.161`, 6 visual polish items resolved) | Completed & Verified (`QA-06` Pass) | 100% |
-| **Phase 7** | Financial & Commercial Analytics (Module 2 P&L/Variance/Cost + Module 3 Customer/Product/Supplier BI) | Ready — Awaiting Approval | 0% |
+| **Phase 7** | Financial & Commercial Analytics (Module 2 P&L/Variance/Cost + Module 3 Customer/Product/Supplier BI) | In Progress — Design Review Gate | 35% |
 | **Phases 8–11** | Forecasting & Scenarios → Executive Reports → Master QA → Portfolio Preparation | Planned (Weeks 13–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).

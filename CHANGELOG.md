@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ## [Unreleased]
 
+### Added
+- **Phase 7 (Part 1): Modules 2 & 3 — Three Visual Design Alternatives & Browser Verification** (`2027-01-01`):
+  - Extracted reconciled FY2025 & 4-year metrics from validated staging data (`$66.11M` OpEx `-0.7%` Fav across 5/6 departments, `-70 bps` operating leverage since FY2022, `2,355` active customers, `16.8%` Top-10 share, `SUP-001/SUP-004` `-697 bps` post-Jul 2024 COGS shock, France `10.5%` & UK `9.3%` discounting leakage).
+  - Authored formal Design Review Gate specification (`documentation/phase-7-financial-commercial/01-phase7-design-review.md` & `README.md`) presenting **3 distinct visual design alternatives** (with pros/cons & best-fit use cases) for **Module 2 (`2A`, `2B`, `2C`)** and **Module 3 (`3A`, `3B`, `3C`)**, all inheriting `ADR-015`'s unified `188px` Left Navy Rail.
+  - Built browser-verified `1280 × 720` interactive HTML wireframes (`documentation/phase-7-financial-commercial/phase7-design-alternatives.html`) and resolved SVG label spacing and border alignment during browser visual QA (`0` console errors; zero overflow).
+
 ### Fixed & Verified
 - **Phase 5 (`QA-05`) & Phase 6 (`QA-06`) Live Power BI Verification & Visual Polish** (`2027-01-01`):
   - Verified live three-way reconciliation (`PostgreSQL = Excel = Power BI`) inside Power BI Desktop `2.161.851.0` (`$847,945,543.61` Total Revenue, `$409.06M` Gross Profit / `48.2%`, `$232.90M` OpEx, `$176.16M` EBIT, `$133.77M` Net Profit / `15.8%`).

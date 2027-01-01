@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinSight Phase 7 — Financial Performance & Customer/Product Design Alternatives</title>
+<style>
+  :root {
+    --navy-primary: #14243A;
+    --navy-secondary: #203954;
+    --teal-accent: #14B8A6;
+    --teal-text: #0F766E;
+    --pos-graphic: #16A34A;
+    --pos-text: #15803D;
+    --pos-bg: #ECFDF5;
+    --neg-graphic: #DC5656;
+    --neg-text: #B91C1C;
+    --neg-bg: #FEF2F2;
+    --warn-text: #B45309;
+    --warn-bg: #FFFBEB;
+    --canvas-bg: #F4F6F8;
+    --card-bg: #FFFFFF;
+    --subtle-bg: #F8FAFC;
+    --total-bg: #F1F5F9;
+    --ink-primary: #14243A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --series-3: #3B6E9C;
+    --series-4: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Aptos', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #DCE3EC;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+    padding: 14px 20px 28px;
+  }
+  .review-bar {
+    width: 1280px;
+    margin: 0 auto 12px;
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .review-bar h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .review-bar p { font-size: 10.5px; color: #CBD5E1; margin-top: 2px; }
+  .tab-groups { display: flex; align-items: center; gap: 12px; }
+  .tab-cluster { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.06); padding: 4px 6px; border-radius: 6px; }
+  .cluster-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8; padding: 0 4px; }
+  .tab-btn {
+    background: var(--navy-secondary);
+    color: #E2E8F0;
+    border: 1px solid #334E6E;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy-primary);
+    border-color: var(--teal-accent);
+    box-shadow: inset 0 -3px 0 var(--teal-accent);
+  }
+  .canvas-wrap {
+    width: 1280px;
+    height: 720px;
+    margin: 0 auto;
+    background: var(--canvas-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+    position: relative;
+  }
+  .canvas-wrap.active { display: flex; flex-direction: row; }
+
+  /* Unified ADR-015 Left Navy Navigation Rail */
+  .nav-rail {
+    width: 188px;
+    min-width: 188px;
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 0 14px;
+    border-right: 1px solid #0E1B2C;
+  }
+  .brand-box { padding: 0 16px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.05em; color: #FFFFFF; }
+  .brand-sub { font-size: 9.5px; color: #94A3B8; margin-top: 2px; }
+  .nav-list { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .nav-item {
+    padding: 9px 16px;
+    font-size: 11.5px;
+    color: #CBD5E1;
+    display: flex;
+    align-items: center;
+    border-left: 3.5px solid transparent;
+  }
+  .nav-item.active {
+    background: var(--navy-secondary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-left-color: var(--teal-accent);
+  }
+  .rail-footer { padding: 12px 16px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 9.5px; color: #94A3B8; line-height: 1.45; }
+  .rail-footer strong { color: #E2E8F0; display: block; margin-bottom: 2px; }
+
+  /* Main Workspace */
+  .workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 0;
+    min-width: 0;
+    height: 100%;
+  }
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .page-title { font-size: 16.5px; font-weight: 700; color: var(--navy-primary); letter-spacing: -0.01em; line-height: 1.15; }
+  .page-sub { font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; }
+  .slicer-row { display: flex; gap: 7px; align-items: center; }
+  .slicer {
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    color: var(--ink-primary);
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 98px;
+  }
+  .slicer span { font-size: 8.5px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .slicer strong { font-size: 11px; font-weight: 600; color: var(--navy-primary); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+  /* Cards & KPIs */
+  .kpi-row { display: grid; gap: 9px; margin-bottom: 9px; flex-shrink: 0; }
+  .kpi-4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-5 { grid-template-columns: repeat(5, 1fr); }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-label { font-size: 10px; font-weight: 600; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-val { font-size: 20px; font-weight: 700; color: var(--navy-primary); line-height: 1.18; margin: 2px 0; }
+  .kpi-meta { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--ink-muted); flex-wrap: nowrap; white-space: nowrap; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .card-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; gap: 8px; flex-shrink: 0; }
+  .card-title { font-size: 12px; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+  .card-sub { font-size: 9.8px; color: var(--ink-muted); margin-top: 1px; }
+  .badge { font-size: 9.5px; font-weight: 600; padding: 1.5px 6px; border-radius: 4px; white-space: nowrap; }
+  .pos { background: var(--pos-bg); color: var(--pos-text); }
+  .neg { background: var(--neg-bg); color: var(--neg-text); }
+  .warn { background: var(--warn-bg); color: var(--warn-text); }
+  .neu { background: var(--total-bg); color: var(--ink-secondary); }
+  .txt-pos { color: var(--pos-text); font-weight: 600; }
+  .txt-neg { color: var(--neg-text); font-weight: 600; }
+  .txt-warn { color: var(--warn-text); font-weight: 600; }
+
+  /* Body Grids */
+  .body-grid { flex: 1; display: grid; gap: 9px; min-height: 0; margin-bottom: 7px; }
+  .split-62-38 { grid-template-columns: 1.62fr 1fr; }
+  .split-50-50 { grid-template-columns: 1fr 1fr; }
+  .split-65-35 { grid-template-columns: 1.85fr 1fr; }
+  .cols-3 { grid-template-columns: 0.92fr 1.38fr 0.88fr; }
+  .stack-2 { display: grid; grid-template-rows: 1fr 1fr; gap: 9px; min-height: 0; }
+  .stack-3 { display: grid; grid-template-rows: 1fr 0.92fr 1.15fr; gap: 8px; min-height: 0; }
+  .rows-2 { display: grid; grid-template-rows: 1fr 1fr; gap: 9px; min-height: 0; }
+
+  /* Financial Tables */
+  table.fin { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+  table.fin.compact { font-size: 9.6px; }
+  table.fin th {
+    text-align: left;
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 4px 5px;
+    border-bottom: 1.5px solid var(--border-strong);
+    background: var(--subtle-bg);
+    white-space: nowrap;
+  }
+  table.fin th.num, table.fin td.num { text-align: right; }
+  table.fin td {
+    padding: 3.2px 5px;
+    border-bottom: 1px solid #EEF2F6;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+  table.fin.compact td { padding: 2.6px 4px; }
+  table.fin tr.sec-hdr td {
+    background: #F8FAFC;
+    font-weight: 700;
+    color: var(--navy-secondary);
+    font-size: 9.3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-top: 4px;
+    padding-bottom: 3px;
+  }
+  table.fin tr.subtotal td {
+    background: var(--total-bg);
+    font-weight: 700;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  table.fin tr.grand td {
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  table.fin tr.grand td.txt-pos { color: #4ADE80; }
+  table.fin tr.alert-row td { background: #FEF8F8; }
+  .indent { padding-left: 13px !important; color: #334155 !important; }
+
+  /* Horizontal Bars */
+  .bar-list { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 4px; padding-top: 2px; }
+  .bar-row { display: grid; grid-template-columns: 128px 1fr 64px; align-items: center; gap: 7px; font-size: 10px; }
+  .bar-row.narrow { grid-template-columns: 105px 1fr 54px; font-size: 9.5px; }
+  .bar-lbl { color: var(--ink-primary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 12px; background: #EDF2F7; border-radius: 3px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-val { text-align: right; font-weight: 600; font-size: 9.8px; white-space: nowrap; }
+
+  /* Diverging Variance Bars */
+  .div-row { display: grid; grid-template-columns: 122px 1fr 78px; align-items: center; gap: 6px; font-size: 9.8px; }
+  .div-track { height: 13px; background: #F1F5F9; border-radius: 3px; position: relative; }
+  .div-zero { position: absolute; left: 55%; top: 0; bottom: 0; width: 1.5px; background: var(--ink-secondary); }
+  .div-bar { position: absolute; top: 2px; height: 9px; border-radius: 2px; }
+
+  /* Disclosure Footer */
+  .disclosure-bar {
+    height: 22px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.2px;
+    color: var(--ink-muted);
+    padding: 0 2px;
+  }
+  .opt-tag {
+    background: var(--navy-primary);
+    color: #FFFFFF;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Inline KPI Strip for 2C */
+  .inline-ticker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .ticker-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--navy-secondary);
+    border-radius: 5px;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ticker-item.teal { border-left-color: var(--teal-accent); }
+  .ticker-item.red { border-left-color: var(--neg-graphic); }
+  .ticker-item.green { border-left-color: var(--pos-graphic); }
+
+  /* SVG Chart Wrappers */
+  .svg-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  svg { width: 100%; height: 100%; display: block; }
+
+  /* Cost Behavior Stacked Strip */
+  .seg-bar { display: flex; height: 18px; border-radius: 4px; overflow: hidden; margin: 6px 0 7px; }
+  .seg-legend { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--ink-secondary); gap: 6px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<div class="review-bar">
+  <div>
+    <h1>FinSight Phase 7 — Design Review Gate (Modules 2 &amp; 3 · Three Visual Alternatives Each)</h1>
+    <p>Design Wireframe Only — Approved Designs Implemented in Native Power BI (.pbip) · Data: FY2025 Verified NEXORA GLOBAL Simulated Portfolio Data ($0.00 Variance vs. PostgreSQL)</p>
+  </div>
+  <div class="tab-groups">
+    <div class="tab-cluster">
+      <span class="cluster-lbl">Mod 2 Fin</span>
+      <button class="tab-btn active" data-target="opt-2a">2A P&amp;L Command ★</button>
+      <button class="tab-btn" data-target="opt-2b">2B Cost Governance</button>
+      <button class="tab-btn" data-target="opt-2c">2C FP&amp;A Workbench</button>
+    </div>
+    <div class="tab-cluster">
+      <span class="cluster-lbl">Mod 3 Comm</span>
+      <button class="tab-btn" data-target="opt-3a">3A Margin Diagnostics ★</button>
+      <button class="tab-btn" data-target="opt-3b">3B Pareto &amp; Scatter</button>
+      <button class="tab-btn" data-target="opt-3c">3C Demand / Supply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- OPTION 2A: INSTITUTIONAL P&L COMMAND (RECOMMENDED)                      -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap active" id="opt-2a">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item active">Financial Performance</div>
+        <div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Financial Performance &amp; P&amp;L Variance Analysis</div>
+        <div class="page-sub">FY2025 Actual vs. Approved Annual Plan · 18-Account P&amp;L, Departmental OpEx &amp; Operating Leverage · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Fiscal Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Region</span><strong>All Regions ▾</strong></div>
+        <div class="slicer"><span>Department</span><strong>All Depts ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Operating Expenses</div>
+        <div class="kpi-val">$66.11M</div>
+        <div class="kpi-meta"><span class="badge pos">▼ -$0.44M (-0.7%) Fav</span><span>Bud $66.55M</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Gross Margin % vs. Plan</div>
+        <div class="kpi-val">48.4%</div>
+        <div class="kpi-meta"><span class="badge neg">▼ -40 bps Unfav</span><span>Plan 48.8%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Operating Leverage (OpEx %)</div>
+        <div class="kpi-val">27.1%</div>
+        <div class="kpi-meta"><span class="badge pos">▼ -70 bps vs FY22</span><span>EBIT 21.3%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Largest Cost Overrun</div>
+        <div class="kpi-val">+$1.73M</div>
+        <div class="kpi-meta"><span class="badge neg">▲ +2.3% Unfav</span><span>Hardware COGS</span></div>
+      </div>
+    </div>
+
+    <div class="body-grid split-62-38">
+      <!-- Left Hero: Complete 18-Account Structured P&L Matrix -->
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Consolidated Management P&amp;L Statement (18 Accounts · BQ-05)</div>
+            <div class="card-sub">FY2025 Actual vs. Approved Budget · Polarity-adjusted (Expenses Under Plan = Green)</div>
+          </div>
+          <span class="badge neu">USD Millions</span>
+        </div>
+        <table class="fin compact">
+          <thead>
+            <tr>
+              <th>P&amp;L Account (dim_account order)</th>
+              <th class="num">Actual</th>
+              <th class="num">Budget</th>
+              <th class="num">Var $</th>
+              <th class="num">Var %</th>
+              <th class="num">% Rev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sec-hdr"><td colspan="6">Revenue</td></tr>
+            <tr><td class="indent">4000 · Hardware &amp; Devices Revenue</td><td class="num">$117.68M</td><td class="num">$118.18M</td><td class="num txt-neg">-$0.50M</td><td class="num txt-neg">-0.4%</td><td class="num">48.3%</td></tr>
+            <tr><td class="indent">4100 · Enterprise Software &amp; Cloud</td><td class="num">$68.77M</td><td class="num">$64.42M</td><td class="num txt-pos">+$4.35M</td><td class="num txt-pos">+6.8%</td><td class="num">28.2%</td></tr>
+            <tr><td class="indent">4200 · Aftermarket Parts &amp; Services</td><td class="num">$57.39M</td><td class="num">$56.58M</td><td class="num txt-pos">+$0.81M</td><td class="num txt-pos">+1.4%</td><td class="num">23.5%</td></tr>
+            <tr class="subtotal"><td>Total Net Revenue</td><td class="num">$243.84M</td><td class="num">$239.18M</td><td class="num txt-pos">+$4.66M</td><td class="num txt-pos">+1.9%</td><td class="num">100.0%</td></tr>
+            <tr class="sec-hdr"><td colspan="6">Cost of Goods Sold (COGS)</td></tr>
+            <tr class="alert-row"><td class="indent">5000 · Hardware Cost of Goods Sold</td><td class="num">$77.40M</td><td class="num">$75.67M</td><td class="num txt-neg">+$1.73M</td><td class="num txt-neg">+2.3%</td><td class="num">31.7%</td></tr>
+            <tr><td class="indent">5100 · Cloud Hosting &amp; Delivery COGS</td><td class="num">$17.69M</td><td class="num">$16.51M</td><td class="num txt-neg">+$1.18M</td><td class="num txt-neg">+7.1%</td><td class="num">7.3%</td></tr>
+            <tr><td class="indent">5200 · Parts &amp; Field Service COGS</td><td class="num">$30.72M</td><td class="num">$30.28M</td><td class="num txt-neg">+$0.44M</td><td class="num txt-neg">+1.5%</td><td class="num">12.6%</td></tr>
+            <tr class="subtotal"><td>Gross Profit (GM 48.4% vs 48.8%)</td><td class="num">$118.03M</td><td class="num">$116.72M</td><td class="num txt-pos">+$1.31M</td><td class="num txt-pos">+1.1%</td><td class="num">48.4%</td></tr>
+            <tr class="sec-hdr"><td colspan="6">Operating Expenses (10 Accounts Summarized by Function)</td></tr>
+            <tr><td class="indent">6100–6150 · Sales Payroll &amp; Commissions</td><td class="num">$22.05M</td><td class="num">$22.22M</td><td class="num txt-pos">-$0.17M</td><td class="num txt-pos">-0.8%</td><td class="num">9.0%</td></tr>
+            <tr class="alert-row"><td class="indent">6200 · Marketing &amp; Demand Gen</td><td class="num">$8.78M</td><td class="num">$8.65M</td><td class="num txt-neg">+$0.12M</td><td class="num txt-neg">+1.4%</td><td class="num">3.6%</td></tr>
+            <tr><td class="indent">6300–6350 · R&amp;D Eng &amp; Cloud Labs</td><td class="num">$13.50M</td><td class="num">$13.57M</td><td class="num txt-pos">-$0.07M</td><td class="num txt-pos">-0.5%</td><td class="num">5.5%</td></tr>
+            <tr><td class="indent">6400–6450 · Supply Chain &amp; Facilities</td><td class="num">$10.71M</td><td class="num">$11.02M</td><td class="num txt-pos">-$0.31M</td><td class="num txt-pos">-2.8%</td><td class="num">4.4%</td></tr>
+            <tr><td class="indent">6500–6650 · Finance, HR, G&amp;A &amp; IT</td><td class="num">$11.07M</td><td class="num">$11.09M</td><td class="num txt-pos">-$0.02M</td><td class="num txt-pos">-0.2%</td><td class="num">4.5%</td></tr>
+            <tr class="subtotal"><td>Operating Profit (EBIT)</td><td class="num">$51.91M</td><td class="num">$50.17M</td><td class="num txt-pos">+$1.75M</td><td class="num txt-pos">+3.5%</td><td class="num">21.3%</td></tr>
+            <tr><td class="indent">7100–7200 · Net Interest &amp; Corporate Tax</td><td class="num">$12.43M</td><td class="num">$12.17M</td><td class="num txt-neg">+$0.26M</td><td class="num txt-neg">+2.1%</td><td class="num">5.1%</td></tr>
+            <tr class="grand"><td>Net Profit</td><td class="num">$39.49M</td><td class="num">$38.00M</td><td class="num txt-pos">+$1.49M</td><td class="num txt-pos">+3.9%</td><td class="num">16.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Stacked Drivers -->
+      <div class="stack-2">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Departmental OpEx Variance vs. Budget (BQ-06)</div>
+              <div class="card-sub">FY2025 ($M) · Under Plan = Green (Fav) · Over Plan = Red (Unfav)</div>
+            </div>
+          </div>
+          <div class="bar-list">
+            <div class="div-row">
+              <div class="bar-lbl">Operations &amp; Supply</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:16%;width:39%;background:var(--pos-graphic);"></div></div>
+              <div class="bar-val txt-pos">-$0.31M (-2.8%)</div>
+            </div>
+            <div class="div-row">
+              <div class="bar-lbl">Sales &amp; Commercial</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:33%;width:22%;background:var(--pos-graphic);"></div></div>
+              <div class="bar-val txt-pos">-$0.17M (-0.8%)</div>
+            </div>
+            <div class="div-row">
+              <div class="bar-lbl">Research &amp; Dev</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:46%;width:9%;background:var(--pos-graphic);"></div></div>
+              <div class="bar-val txt-pos">-$0.07M (-0.5%)</div>
+            </div>
+            <div class="div-row">
+              <div class="bar-lbl">HR &amp; General Admin</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:52%;width:3%;background:var(--pos-graphic);"></div></div>
+              <div class="bar-val txt-pos">-$0.02M (-0.3%)</div>
+            </div>
+            <div class="div-row">
+              <div class="bar-lbl">Finance &amp; Legal</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:55%;width:1%;background:var(--series-4);"></div></div>
+              <div class="bar-val" style="color:var(--ink-muted);">$0.00M (0.0%)</div>
+            </div>
+            <div class="div-row">
+              <div class="bar-lbl" style="font-weight:700;">Marketing</div>
+              <div class="div-track"><div class="div-zero"></div><div class="div-bar" style="left:55%;width:18%;background:var(--neg-graphic);"></div></div>
+              <div class="bar-val txt-neg">+$0.12M (+1.4%)</div>
+            </div>
+          </div>
+          <div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--border-subtle);font-size:9.3px;color:var(--ink-secondary);display:flex;justify-content:space-between;">
+            <span>OpEx Mix: <strong>38.0% Fixed</strong> · 37.5% Semi-Var · 24.6% Var</span>
+            <span class="txt-pos">5/6 On Plan</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Multi-Year Cost Structure &amp; Operating Leverage (BQ-07)</div>
+              <div class="card-sub">% of Net Revenue (FY2022–FY2025) · OpEx Ratio -70 bps, EBIT +150 bps</div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 380 185" preserveAspectRatio="xMidYMid meet">
+              <!-- Gridlines -->
+              <line x1="36" y1="22" x2="365" y2="22" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="36" y1="68" x2="365" y2="68" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="36" y1="114" x2="365" y2="114" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="36" y1="158" x2="365" y2="158" stroke="#CBD5E1"/>
+              <!-- Y Labels -->
+              <text x="30" y="25" text-anchor="end" font-size="9" fill="#64748B">100%</text>
+              <text x="30" y="71" text-anchor="end" font-size="9" fill="#64748B">66%</text>
+              <text x="30" y="117" text-anchor="end" font-size="9" fill="#64748B">33%</text>
+              <text x="30" y="161" text-anchor="end" font-size="9" fill="#64748B">0%</text>
+              <!-- Stacked 100% Bars: COGS (Navy) + OpEx (Slate-Blue) + EBIT (Teal) -->
+              <!-- FY22: COGS 52.3%, OpEx 27.8%, EBIT 19.8% (h=136px total) -->
+              <rect x="60" y="87" width="44" height="71" fill="#14243A" rx="1"/>
+              <rect x="60" y="49" width="44" height="38" fill="#3B6E9C"/>
+              <rect x="60" y="22" width="44" height="27" fill="#14B8A6" rx="1"/>
+              <text x="82" y="126" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">52.3%</text>
+              <text x="82" y="71" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">27.8%</text>
+              <text x="82" y="38" text-anchor="middle" font-size="9" fill="#14243A" font-weight="700">19.8%</text>
+              <text x="82" y="173" text-anchor="middle" font-size="10" fill="#14243A" font-weight="600">FY2022</text>
+
+              <!-- FY23: COGS 51.5%, OpEx 27.6%, EBIT 21.0% -->
+              <rect x="142" y="88" width="44" height="70" fill="#14243A" rx="1"/>
+              <rect x="142" y="50" width="44" height="38" fill="#3B6E9C"/>
+              <rect x="142" y="22" width="44" height="28" fill="#14B8A6" rx="1"/>
+              <text x="164" y="126" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">51.5%</text>
+              <text x="164" y="72" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">27.6%</text>
+              <text x="164" y="39" text-anchor="middle" font-size="9" fill="#14243A" font-weight="700">21.0%</text>
+              <text x="164" y="173" text-anchor="middle" font-size="10" fill="#14243A" font-weight="600">FY2023</text>
+
+              <!-- FY24: COGS 51.7%, OpEx 27.5%, EBIT 20.8% -->
+              <rect x="224" y="88" width="44" height="70" fill="#14243A" rx="1"/>
+              <rect x="224" y="50" width="44" height="38" fill="#3B6E9C"/>
+              <rect x="224" y="22" width="44" height="28" fill="#14B8A6" rx="1"/>
+              <text x="246" y="126" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">51.7%</text>
+              <text x="246" y="72" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">27.5%</text>
+              <text x="246" y="39" text-anchor="middle" font-size="9" fill="#14243A" font-weight="700">20.8%</text>
+              <text x="246" y="173" text-anchor="middle" font-size="10" fill="#14243A" font-weight="600">FY2024</text>
+
+              <!-- FY25: COGS 51.6%, OpEx 27.1%, EBIT 21.3% -->
+              <rect x="306" y="88" width="44" height="70" fill="#14243A" rx="1"/>
+              <rect x="306" y="51" width="44" height="37" fill="#3B6E9C"/>
+              <rect x="306" y="22" width="44" height="29" fill="#14B8A6" rx="1"/>
+              <text x="328" y="126" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">51.6%</text>
+              <text x="328" y="72" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">27.1%</text>
+              <text x="328" y="39" text-anchor="middle" font-size="9" fill="#14243A" font-weight="700">21.3%</text>
+              <text x="328" y="173" text-anchor="middle" font-size="10" fill="#14243A" font-weight="700">FY2025</text>
+
+              <!-- Legend top -->
+              <rect x="60" y="4" width="8" height="8" fill="#14243A" rx="1"/><text x="72" y="11" font-size="9" fill="#475569">COGS %</text>
+              <rect x="132" y="4" width="8" height="8" fill="#3B6E9C" rx="1"/><text x="144" y="11" font-size="9" fill="#475569">OpEx %</text>
+              <rect x="204" y="4" width="8" height="8" fill="#14B8A6" rx="1"/><text x="216" y="11" font-size="9" fill="#475569">EBIT Margin %</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 2A · RECOMMENDED</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 2B: VARIANCE & COST GOVERNANCE SPLIT                             -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-2b">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item active">Financial Performance</div>
+        <div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Financial Performance &amp; Cost Governance</div>
+        <div class="page-sub">FY2025 Budget Adherence, Monthly OpEx Pacing &amp; Cost Behavior Analysis · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Fiscal Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Region</span><strong>All Regions ▾</strong></div>
+        <div class="slicer"><span>Cost Type</span><strong>All Types ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="kpi-row kpi-5">
+      <div class="kpi-card"><div class="kpi-label">Total COGS</div><div class="kpi-val">$125.81M</div><div class="kpi-meta"><span class="badge neg">▲ +2.7% Over</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Gross Margin %</div><div class="kpi-val">48.4%</div><div class="kpi-meta"><span class="badge neg">▼ -40 bps</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Total OpEx</div><div class="kpi-val">$66.11M</div><div class="kpi-meta"><span class="badge pos">▼ -0.7% Fav</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">EBIT Margin %</div><div class="kpi-val">21.3%</div><div class="kpi-meta"><span class="badge pos">▲ +31 bps</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Fixed Cost Share</div><div class="kpi-val">38.0%</div><div class="kpi-meta"><span class="badge neu">$25.09M OpEx</span></div></div>
+    </div>
+
+    <div class="body-grid rows-2">
+      <!-- Middle Row: Dept OpEx + Monthly OpEx Pacing -->
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Departmental OpEx Actual vs. Budget (BQ-06)</div>
+              <div class="card-sub">FY2025 Spend ($M) &amp; Variance Polarity</div>
+            </div>
+          </div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Sales &amp; Commercial</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--navy-primary);"></div></div><div class="bar-val">$22.05M <span class="txt-pos">-0.8%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Research &amp; Dev</div><div class="bar-track"><div class="bar-fill" style="width:56%;background:var(--navy-secondary);"></div></div><div class="bar-val">$13.50M <span class="txt-pos">-0.5%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Operations &amp; Supply</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--navy-secondary);"></div></div><div class="bar-val">$10.71M <span class="txt-pos">-2.8%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Marketing</div><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--neg-graphic);"></div></div><div class="bar-val">$8.78M <span class="txt-neg">+1.4%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">HR &amp; General Admin</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--series-3);"></div></div><div class="bar-val">$5.88M <span class="txt-pos">-0.3%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Finance &amp; Legal</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--series-3);"></div></div><div class="bar-val">$5.19M 0.0%</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Monthly OpEx Pacing vs. Approved Plan (BQ-08)</div>
+              <div class="card-sub">FY2025 Jan–Dec ($M) · Q1 Slight Overrun Reversed by H2 Savings (-$0.44M Full Year)</div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 480 180" preserveAspectRatio="xMidYMid meet">
+              <line x1="36" y1="22" x2="465" y2="22" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="36" y1="78" x2="465" y2="78" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="36" y1="138" x2="465" y2="138" stroke="#CBD5E1"/>
+              <text x="30" y="25" text-anchor="end" font-size="9" fill="#64748B">$6.5M</text>
+              <text x="30" y="81" text-anchor="end" font-size="9" fill="#64748B">$5.5M</text>
+              <text x="30" y="141" text-anchor="end" font-size="9" fill="#64748B">$4.5M</text>
+              <!-- Budget Dashed Line (M1..M12: 5.09,5.17,5.39,5.32,5.55,5.63,5.35,5.38,5.65,5.83,5.85,6.34) -->
+              <polyline fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,3"
+                points="55,104 91,99 127,86 163,90 199,77 235,72 271,89 307,87 343,71 379,61 415,59 451,31"/>
+              <!-- Actual Solid Navy Line (5.15,5.22,5.51,5.46,5.43,5.61,5.35,5.17,5.56,5.72,5.84,6.09) -->
+              <polyline fill="none" stroke="#14243A" stroke-width="2.5"
+                points="55,100 91,96 127,79 163,82 199,84 235,73 271,89 307,99 343,76 379,67 415,60 451,46"/>
+              <!-- Dots -->
+              <circle cx="127" cy="79" r="3.5" fill="#DC5656"/>
+              <circle cx="163" cy="82" r="3.5" fill="#DC5656"/>
+              <circle cx="307" cy="99" r="3.5" fill="#16A34A"/>
+              <circle cx="451" cy="46" r="3.5" fill="#16A34A"/>
+              <text x="145" y="68" font-size="8.5" fill="#B91C1C" font-weight="600">Q1 +$0.22M</text>
+              <text x="456" y="73" text-anchor="end" font-size="8.5" fill="#15803D" font-weight="600">Dec -$0.25M</text>
+              <!-- X Months -->
+              <g font-size="9" fill="#64748B" text-anchor="middle">
+                <text x="55" y="154">Jan</text><text x="91" y="154">Feb</text><text x="127" y="154">Mar</text>
+                <text x="163" y="154">Apr</text><text x="199" y="154">May</text><text x="235" y="154">Jun</text>
+                <text x="271" y="154">Jul</text><text x="307" y="154">Aug</text><text x="343" y="154">Sep</text>
+                <text x="379" y="154">Oct</text><text x="415" y="154">Nov</text><text x="451" y="154">Dec</text>
+              </g>
+              <line x1="55" y1="10" x2="72" y2="10" stroke="#14243A" stroke-width="2.5"/><text x="77" y="13" font-size="9" fill="#475569">Actual OpEx</text>
+              <line x1="150" y1="10" x2="167" y2="10" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,2"/><text x="172" y="13" font-size="9" fill="#475569">Approved Budget</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Collapsible P&L Matrix + Cost Behavior -->
+      <div class="body-grid split-65-35" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Collapsible P&amp;L Statement Summary (Click + to Expand 18 Accounts · BQ-05)</div>
+              <div class="card-sub">Section-Level Actual vs. Budget Tie-Out · USD</div>
+            </div>
+          </div>
+          <table class="fin">
+            <thead>
+              <tr><th>Statement Section</th><th class="num">FY2025 Actual</th><th class="num">FY2025 Budget</th><th class="num">Variance $</th><th class="num">Variance %</th><th class="num">% of Rev</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>+</strong> Revenue (3 Accounts)</td><td class="num">$243.84M</td><td class="num">$239.18M</td><td class="num txt-pos">+$4.66M</td><td class="num txt-pos">+1.9%</td><td class="num">100.0%</td></tr>
+              <tr class="alert-row"><td><strong>+</strong> Cost of Goods Sold (3 Accounts)</td><td class="num">$125.81M</td><td class="num">$122.46M</td><td class="num txt-neg">+$3.35M</td><td class="num txt-neg">+2.7%</td><td class="num">51.6%</td></tr>
+              <tr class="subtotal"><td>Gross Profit</td><td class="num">$118.03M</td><td class="num">$116.72M</td><td class="num txt-pos">+$1.31M</td><td class="num txt-pos">+1.1%</td><td class="num">48.4%</td></tr>
+              <tr><td><strong>+</strong> Operating Expenses (10 Accounts)</td><td class="num">$66.11M</td><td class="num">$66.55M</td><td class="num txt-pos">-$0.44M</td><td class="num txt-pos">-0.7%</td><td class="num">27.1%</td></tr>
+              <tr class="subtotal"><td>Operating Profit (EBIT)</td><td class="num">$51.91M</td><td class="num">$50.17M</td><td class="num txt-pos">+$1.75M</td><td class="num txt-pos">+3.5%</td><td class="num">21.3%</td></tr>
+              <tr><td><strong>+</strong> Non-Operating &amp; Tax (2 Accounts)</td><td class="num">$12.43M</td><td class="num">$12.17M</td><td class="num txt-neg">+$0.26M</td><td class="num txt-neg">+2.1%</td><td class="num">5.1%</td></tr>
+              <tr class="grand"><td>Net Profit</td><td class="num">$39.49M</td><td class="num">$38.00M</td><td class="num txt-pos">+$1.49M</td><td class="num txt-pos">+3.9%</td><td class="num">16.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">OpEx Cost Behavior Split (BQ-07)</div>
+              <div class="card-sub">FY2025 $66.11M · Fixed vs. Variable Leverage</div>
+            </div>
+          </div>
+          <div class="seg-bar">
+            <div style="width:38%;background:var(--navy-primary);"></div>
+            <div style="width:37.5%;background:var(--series-3);"></div>
+            <div style="width:24.5%;background:var(--teal-accent);"></div>
+          </div>
+          <div class="seg-legend">
+            <span><i class="dot" style="background:var(--navy-primary);"></i>Fixed 38.0%</span>
+            <span><i class="dot" style="background:var(--series-3);"></i>Semi 37.5%</span>
+            <span><i class="dot" style="background:var(--teal-accent);"></i>Var 24.6%</span>
+          </div>
+          <table class="fin compact" style="margin-top:10px;">
+            <thead><tr><th>Behavior Class</th><th class="num">FY25 $M</th><th class="num">Share</th></tr></thead>
+            <tbody>
+              <tr><td>Fixed (R&amp;D, Facilities, G&amp;A)</td><td class="num">$25.09M</td><td class="num">38.0%</td></tr>
+              <tr><td>Semi-Variable (Sales, Ops)</td><td class="num">$24.78M</td><td class="num">37.5%</td></tr>
+              <tr><td>Variable (Commissions, Mktg)</td><td class="num">$16.24M</td><td class="num">24.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 2B · COST GOVERNANCE</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 2C: FP&A DEEP-DIVE WORKBENCH (3-COLUMN COCKPIT)                  -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-2c">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item active">Financial Performance</div>
+        <div class="nav-item">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">FP&amp;A Variance &amp; Cost Workbench</div>
+        <div class="page-sub">High-Density 3-Column Financial Diagnostics · FY2025 Actual vs. Budget · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Region</span><strong>All ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="inline-ticker">
+      <div class="ticker-item green"><div><div class="kpi-label">Net Revenue</div><strong style="font-size:15px;">$243.84M</strong></div><span class="badge pos">+1.9%</span></div>
+      <div class="ticker-item red"><div><div class="kpi-label">Total COGS</div><strong style="font-size:15px;">$125.81M</strong></div><span class="badge neg">+2.7%</span></div>
+      <div class="ticker-item green"><div><div class="kpi-label">Total OpEx</div><strong style="font-size:15px;">$66.11M</strong></div><span class="badge pos">-0.7%</span></div>
+      <div class="ticker-item teal"><div><div class="kpi-label">EBIT / Net</div><strong style="font-size:15px;">$51.9M / $39.5M</strong></div><span class="badge pos">+3.9%</span></div>
+    </div>
+
+    <div class="body-grid cols-3">
+      <!-- Left Col: Depts + Cost Behavior -->
+      <div class="stack-2">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Dept OpEx Attainment</div><div class="card-sub">Actual vs. Plan ($M)</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row narrow"><div class="bar-lbl">Sales &amp; Comm</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--navy-primary);"></div></div><div class="bar-val txt-pos">-0.8%</div></div>
+            <div class="bar-row narrow"><div class="bar-lbl">R&amp;D</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--navy-secondary);"></div></div><div class="bar-val txt-pos">-0.5%</div></div>
+            <div class="bar-row narrow"><div class="bar-lbl">Ops &amp; Supply</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--pos-graphic);"></div></div><div class="bar-val txt-pos">-2.8%</div></div>
+            <div class="bar-row narrow"><div class="bar-lbl">Marketing</div><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--neg-graphic);"></div></div><div class="bar-val txt-neg">+1.4%</div></div>
+            <div class="bar-row narrow"><div class="bar-lbl">HR &amp; G&amp;A</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--series-3);"></div></div><div class="bar-val txt-pos">-0.3%</div></div>
+            <div class="bar-row narrow"><div class="bar-lbl">Finance</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--series-4);"></div></div><div class="bar-val">0.0%</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Cost Behavior Structure</div><div class="card-sub">FY2025 OpEx ($66.11M)</div></div></div>
+          <div class="seg-bar">
+            <div style="width:38%;background:var(--navy-primary);"></div>
+            <div style="width:37.5%;background:var(--series-3);"></div>
+            <div style="width:24.5%;background:var(--teal-accent);"></div>
+          </div>
+          <table class="fin compact">
+            <tbody>
+              <tr><td>Fixed Costs</td><td class="num">$25.09M</td><td class="num">38.0%</td></tr>
+              <tr><td>Semi-Variable</td><td class="num">$24.78M</td><td class="num">37.5%</td></tr>
+              <tr><td>Variable Costs</td><td class="num">$16.24M</td><td class="num">24.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Center Col: Compact P&L Statement -->
+      <div class="card">
+        <div class="card-hdr"><div><div class="card-title">P&amp;L Statement vs. Plan (BQ-05)</div><div class="card-sub">FY2025 Consolidated ($M)</div></div></div>
+        <table class="fin compact">
+          <thead><tr><th>Account</th><th class="num">Actual</th><th class="num">Budget</th><th class="num">Var %</th></tr></thead>
+          <tbody>
+            <tr><td class="indent">Hardware Revenue</td><td class="num">$117.68M</td><td class="num">$118.18M</td><td class="num txt-neg">-0.4%</td></tr>
+            <tr><td class="indent">Software &amp; Cloud Rev</td><td class="num">$68.77M</td><td class="num">$64.42M</td><td class="num txt-pos">+6.8%</td></tr>
+            <tr><td class="indent">Parts &amp; Services Rev</td><td class="num">$57.39M</td><td class="num">$56.58M</td><td class="num txt-pos">+1.4%</td></tr>
+            <tr class="subtotal"><td>Total Revenue</td><td class="num">$243.84M</td><td class="num">$239.18M</td><td class="num txt-pos">+1.9%</td></tr>
+            <tr class="alert-row"><td class="indent">Hardware COGS</td><td class="num">$77.40M</td><td class="num">$75.67M</td><td class="num txt-neg">+2.3%</td></tr>
+            <tr><td class="indent">Cloud &amp; Delivery COGS</td><td class="num">$17.69M</td><td class="num">$16.51M</td><td class="num txt-neg">+7.1%</td></tr>
+            <tr><td class="indent">Service COGS</td><td class="num">$30.72M</td><td class="num">$30.28M</td><td class="num txt-neg">+1.5%</td></tr>
+            <tr class="subtotal"><td>Gross Profit (48.4%)</td><td class="num">$118.03M</td><td class="num">$116.72M</td><td class="num txt-pos">+1.1%</td></tr>
+            <tr><td class="indent">Sales Payroll &amp; Comm</td><td class="num">$22.05M</td><td class="num">$22.22M</td><td class="num txt-pos">-0.8%</td></tr>
+            <tr class="alert-row"><td class="indent">Marketing</td><td class="num">$8.78M</td><td class="num">$8.65M</td><td class="num txt-neg">+1.4%</td></tr>
+            <tr><td class="indent">R&amp;D Eng &amp; Labs</td><td class="num">$13.50M</td><td class="num">$13.57M</td><td class="num txt-pos">-0.5%</td></tr>
+            <tr><td class="indent">Supply Chain &amp; Fac.</td><td class="num">$10.71M</td><td class="num">$11.02M</td><td class="num txt-pos">-2.8%</td></tr>
+            <tr><td class="indent">Finance, HR &amp; Corp IT</td><td class="num">$11.07M</td><td class="num">$11.09M</td><td class="num txt-pos">-0.2%</td></tr>
+            <tr class="subtotal"><td>EBIT (21.3%)</td><td class="num">$51.91M</td><td class="num">$50.17M</td><td class="num txt-pos">+3.5%</td></tr>
+            <tr><td class="indent">Interest &amp; Tax</td><td class="num">$12.43M</td><td class="num">$12.17M</td><td class="num txt-neg">+2.1%</td></tr>
+            <tr class="grand"><td>Net Profit (16.2%)</td><td class="num">$39.49M</td><td class="num">$38.00M</td><td class="num txt-pos">+3.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Col: Leverage + Top Variances Watchlist -->
+      <div class="stack-2">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">4-Year Leverage Trend</div><div class="card-sub">OpEx % vs. EBIT % (FY22–25)</div></div></div>
+          <table class="fin compact" style="margin-top:4px;">
+            <thead><tr><th>Year</th><th class="num">Rev</th><th class="num">OpEx %</th><th class="num">EBIT %</th></tr></thead>
+            <tbody>
+              <tr><td>FY2022</td><td class="num">$181.9M</td><td class="num">27.8%</td><td class="num">19.8%</td></tr>
+              <tr><td>FY2023</td><td class="num">$201.4M</td><td class="num">27.6%</td><td class="num">21.0%</td></tr>
+              <tr><td>FY2024</td><td class="num">$220.9M</td><td class="num">27.5%</td><td class="num">20.8%</td></tr>
+              <tr class="subtotal"><td>FY2025</td><td class="num">$243.8M</td><td class="num txt-pos">27.1%</td><td class="num txt-pos">21.3%</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:9.3px;color:var(--ink-secondary);line-height:1.4;">
+            Consistent <strong class="txt-pos">-70 bps</strong> OpEx ratio compression expanded EBIT margin by <strong class="txt-pos">+150 bps</strong> over 4 years.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Top Variances Watchlist</div><div class="card-sub">Key Drivers vs. FY25 Plan</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;font-size:9.6px;">
+            <div style="padding:5px 7px;background:var(--pos-bg);border-radius:4px;border-left:3px solid var(--pos-graphic);">
+              <strong class="txt-pos">▲ Software Rev +$4.35M (+6.8%)</strong><br/><span style="color:var(--ink-secondary);">Primary beat lifting GM &amp; EBIT</span>
+            </div>
+            <div style="padding:5px 7px;background:var(--neg-bg);border-radius:4px;border-left:3px solid var(--neg-graphic);">
+              <strong class="txt-neg">▲ Hardware COGS +$1.73M (+2.3%)</strong><br/><span style="color:var(--ink-secondary);">Supplier shock (SUP-001 / 004)</span>
+            </div>
+            <div style="padding:5px 7px;background:var(--neg-bg);border-radius:4px;border-left:3px solid var(--neg-graphic);">
+              <strong class="txt-neg">▲ Marketing +$0.12M (+1.4%)</strong><br/><span style="color:var(--ink-secondary);">Only dept above FY25 plan</span>
+            </div>
+            <div style="padding:5px 7px;background:var(--pos-bg);border-radius:4px;border-left:3px solid var(--pos-graphic);">
+              <strong class="txt-pos">▼ Supply Chain Ops -$0.31M (-2.8%)</strong><br/><span style="color:var(--ink-secondary);">Largest departmental OpEx saving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 2C · FP&amp;A WORKBENCH</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 3A: COMMERCIAL & MARGIN DIAGNOSTICS (RECOMMENDED)                -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-3a">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item">Financial Performance</div>
+        <div class="nav-item active">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Customer, Product &amp; Margin Diagnostics</div>
+        <div class="page-sub">FY2025 Commercial Concentration, Category Mix, Supplier COGS Shock &amp; Country Pricing · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Fiscal Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Segment</span><strong>All Segments ▾</strong></div>
+        <div class="slicer"><span>Business Unit</span><strong>All BUs ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="kpi-row kpi-5">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Customers</div>
+        <div class="kpi-val">2,355</div>
+        <div class="kpi-meta"><span class="badge neu">ARPC $103.5K</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top-10 Concentration</div>
+        <div class="kpi-val">16.8%</div>
+        <div class="kpi-meta"><span class="badge pos">Diversified &lt;20%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average Discount %</div>
+        <div class="kpi-val">6.84%</div>
+        <div class="kpi-meta"><span class="badge neg">FR 10.5% · UK 9.3%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">BU Margin Spread</div>
+        <div class="kpi-val">74.3%</div>
+        <div class="kpi-meta"><span class="badge pos">SW vs 34.2% HW</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Supplier COGS Shock</div>
+        <div class="kpi-val">-697 bps</div>
+        <div class="kpi-meta"><span class="badge neg">SUP-001 &amp; SUP-004</span></div>
+      </div>
+    </div>
+
+    <div class="body-grid rows-2">
+      <!-- Row 1: Customer Segments + Product Categories -->
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Customer Segment Revenue &amp; Margin Mix (BQ-09 / BQ-10)</div>
+              <div class="card-sub">FY2025 ($M &amp; GM%) · Enterprise Drives 63.2% Share; Mid-Market &amp; SMB Yield +210 bps GM</div>
+            </div>
+          </div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Enterprise (160)</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--navy-primary);"></div></div><div class="bar-val">$154.1M · 47.6%</div></div>
+            <div class="bar-row"><div class="bar-lbl">Mid-Market (640)</div><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--series-3);"></div></div><div class="bar-val">$65.9M · <span class="txt-pos">49.7%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">SMB / Distrib. (1,555)</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--teal-accent);"></div></div><div class="bar-val">$23.8M · <span class="txt-pos">49.8%</span></div></div>
+          </div>
+          <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border-subtle);">
+            <div style="font-size:9.3px;font-weight:700;color:var(--ink-secondary);margin-bottom:3px;text-transform:uppercase;">Top 3 Key Accounts (12.3% Top-5 · 16.8% Top-10)</div>
+            <table class="fin compact">
+              <tbody>
+                <tr><td>Kestrel Automation #0001</td><td class="num">$8.96M</td><td class="num">44.2% GM</td></tr>
+                <tr><td>Thames Automation #0002</td><td class="num">$8.82M</td><td class="num">45.0% GM</td></tr>
+                <tr><td>Vortex Automation #0003</td><td class="num">$5.53M</td><td class="num txt-pos">49.4% GM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Top Product Categories: Revenue vs. Gross Margin % (BQ-11)</div>
+              <div class="card-sub">FY2025 ($M) · Hardware High Volume (32–36% GM) vs. Software Profit Engine (73–75% GM)</div>
+            </div>
+          </div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Power &amp; Drive Systems</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--navy-primary);"></div></div><div class="bar-val">$55.7M · <span class="txt-neg">35.6%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Smart PLC Controllers</div><div class="bar-track"><div class="bar-fill" style="width:64%;background:var(--neg-graphic);"></div></div><div class="bar-val">$37.2M · <span class="txt-neg">32.7%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Field Engineering</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--series-3);"></div></div><div class="bar-val">$24.8M · 46.0%</div></div>
+            <div class="bar-row"><div class="bar-lbl">Maintenance Contracts</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--series-3);"></div></div><div class="bar-val">$24.8M · 46.4%</div></div>
+            <div class="bar-row"><div class="bar-lbl">SCADA &amp; Plant Control</div><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--teal-accent);"></div></div><div class="bar-val">$23.7M · <span class="txt-pos">74.9%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Predictive Analytics</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--teal-accent);"></div></div><div class="bar-val">$19.8M · <span class="txt-pos">73.1%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Supplier COGS Shock + Country Discounting Leakage -->
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Supplier COGS Exposure &amp; Post-Jul 2024 Margin Shock (BQ-12)</div>
+              <div class="card-sub">4-Yr Cumulative COGS ($M) · Pre vs. Post Jul 2024 Gross Margin Delta (bps)</div>
+            </div>
+            <span class="badge neg">2 Shock Alerts</span>
+          </div>
+          <table class="fin compact">
+            <thead>
+              <tr><th>Supplier</th><th class="num">4-Yr COGS</th><th class="num">Pre-Jul24</th><th class="num">Post-Jul24</th><th class="num">GM Delta</th></tr>
+            </thead>
+            <tbody>
+              <tr class="alert-row"><td><strong>SUP-001</strong> Apex Semiconductor</td><td class="num">$67.34M</td><td class="num">37.0%</td><td class="num txt-neg">30.0%</td><td class="num txt-neg">▼ -698 bps</td></tr>
+              <tr class="alert-row"><td><strong>SUP-004</strong> Kuroda Micro-Actuators</td><td class="num">$64.23M</td><td class="num">37.1%</td><td class="num txt-neg">30.2%</td><td class="num txt-neg">▼ -696 bps</td></tr>
+              <tr><td><strong>SUP-016</strong> Lyon Robotics</td><td class="num">$58.86M</td><td class="num">45.5%</td><td class="num">45.5%</td><td class="num">-2 bps</td></tr>
+              <tr><td><strong>SUP-005</strong> Nordic Power</td><td class="num">$54.02M</td><td class="num">38.5%</td><td class="num">38.6%</td><td class="num txt-pos">+12 bps</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:auto;padding-top:5px;font-size:9.3px;color:var(--ink-secondary);">
+            Impact: Drives bottom-margin SKUs <strong class="txt-neg">NX-HW-012 (28.3% GM)</strong> &amp; <strong class="txt-neg">NX-HW-002 ($13.7M, 31.2% GM)</strong>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Country Revenue, Growth &amp; Discounting Leakage (BQ-13)</div>
+              <div class="card-sub">FY2025 Performance · France (10.5%) &amp; UK (9.3%) Discounting Erodes ~500 bps GM</div>
+            </div>
+            <span class="badge warn">Pricing Audit</span>
+          </div>
+          <table class="fin compact">
+            <thead>
+              <tr><th>Country</th><th class="num">FY25 Rev</th><th class="num">YoY %</th><th class="num">Gross Margin</th><th class="num">Avg Disc %</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>United States</td><td class="num">$76.61M</td><td class="num txt-pos">+11.2%</td><td class="num txt-pos">50.4%</td><td class="num">5.6%</td></tr>
+              <tr class="alert-row"><td><strong>United Kingdom</strong></td><td class="num">$35.74M</td><td class="num txt-pos">+11.6%</td><td class="num txt-neg">45.7%</td><td class="num txt-neg">▲ 9.3%</td></tr>
+              <tr><td>Germany</td><td class="num">$35.62M</td><td class="num txt-pos">+10.9%</td><td class="num txt-pos">50.3%</td><td class="num">5.5%</td></tr>
+              <tr class="alert-row"><td><strong>France</strong></td><td class="num">$27.29M</td><td class="num txt-pos">+11.6%</td><td class="num txt-neg">45.1%</td><td class="num txt-neg">▲ 10.5%</td></tr>
+              <tr><td>Japan</td><td class="num">$24.86M</td><td class="num">+7.2%</td><td class="num">47.8%</td><td class="num">5.9%</td></tr>
+              <tr><td>Netherlands / CA / AU</td><td class="num">$43.72M</td><td class="num">+8.9%</td><td class="num">47.9%</td><td class="num">6.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 3A · RECOMMENDED</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 3B: PARETO & MARGIN MATRIX FOCUS                                 -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-3b">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item">Financial Performance</div>
+        <div class="nav-item active">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Customer Pareto &amp; SKU Profitability Matrix</div>
+        <div class="page-sub">FY2025 Concentration Curve, Product Margin Scatter Quadrant &amp; Structural Leakage · USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Fiscal Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Business Unit</span><strong>All BUs ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="kpi-row kpi-4">
+      <div class="kpi-card"><div class="kpi-label">Active Customers</div><div class="kpi-val">2,355</div><div class="kpi-meta"><span class="badge neu">43,099 Orders · AOV $5.7K</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Top-10 / Top-100 Share</div><div class="kpi-val">16.8% / 51.0%</div><div class="kpi-meta"><span class="badge pos">Top 21% = 83.6% Rev</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Average Discount %</div><div class="kpi-val">6.84%</div><div class="kpi-meta"><span class="badge neg">FR 10.5% (+366 bps)</span></div></div>
+      <div class="kpi-card"><div class="kpi-label">Lowest SKU Margin</div><div class="kpi-val">28.3%</div><div class="kpi-meta"><span class="badge neg">NX-HW-012 Actuator</span></div></div>
+    </div>
+
+    <div class="body-grid rows-2">
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <!-- Pareto Curve -->
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Customer Revenue Concentration Pareto Curve (BQ-09)</div>
+              <div class="card-sub">Cumulative Share of FY2025 Revenue ($243.84M) by Ranked Customer Tier</div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 185" preserveAspectRatio="xMidYMid meet">
+              <line x1="40" y1="22" x2="445" y2="22" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="40" y1="50" x2="445" y2="50" stroke="#14B8A6" stroke-dasharray="4,3"/>
+              <line x1="40" y1="92" x2="445" y2="92" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+              <line x1="40" y1="152" x2="445" y2="152" stroke="#CBD5E1"/>
+              <text x="34" y="25" text-anchor="end" font-size="9" fill="#64748B">100%</text>
+              <text x="34" y="53" text-anchor="end" font-size="9" fill="#0F766E" font-weight="600">80%</text>
+              <text x="34" y="95" text-anchor="end" font-size="9" fill="#64748B">50%</text>
+              <text x="34" y="155" text-anchor="end" font-size="9" fill="#64748B">0%</text>
+              <!-- Bars + Cumulative Line: Top 5(12.3), 10(16.8), 20(22.8), 50(35.7), 100(51.0), 200(69.3), 500(83.6), All(100) -->
+              <rect x="54" y="136" width="28" height="16" fill="#14243A" opacity="0.22" rx="2"/>
+              <rect x="104" y="130" width="28" height="22" fill="#14243A" opacity="0.28" rx="2"/>
+              <rect x="154" y="122" width="28" height="30" fill="#14243A" opacity="0.34" rx="2"/>
+              <rect x="204" y="106" width="28" height="46" fill="#203954" opacity="0.45" rx="2"/>
+              <rect x="254" y="86" width="28" height="66" fill="#203954" opacity="0.60" rx="2"/>
+              <rect x="304" y="62" width="28" height="90" fill="#203954" opacity="0.75" rx="2"/>
+              <rect x="354" y="43" width="28" height="109" fill="#14243A" rx="2"/>
+              <rect x="404" y="22" width="28" height="130" fill="#3B6E9C" rx="2"/>
+              <polyline fill="none" stroke="#14B8A6" stroke-width="2.5"
+                points="68,136 118,130 168,122 218,106 268,86 318,62 368,43 418,22"/>
+              <circle cx="118" cy="130" r="3.5" fill="#14243A"/>
+              <circle cx="268" cy="86" r="3.5" fill="#14243A"/>
+              <circle cx="368" cy="43" r="4" fill="#0F766E"/>
+              <text x="118" y="123" text-anchor="middle" font-size="8.5" fill="#14243A" font-weight="700">16.8%</text>
+              <text x="268" y="79" text-anchor="middle" font-size="8.5" fill="#14243A" font-weight="700">51.0%</text>
+              <text x="368" y="36" text-anchor="middle" font-size="8.5" fill="#0F766E" font-weight="700">83.6%</text>
+              <g font-size="8.5" fill="#475569" text-anchor="middle">
+                <text x="68" y="166">Top 5</text><text x="118" y="166">Top 10</text><text x="168" y="166">Top 20</text>
+                <text x="218" y="166">Top 50</text><text x="268" y="166">Top 100</text><text x="318" y="166">Top 200</text>
+                <text x="368" y="166">Top 500</text><text x="418" y="166">All 2,355</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Product Profitability Scatter -->
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Product Category Margin vs. Revenue Quadrant (BQ-11)</div>
+              <div class="card-sub">X: FY2025 Revenue ($M) · Y: Gross Margin % · Exposes High-Volume Margin Diluters</div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 185" preserveAspectRatio="xMidYMid meet">
+              <rect x="44" y="14" width="396" height="138" fill="#F8FAFC" stroke="#E2E8F0"/>
+              <!-- Avg GM 48.4% line (domain 20%..90%: y = 152 - (gm-20)/70 * 138) -->
+              <line x1="44" y1="96" x2="440" y2="96" stroke="#94A3B8" stroke-dasharray="4,3"/>
+              <text x="435" y="92" text-anchor="end" font-size="8.5" fill="#64748B">Corp Avg GM 48.4%</text>
+              <!-- Mid Revenue line -->
+              <line x1="220" y1="14" x2="220" y2="152" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <text x="38" y="21" text-anchor="end" font-size="8.5" fill="#64748B">90%</text>
+              <text x="38" y="99" text-anchor="end" font-size="8.5" fill="#64748B">48%</text>
+              <text x="38" y="150" text-anchor="end" font-size="8.5" fill="#64748B">20%</text>
+              <text x="60" y="166" font-size="8.5" fill="#64748B">$10M</text>
+              <text x="220" y="166" text-anchor="middle" font-size="8.5" fill="#64748B">$30M</text>
+              <text x="425" y="166" text-anchor="end" font-size="8.5" fill="#64748B">$60M</text>
+              <!-- Quadrant Labels cleanly separated from bubbles -->
+              <text x="432" y="26" text-anchor="end" font-size="8.5" fill="#0F766E" font-weight="700">HIGH-MARGIN SOFTWARE ZONE</text>
+              <text x="432" y="147" text-anchor="end" font-size="8.5" fill="#B91C1C" font-weight="700">HIGH-VOLUME MARGIN DILUTERS</text>
+              <!-- Bubbles (plenty of top margin inside 20%-90% domain) -->
+              <circle cx="176" cy="44" r="9.5" fill="#14B8A6" opacity="0.88"/><text x="190" y="47" font-size="8.5" fill="#14243A" font-weight="600">SCADA ($23.7M · 74.9%)</text>
+              <circle cx="122" cy="52" r="8.5" fill="#14B8A6" opacity="0.82"/><text x="52" y="72" font-size="8.5" fill="#14243A">Predictive Cloud ($19.8M · 73.1%)</text>
+              <circle cx="184" cy="101" r="9.5" fill="#3B6E9C" opacity="0.85"/><text x="52" y="114" font-size="8.5" fill="#14243A">Field Eng &amp; Maint (46%)</text>
+              <circle cx="282" cy="127" r="11" fill="#DC5656" opacity="0.88"/><text x="228" y="113" font-size="8.5" fill="#B91C1C" font-weight="700">Smart PLCs ($37.2M · 32.7%)</text>
+              <circle cx="402" cy="121" r="13.5" fill="#14243A" opacity="0.88"/><text x="432" y="104" text-anchor="end" font-size="8.5" fill="#14243A" font-weight="700">Power &amp; Drives ($55.7M · 35.6%)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Supplier + Country Tables -->
+      <div class="body-grid split-50-50" style="margin-bottom:0;">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Supplier COGS Shock Table (BQ-12)</div><div class="card-sub">Pre vs. Post Jul 2024 Gross Margin Impact</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>Supplier</th><th class="num">4-Yr COGS</th><th class="num">Pre GM</th><th class="num">Post GM</th><th class="num">Shock</th></tr></thead>
+            <tbody>
+              <tr class="alert-row"><td>SUP-001 Apex Semiconductor</td><td class="num">$67.34M</td><td class="num">37.0%</td><td class="num txt-neg">30.0%</td><td class="num txt-neg">-698 bps</td></tr>
+              <tr class="alert-row"><td>SUP-004 Kuroda Actuators</td><td class="num">$64.23M</td><td class="num">37.1%</td><td class="num txt-neg">30.2%</td><td class="num txt-neg">-696 bps</td></tr>
+              <tr><td>SUP-016 Lyon Robotics</td><td class="num">$58.86M</td><td class="num">45.5%</td><td class="num">45.5%</td><td class="num">-2 bps</td></tr>
+              <tr><td>SUP-005 Nordic Power</td><td class="num">$54.02M</td><td class="num">38.5%</td><td class="num">38.6%</td><td class="num txt-pos">+12 bps</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Country Discounting &amp; Margin Table (BQ-13)</div><div class="card-sub">FY2025 Revenue, YoY Growth &amp; Pricing Discipline</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>Country</th><th class="num">Rev</th><th class="num">YoY</th><th class="num">GM %</th><th class="num">Disc %</th></tr></thead>
+            <tbody>
+              <tr><td>United States</td><td class="num">$76.61M</td><td class="num txt-pos">+11.2%</td><td class="num txt-pos">50.4%</td><td class="num">5.6%</td></tr>
+              <tr class="alert-row"><td>United Kingdom</td><td class="num">$35.74M</td><td class="num txt-pos">+11.6%</td><td class="num txt-neg">45.7%</td><td class="num txt-neg">9.3%</td></tr>
+              <tr><td>Germany</td><td class="num">$35.62M</td><td class="num txt-pos">+10.9%</td><td class="num txt-pos">50.3%</td><td class="num">5.5%</td></tr>
+              <tr class="alert-row"><td>France</td><td class="num">$27.29M</td><td class="num txt-pos">+11.6%</td><td class="num txt-neg">45.1%</td><td class="num txt-neg">10.5%</td></tr>
+              <tr><td>Japan / NL / CA / AU</td><td class="num">$68.58M</td><td class="num">+8.3%</td><td class="num">47.9%</td><td class="num">6.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 3B · PARETO &amp; SCATTER</span>
+    </footer>
+  </main>
+</section>
+
+<!-- ======================================================================= -->
+<!-- OPTION 3C: TWO-COLUMN DEMAND VS. SUPPLY SPLIT                           -->
+<!-- ======================================================================= -->
+<section class="canvas-wrap" id="opt-3c">
+  <aside class="nav-rail">
+    <div>
+      <div class="brand-box">
+        <div class="brand-title">FINSIGHT</div>
+        <div class="brand-sub">NEXORA GLOBAL · BI Suite</div>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-item">Executive Overview</div>
+        <div class="nav-item">Financial Performance</div>
+        <div class="nav-item active">Customer &amp; Product</div>
+        <div class="nav-item">Financial Forecasting</div>
+        <div class="nav-item">Strategic Scenarios</div>
+        <div class="nav-item">Executive Reports</div>
+      </nav>
+    </div>
+    <div class="rail-footer">
+      <strong>NEXORA GLOBAL</strong>
+      Currency: USD ($)<br/>Source: PostgreSQL DW<br/>Shell: ADR-015 Unified
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="top-header">
+      <div>
+        <div class="page-title">Demand vs. Product &amp; Supply Margin Intelligence</div>
+        <div class="page-sub">Left: Customers &amp; Country Pricing · Right: Product SKUs &amp; Supplier Cost Shock · FY2025 USD</div>
+      </div>
+      <div class="slicer-row">
+        <div class="slicer"><span>Fiscal Year</span><strong>FY2025 ▾</strong></div>
+        <div class="slicer"><span>Region</span><strong>All Regions ▾</strong></div>
+      </div>
+    </header>
+
+    <div class="inline-ticker">
+      <div class="ticker-item"><div><div class="kpi-label">Active Customers</div><strong style="font-size:15px;">2,355</strong></div><span class="badge neu">ARPC $103.5K</span></div>
+      <div class="ticker-item green"><div><div class="kpi-label">Top-10 Share</div><strong style="font-size:15px;">16.8%</strong></div><span class="badge pos">Low Risk</span></div>
+      <div class="ticker-item teal"><div><div class="kpi-label">Blended GM %</div><strong style="font-size:15px;">48.4%</strong></div><span class="badge neu">SW 74.3%</span></div>
+      <div class="ticker-item red"><div><div class="kpi-label">Avg Discount</div><strong style="font-size:15px;">6.84%</strong></div><span class="badge neg">FR 10.5%</span></div>
+    </div>
+
+    <div class="body-grid split-50-50">
+      <!-- Left Pillar: Demand (Segments + Top Accounts + Countries) -->
+      <div class="stack-3">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Customer Segments (BQ-10)</div><div class="card-sub">FY2025 Share &amp; Gross Margin %</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Enterprise (63.2%)</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--navy-primary);"></div></div><div class="bar-val">$154.1M · 47.6%</div></div>
+            <div class="bar-row"><div class="bar-lbl">Mid-Market (27.0%)</div><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--series-3);"></div></div><div class="bar-val">$65.9M · 49.7%</div></div>
+            <div class="bar-row"><div class="bar-lbl">SMB (9.8%)</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--teal-accent);"></div></div><div class="bar-val">$23.8M · 49.8%</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Top 4 Enterprise Key Accounts (BQ-09)</div><div class="card-sub">Top-10 = 16.8% of Consolidated Revenue</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>Customer</th><th class="num">FY25 Rev</th><th class="num">GM %</th></tr></thead>
+            <tbody>
+              <tr><td>Kestrel Automation #0001</td><td class="num">$8.96M</td><td class="num">44.2%</td></tr>
+              <tr><td>Thames Automation #0002</td><td class="num">$8.82M</td><td class="num">45.0%</td></tr>
+              <tr><td>Vortex Automation #0003</td><td class="num">$5.53M</td><td class="num txt-pos">49.4%</td></tr>
+              <tr><td>Atlas Automation #0004</td><td class="num">$3.40M</td><td class="num">46.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Country Margin &amp; Discounting (BQ-13)</div><div class="card-sub">France &amp; UK Pricing Leakage Watch</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>Country</th><th class="num">Rev</th><th class="num">GM %</th><th class="num">Disc %</th></tr></thead>
+            <tbody>
+              <tr><td>United States</td><td class="num">$76.61M</td><td class="num txt-pos">50.4%</td><td class="num">5.6%</td></tr>
+              <tr class="alert-row"><td>United Kingdom</td><td class="num">$35.74M</td><td class="num txt-neg">45.7%</td><td class="num txt-neg">9.3%</td></tr>
+              <tr><td>Germany</td><td class="num">$35.62M</td><td class="num txt-pos">50.3%</td><td class="num">5.5%</td></tr>
+              <tr class="alert-row"><td>France</td><td class="num">$27.29M</td><td class="num txt-neg">45.1%</td><td class="num txt-neg">10.5%</td></tr>
+              <tr><td>Japan</td><td class="num">$24.86M</td><td class="num">47.8%</td><td class="num">5.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Pillar: Supply (BU Mix + Bottom SKUs + Supplier Shock) -->
+      <div class="stack-3">
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Business Unit Profitability (BQ-11)</div><div class="card-sub">FY2025 Revenue &amp; Gross Margin %</div></div></div>
+          <div class="bar-list">
+            <div class="bar-row"><div class="bar-lbl">Industrial Hardware</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--navy-primary);"></div></div><div class="bar-val">$117.7M · <span class="txt-neg">34.2%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Enterprise Software</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--teal-accent);"></div></div><div class="bar-val">$68.8M · <span class="txt-pos">74.3%</span></div></div>
+            <div class="bar-row"><div class="bar-lbl">Aftermarket Services</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--series-3);"></div></div><div class="bar-val">$57.4M · 46.5%</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Bottom-4 Margin Diluting SKUs (BQ-11)</div><div class="card-sub">Repricing / Cost Engineering Priorities</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>SKU</th><th class="num">FY25 Rev</th><th class="num">GM %</th></tr></thead>
+            <tbody>
+              <tr class="alert-row"><td>NX-HW-012 ServoAxis Actuator</td><td class="num">$8.40M</td><td class="num txt-neg">28.3%</td></tr>
+              <tr class="alert-row"><td>NX-HW-014 EdgeLink 5G Gateway</td><td class="num">$5.01M</td><td class="num txt-neg">28.8%</td></tr>
+              <tr class="alert-row"><td>NX-HW-001 NexCore PLC-400</td><td class="num">$9.18M</td><td class="num txt-neg">29.1%</td></tr>
+              <tr class="alert-row"><td>NX-HW-002 NexCore PLC-800 Pro</td><td class="num">$13.68M</td><td class="num txt-neg">31.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><div><div class="card-title">Supplier COGS Shock Watchlist (BQ-12)</div><div class="card-sub">Pre vs. Post Jul 2024 Margin Compression</div></div></div>
+          <table class="fin compact">
+            <thead><tr><th>Supplier</th><th class="num">4-Yr COGS</th><th class="num">Post GM</th><th class="num">Delta</th></tr></thead>
+            <tbody>
+              <tr class="alert-row"><td>SUP-001 Apex Semiconductor</td><td class="num">$67.34M</td><td class="num txt-neg">30.0%</td><td class="num txt-neg">-698 bps</td></tr>
+              <tr class="alert-row"><td>SUP-004 Kuroda Actuators</td><td class="num">$64.23M</td><td class="num txt-neg">30.2%</td><td class="num txt-neg">-696 bps</td></tr>
+              <tr><td>SUP-016 Lyon Robotics</td><td class="num">$58.86M</td><td class="num">45.5%</td><td class="num">-2 bps</td></tr>
+              <tr><td>SUP-005 Nordic Power</td><td class="num">$54.02M</td><td class="num">38.6%</td><td class="num txt-pos">+12 bps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="disclosure-bar">
+      <span>FinSight Enterprise Intelligence · NEXORA GLOBAL — Simulated / Synthetic Portfolio Data (Benchmark-Calibrated, seed=42) · USD</span>
+      <span class="opt-tag">ALTERNATIVE 3C · DEMAND VS. SUPPLY</span>
+    </footer>
+  </main>
+</section>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.canvas-wrap').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
