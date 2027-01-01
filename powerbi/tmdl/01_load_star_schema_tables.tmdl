@@ -1,0 +1,658 @@
+createOrReplace
+
+	// =========================================================================
+	// FinSight Enterprise Intelligence — Phase 5 Power BI Semantic Model
+	// Script 01: Star Schema Tables & Query-Folded PostgreSQL M Partitions
+	// DATA CLASSIFICATION: SIMULATED / SYNTHETIC PORTFOLIO DATA (seed=42)
+	// =========================================================================
+
+	table dim_date
+		dataCategory: Time
+
+		column date_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: date_key
+
+		column full_date
+			dataType: dateTime
+			isKey
+			formatString: yyyy-mm-dd
+			summarizeBy: none
+			sourceColumn: full_date
+
+		column fiscal_year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: fiscal_year
+
+		column fiscal_quarter
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: fiscal_quarter
+
+		column quarter_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: quarter_label
+
+		column month_num
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: month_num
+
+		column month_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: month_name
+			sortByColumn: month_num
+
+		column month_short
+			dataType: string
+			summarizeBy: none
+			sourceColumn: month_short
+			sortByColumn: month_num
+
+		column year_month
+			dataType: string
+			summarizeBy: none
+			sourceColumn: year_month
+
+		column is_month_start
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: is_month_start
+
+		column is_quarter_end
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: is_quarter_end
+
+		column is_weekend
+			dataType: boolean
+			summarizeBy: none
+			sourceColumn: is_weekend
+
+		partition dim_date = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_date = Source{[Schema="dw",Item="dim_date"]}[Data]
+				in
+					dw_dim_date
+
+	table dim_geography
+
+		column geography_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: geography_key
+
+		column country_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: country_code
+
+		column country_name
+			dataType: string
+			dataCategory: Country
+			summarizeBy: none
+			sourceColumn: country_name
+
+		column region_name
+			dataType: string
+			dataCategory: Continent
+			summarizeBy: none
+			sourceColumn: region_name
+
+		column market_tier
+			dataType: string
+			summarizeBy: none
+			sourceColumn: market_tier
+
+		column reporting_currency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: reporting_currency
+
+		partition dim_geography = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_geography = Source{[Schema="dw",Item="dim_geography"]}[Data]
+				in
+					dw_dim_geography
+
+	table dim_business_unit
+
+		column business_unit_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: business_unit_key
+
+		column bu_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: bu_code
+
+		column bu_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: bu_name
+
+		column target_gross_margin_pct
+			dataType: decimal
+			formatString: 0.0
+			summarizeBy: none
+			sourceColumn: target_gross_margin_pct
+
+		partition dim_business_unit = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_business_unit = Source{[Schema="dw",Item="dim_business_unit"]}[Data]
+				in
+					dw_dim_business_unit
+
+	table dim_department
+
+		column department_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: department_key
+
+		column dept_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: dept_code
+
+		column dept_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: dept_name
+
+		column cost_center_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_center_type
+
+		partition dim_department = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_department = Source{[Schema="dw",Item="dim_department"]}[Data]
+				in
+					dw_dim_department
+
+	table dim_account
+
+		column account_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: account_key
+
+		column account_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account_code
+			sortByColumn: display_order
+
+		column account_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: account_name
+			sortByColumn: display_order
+
+		column statement_section
+			dataType: string
+			summarizeBy: none
+			sourceColumn: statement_section
+
+		column expense_category
+			dataType: string
+			summarizeBy: none
+			sourceColumn: expense_category
+
+		column cost_behavior
+			dataType: string
+			summarizeBy: none
+			sourceColumn: cost_behavior
+
+		column default_department_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: default_department_key
+
+		column display_order
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: display_order
+
+		partition dim_account = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_account = Source{[Schema="dw",Item="dim_account"]}[Data]
+				in
+					dw_dim_account
+
+	table dim_scenario
+
+		column scenario_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: scenario_key
+
+		column scenario_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scenario_name
+
+		column model_version
+			dataType: string
+			summarizeBy: none
+			sourceColumn: model_version
+
+		partition dim_scenario = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_scenario = Source{[Schema="dw",Item="dim_scenario"]}[Data]
+				in
+					dw_dim_scenario
+
+	table dim_supplier
+
+		column supplier_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: supplier_key
+
+		column supplier_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: supplier_id
+
+		column supplier_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: supplier_name
+
+		column supplier_region
+			dataType: string
+			summarizeBy: none
+			sourceColumn: supplier_region
+
+		column supplier_tier
+			dataType: string
+			summarizeBy: none
+			sourceColumn: supplier_tier
+
+		column lead_time_days
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: lead_time_days
+
+		partition dim_supplier = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_supplier = Source{[Schema="dw",Item="dim_supplier"]}[Data]
+				in
+					dw_dim_supplier
+
+	table dim_product
+
+		column product_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column sku_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sku_code
+
+		column product_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_name
+
+		column category
+			dataType: string
+			summarizeBy: none
+			sourceColumn: category
+
+		column business_unit_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: business_unit_key
+
+		column supplier_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: supplier_key
+
+		column list_price
+			dataType: decimal
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			summarizeBy: none
+			sourceColumn: list_price
+
+		column standard_unit_cost
+			dataType: decimal
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			summarizeBy: none
+			sourceColumn: standard_unit_cost
+
+		partition dim_product = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_product = Source{[Schema="dw",Item="dim_product"]}[Data]
+				in
+					dw_dim_product
+
+	table dim_customer
+
+		column customer_key
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: customer_key
+
+		column customer_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: customer_id
+
+		column customer_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: customer_name
+
+		column segment
+			dataType: string
+			summarizeBy: none
+			sourceColumn: segment
+
+		column industry
+			dataType: string
+			summarizeBy: none
+			sourceColumn: industry
+
+		column primary_geography_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: primary_geography_key
+
+		column acquisition_date
+			dataType: dateTime
+			formatString: yyyy-mm-dd
+			summarizeBy: none
+			sourceColumn: acquisition_date
+
+		partition dim_customer = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_dim_customer = Source{[Schema="dw",Item="dim_customer"]}[Data]
+				in
+					dw_dim_customer
+
+	table fact_sales
+
+		column sales_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: sales_key
+
+		column order_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: order_id
+
+		column order_line_num
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: order_line_num
+
+		column date_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: date_key
+
+		column customer_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: customer_key
+
+		column product_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column business_unit_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: business_unit_key
+
+		column supplier_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: supplier_key
+
+		column geography_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: geography_key
+
+		column account_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: account_key
+
+		column order_channel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: order_channel
+
+		column quantity
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: quantity
+
+		column unit_price
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: unit_price
+
+		column gross_sales
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: gross_sales
+
+		column discount_rate
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: discount_rate
+
+		column discount_amount
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: discount_amount
+
+		column net_revenue
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: net_revenue
+
+		column unit_cost
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: unit_cost
+
+		column cogs_amount
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: cogs_amount
+
+		partition fact_sales = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_fact_sales = Source{[Schema="dw",Item="fact_sales"]}[Data]
+				in
+					dw_fact_sales
+
+	table fact_expenses
+
+		column expense_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: expense_key
+
+		column date_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: date_key
+
+		column geography_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: geography_key
+
+		column department_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: department_key
+
+		column account_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: account_key
+
+		column expense_amount
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: expense_amount
+
+		partition fact_expenses = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_fact_expenses = Source{[Schema="dw",Item="fact_expenses"]}[Data]
+				in
+					dw_fact_expenses
+
+	table fact_budget
+
+		column budget_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: budget_key
+
+		column date_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: date_key
+
+		column geography_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: geography_key
+
+		column business_unit_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: business_unit_key
+
+		column department_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: department_key
+
+		column account_key
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: account_key
+
+		column budget_version
+			dataType: string
+			summarizeBy: none
+			sourceColumn: budget_version
+
+		column budget_amount
+			dataType: decimal
+			isHidden
+			summarizeBy: none
+			sourceColumn: budget_amount
+
+		partition fact_budget = m
+			mode: import
+			source =
+				let
+					Source = PostgreSQL.Database("localhost:5432", "finsight_dw"),
+					dw_fact_budget = Source{[Schema="dw",Item="fact_budget"]}[Data]
+				in
+					dw_fact_budget

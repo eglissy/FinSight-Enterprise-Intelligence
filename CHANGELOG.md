@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 5 (Part 1): Power BI Theme, TMDL Star Schema & 59-Measure DAX Library** (`2027-01-01`):
+  - Verified local Microsoft Power BI Desktop `2.161.851.0` installation.
+  - Created production Power BI JSON Theme (`powerbi/theme/finsight-theme.json`) implementing FinSight Design System tokens (`#14243A`, `#203954`, `#14B8A6`, `#16A34A`, `#DC5656`, `#F4F6F8`, `#FFFFFF`, `Segoe UI`).
+  - Authored 3 validated TMDL scripts (`powerbi/tmdl/01_load_star_schema_tables.tmdl`, `02_star_schema_relationships.tmdl`, `03_finsight_dax_measures.tmdl`) defining 12 PostgreSQL M-partitioned tables, 16 active `1:*` single-direction Star Schema relationships (zero snowflake ambiguity), and 59 explicit DAX measures across 5 Display Folders, plus human-readable `powerbi/dax/finsight_measures.dax`.
+  - Built and passed `scripts/validate_phase5_artifacts.py` (`4 / 4` static QA gates PASS) and authored `documentation/dax-documentation.md` & `documentation/phase-5-powerbi-modeling/README.md` (awaiting live Power BI Desktop refresh & 3-way reconciliation).
 - **Phase 4: PostgreSQL Star Schema Data Warehouse & Analytical Marts Complete** (`2027-01-01`):
   - Authored 6 modular PostgreSQL scripts (`sql/01_create_schemas.sql` through `sql/06_reconciliation_checks.sql`) plus secure automated PowerShell loader (`scripts/load_and_validate_postgres.ps1`).
   - Built and populated `finsight_dw` on PostgreSQL `19.0` with `staging`, `dw` (9 Conformed Dimensions, `dw.fact_sales` `149,880` rows, `dw.fact_expenses` `4,600` rows, `dw.fact_budget` `6,912` rows, Phase 8 `dw.fact_forecast` shell, strict PK/FK/CHECK constraints, 16 B-tree indexes), and `mart` (6 analytical CTE/Window-Function SQL views).

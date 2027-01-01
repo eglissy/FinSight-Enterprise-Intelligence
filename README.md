@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%204%20Validated%20(Ready%20for%20Power%20BI%20Model)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%205%20In%20Progress%20(TMDL%20%26%20Theme%20Ready)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -83,6 +83,10 @@ FinSight-Enterprise-Intelligence/
 ├── .agents/
 │   ├── rules/                             # 5 specialized BI, Finance, Data Quality, Design & Doc rules
 │   └── skills/                            # 6 reusable analytical & consulting workflow skills
+├── powerbi/
+│   ├── theme/finsight-theme.json          # Phase 5: FinSight Enterprise Power BI JSON Theme
+│   ├── tmdl/                              # Phase 5: 3 TMDL scripts (12 tables, 16 rels, 59 DAX measures)
+│   └── dax/finsight_measures.dax          # Phase 5: Human-readable DAX measure catalog
 ├── sql/
 │   ├── 01_create_schemas.sql              # Phase 4: staging, dw, mart schemas
 │   ├── 02_staging_tables.sql              # Phase 4: 12 typed staging tables
@@ -126,7 +130,8 @@ FinSight-Enterprise-Intelligence/
     ├── phase-1-business-discovery/        # Complete Phase 1 discovery deliverables (10 documents)
     ├── phase-2-data-research/             # Public dataset evaluation, benchmarks & baseline QA
     ├── phase-3-data-cleaning/             # Phase 3 data quality audit, cleaning & Excel recon index
-    └── phase-4-sql-warehouse/             # Phase 4 PostgreSQL Star Schema & 8-gate QA evidence
+    ├── phase-4-sql-warehouse/             # Phase 4 PostgreSQL Star Schema & 8-gate QA evidence
+    └── phase-5-powerbi-modeling/          # Phase 5 TMDL setup & 3-way reconciliation guide
 ```
 
 ---
@@ -139,8 +144,8 @@ FinSight-Enterprise-Intelligence/
 | **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed & Approved | 100% |
 | **Phase 2** | Data Research, Benchmark Calibration, Deterministic Raw Generation (`seed=42`, 150,220 rows) & SHA-256 Validation | Completed & Approved (6/6 Pass) | 100% |
 | **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning & Quarantine Pipeline, 100% Recall/Precision, `$0.00` Excel Recon) | Completed & Approved (5/5 Pass) | 100% |
-| **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Validated (8/8 Pass) | 100% |
-| **Phase 5** | Power BI Data Modeling (Power Query, `1:*` Star Schema, 41 DAX Measures, FinSight JSON Theme & 3-Way Recon) | Ready — Awaiting Approval | 0% |
+| **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Approved (8/8 Pass) | 100% |
+| **Phase 5** | Power BI Data Modeling (JSON Theme, 12-Table TMDL, 16 Pure Star Rels, 59 DAX Measures — Pending Live PBI Desktop Refresh) | In Progress (Static QA 4/4 Pass) | 80% |
 | **Phases 6–11** | Executive Dashboard → Financial & Commercial BI → Forecasting & Scenarios → Reports → QA → Portfolio | Planned (Weeks 9–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).

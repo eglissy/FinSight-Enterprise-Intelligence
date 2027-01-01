@@ -7,6 +7,18 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 5 (Part 1): Power BI Theme, TMDL Star Schema & 59 DAX Measures Built
+- **What Was Done**:
+  - Verified Microsoft Power BI Desktop `2.161.851.0` locally.
+  - Created `powerbi/theme/finsight-theme.json`, `powerbi/tmdl/01`–`03*.tmdl`, `powerbi/dax/finsight_measures.dax`, `scripts/validate_phase5_artifacts.py`, `documentation/dax-documentation.md`, and `documentation/phase-5-powerbi-modeling/README.md`.
+- **Key Modeling Decisions (`ADR-014`)**:
+  - Kept strictly 16 Dimension → Fact `1:*` single-direction relationships (zero dim-to-dim snowflake links) so zero ambiguous filter paths occur in Power BI.
+  - Marked `dim_date` as `dataCategory: Time` with single `isKey` on `full_date` for DAX Time Intelligence while preserving integer `date_key` relationships.
+  - Authored `PnL Line Actual` using `REMOVEFILTERS(dim_account)` + `KEEPFILTERS(dim_business_unit[business_unit_key] = _acctKey - 3)` so COGS accounts (`4–6`) slice cleanly on the sorted Income Statement Matrix without overriding user BU slicers.
+- **Validation**: `validate_phase5_artifacts.py` passed `4 / 4` static QA checks (JSON tokens, strict TMDL tab indentation, 16 active `1:*` links, 59 unique DAX measures). Live 3-way reconciliation (`QA-05`) pending Power BI Desktop refresh.
+
+---
+
 ## 2027-01-01 — Phase 4: PostgreSQL Star Schema Warehouse & 6 Analytical Marts Validated
 - **What Was Done**:
   - Created `sql/01_create_schemas.sql` through `sql/06_reconciliation_checks.sql` and `scripts/load_and_validate_postgres.ps1`.

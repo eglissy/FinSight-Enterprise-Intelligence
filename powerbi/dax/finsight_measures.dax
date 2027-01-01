@@ -1,0 +1,64 @@
+// ============================================================================
+// FinSight Enterprise Intelligence — NEXORA GLOBAL Explicit DAX Measure Catalog
+// DATA CLASSIFICATION: SIMULATED / SYNTHETIC PORTFOLIO DATA (seed=42)
+// Note: Executable TMDL deployment file is powerbi/tmdl/03_finsight_dax_measures.tmdl
+// ============================================================================
+
+// --- 01_Core_PnL ---
+Total Revenue = SUM(fact_sales[net_revenue])
+Gross Sales = SUM(fact_sales[gross_sales])
+Total Discounts = SUM(fact_sales[discount_amount])
+COGS = SUM(fact_sales[cogs_amount])
+Gross Profit = [Total Revenue] - [COGS]
+Operating Expenses = CALCULATE(SUM(fact_expenses[expense_amount]), dim_account[statement_section] = "Operating Expenses")
+R&D Expenses = CALCULATE(SUM(fact_expenses[expense_amount]), dim_department[dept_code] = "RND")
+Operating Profit (EBIT) = [Gross Profit] - [Operating Expenses]
+Non-Operating & Tax = CALCULATE(SUM(fact_expenses[expense_amount]), dim_account[statement_section] = "Non-Operating & Tax")
+Net Profit = [Operating Profit (EBIT)] - [Non-Operating & Tax]
+Total Units Sold = SUM(fact_sales[quantity])
+
+// --- 02_Margins_and_Growth (Ratio of Sums + DIVIDE Zero-Safety) ---
+Gross Margin % = DIVIDE([Gross Profit], [Total Revenue])
+Operating Margin % = DIVIDE([Operating Profit (EBIT)], [Total Revenue])
+Net Profit Margin % = DIVIDE([Net Profit], [Total Revenue])
+OpEx Ratio % = DIVIDE([Operating Expenses], [Total Revenue])
+R&D % of Revenue = DIVIDE([R&D Expenses], [Total Revenue])
+Avg Discount Rate % = DIVIDE([Total Discounts], [Gross Sales])
+Revenue PY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[full_date]))
+Revenue YoY $ = [Total Revenue] - [Revenue PY]
+Revenue YoY % = DIVIDE([Total Revenue] - [Revenue PY], ABS([Revenue PY]))
+Revenue PM = CALCULATE([Total Revenue], DATEADD(dim_date[full_date], -1, MONTH))
+Revenue MoM % = DIVIDE([Total Revenue] - [Revenue PM], ABS([Revenue PM]))
+Revenue YTD = TOTALYTD([Total Revenue], dim_date[full_date])
+Net Profit PY = CALCULATE([Net Profit], SAMEPERIODLASTYEAR(dim_date[full_date]))
+Net Profit YoY % = VAR _py = [Net Profit PY] RETURN IF(_py <= 0, BLANK(), DIVIDE([Net Profit] - _py, _py))
+Gross Margin YoY (bps) = VAR _gmPY = CALCULATE([Gross Margin %], SAMEPERIODLASTYEAR(dim_date[full_date])) RETURN IF(ISBLANK(_gmPY), BLANK(), ([Gross Margin %] - _gmPY) * 10000)
+
+// --- 03_Budget_and_Variance ---
+Budget Revenue = CALCULATE(SUM(fact_budget[budget_amount]), dim_account[statement_section] = "Revenue")
+Budget COGS = CALCULATE(SUM(fact_budget[budget_amount]), dim_account[statement_section] = "COGS")
+Budget Gross Profit = [Budget Revenue] - [Budget COGS]
+Budget OpEx = CALCULATE(SUM(fact_budget[budget_amount]), dim_account[statement_section] = "Operating Expenses")
+Budget EBIT = [Budget Gross Profit] - [Budget OpEx]
+Budget Non-Op & Tax = CALCULATE(SUM(fact_budget[budget_amount]), dim_account[statement_section] = "Non-Operating & Tax")
+Budget Net Profit = [Budget EBIT] - [Budget Non-Op & Tax]
+Total Budget (All P&L) = SUM(fact_budget[budget_amount])
+Revenue Var vs Budget $ = [Total Revenue] - [Budget Revenue]
+Revenue Var vs Budget % = DIVIDE([Revenue Var vs Budget $], ABS([Budget Revenue]))
+OpEx Var vs Budget $ = [Operating Expenses] - [Budget OpEx]
+OpEx Var vs Budget % = DIVIDE([OpEx Var vs Budget $], ABS([Budget OpEx]))
+Net Profit Var vs Budget $ = [Net Profit] - [Budget Net Profit]
+Net Profit Var vs Budget % = VAR _bud = [Budget Net Profit] RETURN IF(_bud <= 0, BLANK(), DIVIDE([Net Profit] - _bud, _bud))
+Gross Margin Var vs Budget (bps) = VAR _budGM = DIVIDE([Budget Gross Profit], [Budget Revenue]) RETURN IF(ISBLANK(_budGM), BLANK(), ([Gross Margin %] - _budGM) * 10000)
+Dept Budget Utilization % = DIVIDE([Operating Expenses], [Budget OpEx])
+Dept Share of Total OpEx % = DIVIDE([Operating Expenses], CALCULATE([Operating Expenses], ALLSELECTED(dim_department)))
+
+// --- 04_Customer_and_Product ---
+Active Customers = DISTINCTCOUNT(fact_sales[customer_key])
+Order Count = DISTINCTCOUNT(fact_sales[order_id])
+ARPC = DIVIDE([Total Revenue], [Active Customers])
+Top 10 Customers Revenue = CALCULATE([Total Revenue], KEEPFILTERS(TOPN(10, ALLSELECTED(dim_customer[customer_key]), [Total Revenue], DESC)))
+Top 10 Customer Concentration % = DIVIDE([Top 10 Customers Revenue], [Total Revenue])
+BU Revenue Mix % = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(dim_business_unit)))
+Supplier COGS Share % = DIVIDE([COGS], CALCULATE([COGS], ALLSELECTED(dim_supplier)))
+Regional Revenue Share % = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(dim_geography)))

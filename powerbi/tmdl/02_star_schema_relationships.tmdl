@@ -1,0 +1,109 @@
+createOrReplace
+
+	// =========================================================================
+	// FinSight Enterprise Intelligence — Phase 5 Star Schema Relationships
+	// 16 Active Pure 1:* Single-Direction Relationships (Dimension -> Fact)
+	// ZERO Bi-Directional Filters · ZERO Snowflake Ambiguity Paths
+	// =========================================================================
+
+	// --- fact_sales (7 Active 1:* Relationships) ---
+
+	relationship rel_fact_sales_dim_date
+		fromColumn: fact_sales.date_key
+		toColumn: dim_date.date_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_customer
+		fromColumn: fact_sales.customer_key
+		toColumn: dim_customer.customer_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_product
+		fromColumn: fact_sales.product_key
+		toColumn: dim_product.product_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_business_unit
+		fromColumn: fact_sales.business_unit_key
+		toColumn: dim_business_unit.business_unit_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_supplier
+		fromColumn: fact_sales.supplier_key
+		toColumn: dim_supplier.supplier_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_geography
+		fromColumn: fact_sales.geography_key
+		toColumn: dim_geography.geography_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_sales_dim_account
+		fromColumn: fact_sales.account_key
+		toColumn: dim_account.account_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	// --- fact_expenses (4 Active 1:* Relationships) ---
+
+	relationship rel_fact_expenses_dim_date
+		fromColumn: fact_expenses.date_key
+		toColumn: dim_date.date_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_expenses_dim_geography
+		fromColumn: fact_expenses.geography_key
+		toColumn: dim_geography.geography_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_expenses_dim_department
+		fromColumn: fact_expenses.department_key
+		toColumn: dim_department.department_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_expenses_dim_account
+		fromColumn: fact_expenses.account_key
+		toColumn: dim_account.account_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	// --- fact_budget (5 Active 1:* Relationships) ---
+
+	relationship rel_fact_budget_dim_date
+		fromColumn: fact_budget.date_key
+		toColumn: dim_date.date_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_budget_dim_geography
+		fromColumn: fact_budget.geography_key
+		toColumn: dim_geography.geography_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_budget_dim_business_unit
+		fromColumn: fact_budget.business_unit_key
+		toColumn: dim_business_unit.business_unit_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_budget_dim_department
+		fromColumn: fact_budget.department_key
+		toColumn: dim_department.department_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
+
+	relationship rel_fact_budget_dim_account
+		fromColumn: fact_budget.account_key
+		toColumn: dim_account.account_key
+		crossFilteringBehavior: oneDirection
+		isActive: true
