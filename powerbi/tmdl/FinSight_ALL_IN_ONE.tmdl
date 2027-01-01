@@ -68,14 +68,21 @@ createOrReplace
 			summarizeBy: none
 			sourceColumn: is_weekend
 
+		column month_start_date
+			dataType: dateTime
+			formatString: yyyy-mm
+			summarizeBy: none
+			sourceColumn: month_start_date
+
 		partition dim_date = m
 			mode: import
 			source =
 				let
 					Source = PostgreSQL.Database("localhost:5432", "finsight_dw", [CreateNavigationProperties=false]),
-					dw_dim_date = Source{[Schema="dw",Item="dim_date"]}[Data]
+					dw_dim_date = Source{[Schema="dw",Item="dim_date"]}[Data],
+					add_month_start = Table.AddColumn(dw_dim_date, "month_start_date", each Date.StartOfMonth([full_date]), type date)
 				in
-					dw_dim_date
+					add_month_start
 
 	table dim_geography
 

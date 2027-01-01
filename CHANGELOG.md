@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ## [Unreleased]
 
+### Fixed & Verified
+- **Phase 8 (`QA-07`) Live Power BI Verification, Continuous Monthly Axis Polish & Screenshot Archival** (`2027-01-01`):
+  - Verified Modules 4 (`Financial Forecasting`, Alt 4A) and 5 (`Strategic Scenarios`, Alt 5A) live in Power BI Desktop `2.161.851.0` (`$265.78M` FY26 Base Rev, `$47.24M` Net Profit, `2.53%` Holdout WAPE, `+$2.11M` Pricing Tornado #1, exact `$0.00` penny tie-out).
+  - Upgraded `m4_09_forecast_line` to a continuous monthly `dim_date[month_start_date]` (`Scalar`) axis eliminating horizontal scrolling across all 60 months (`2022–2026`), and widened `m5_11_scenario_table` to `418px` so `NM %` fits cleanly.
+  - Archived real Power BI screenshots (`04-financial-forecasting-powerbi.png`, `05-strategic-scenarios-powerbi.png`) and embedded all 5 live dashboard previews in `README.md`.
+
 ### Added
 - **Phase 8 (Part 2): Live PostgreSQL `dw.fact_forecast` Verification & Native Power BI Implementation of Modules 4 (`4A`) & 5 (`5A`)** (`2027-01-01`):
   - Verified live PostgreSQL `dw.fact_forecast` load (`6,912` rows, `$0.00` tie-out: Base Rev `$265,783,073.50`, Base NP `$47,235,983.53`, Best NP `$57,535,214.79`, Worst NP `$35,441,471.52`) in `phase8_postgres_reconciliation.csv`.

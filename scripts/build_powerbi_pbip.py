@@ -891,14 +891,14 @@ def build_financial_forecasting_visuals() -> list[dict[str, Any]]:
             )
         )
 
-    # 9. Hero 60-Month Actual + FY2026 Forecast & 80% Confidence Bounds Line Chart (BQ-14)
+    # 9. Hero 60-Month Actual + FY2026 Forecast & 80% Confidence Bounds Line Chart (BQ-14 — Continuous Monthly Axis!)
     visuals.append(
         make_visual(
             "m4_09_forecast_line",
             "lineChart",
             204, 184, 1060, 244, 3000,
             {
-                "Category": {"projections": [col_proj("dim_date", "year_month")]},
+                "Category": {"projections": [col_proj("dim_date", "month_start_date")]},
                 "Y": {
                     "projections": [
                         meas_proj("Total Revenue", display_name="Actual Revenue"),
@@ -909,7 +909,7 @@ def build_financial_forecasting_visuals() -> list[dict[str, Any]]:
                 },
             },
             objects={
-                "categoryAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "categoryAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "axisType": {"expr": {"Literal": {"Value": "'Scalar'"}}}}}],
                 "valueAxis": [{"properties": {"showAxisTitle": {"expr": {"Literal": {"Value": "false"}}}, "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D"}}}}}],
                 "dataPoint": [
                     {"selector": {"metadata": "_Measures.Total Revenue"}, "properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#14243A'"}}}}}}},
@@ -922,7 +922,7 @@ def build_financial_forecasting_visuals() -> list[dict[str, Any]]:
                 "60-Month Revenue Trajectory: FY2022-FY2025 Actuals vs. FY2026 Forecast & 80% Band",
                 "USD Millions | Navy = Historical Actuals (48M) | Teal = FY2026 Forecast (12M) | Slate = 80% Prediction Bounds",
             ),
-            sort_def=sort_by_column("dim_date", "year_month", "Ascending"),
+            sort_def=sort_by_column("dim_date", "month_start_date", "Ascending"),
         )
     )
 
@@ -1072,12 +1072,12 @@ def build_strategic_scenarios_visuals() -> list[dict[str, Any]]:
         )
     )
 
-    # 11. Right Bottom-Left: Scenario P&L Matrix Table (BQ-17)
+    # 11. Right Bottom-Left: Scenario P&L Matrix Table (BQ-17 — widened to 418px so NM% fits cleanly)
     visuals.append(
         make_visual(
             "m5_11_scenario_table",
             "tableEx",
-            512, 440, 388, 244, 4000,
+            512, 440, 418, 244, 4000,
             {
                 "Values": {
                     "projections": [
@@ -1102,7 +1102,7 @@ def build_strategic_scenarios_visuals() -> list[dict[str, Any]]:
         make_visual(
             "m5_12_tornado_bar",
             "clusteredBarChart",
-            912, 440, 352, 244, 4100,
+            940, 440, 324, 244, 4100,
             {
                 "Category": {"projections": [col_proj("dim_tornado_levers", "lever_name")]},
                 "Y": {"projections": [meas_proj("Tornado 1% Net Profit Impact")]},

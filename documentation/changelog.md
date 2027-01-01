@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 8 (`QA-07`) Live Power BI Sign-Off, Continuous 60M Axis Polish & Screenshots Archived
+- **What Was Done**:
+  - Verified Modules 4 (`Financial Forecasting`, Alt 4A) and 5 (`Strategic Scenarios`, Alt 5A) live inside Power BI Desktop `2.161.851.0` (`$0.00` exact tie-out across FY26 Base/Best/Worst P&L, `2.53%` Holdout WAPE, `1.31x` Dec seasonality, and `+$2.11M` Pricing Tornado sensitivity).
+  - Applied 2 post-build visual refinements: added `dim_date[month_start_date]` (`Date.StartOfMonth`) for a scrollbar-free continuous 60-month forecast line chart on Page 4, and widened `m5_11_scenario_table` to `418px` on Page 5 (`78/78` JSONs `PASS`).
+  - Archived `04-financial-forecasting-powerbi.png` & `05-strategic-scenarios-powerbi.png` under `documentation/screenshots/` and embedded all 5 live dashboards in `README.md`.
+
+---
+
 ## 2027-01-01 — Phase 8 (Part 2): PostgreSQL `dw.fact_forecast` Verified Live & Modules 4 (`4A`) + 5 (`5A`) Built in `.pbip`
 - **What Was Done**:
   - Verified live PostgreSQL `dw.fact_forecast` load via `phase8_postgres_reconciliation.csv` (exact `$0.00` penny match on FY2026 Base/Best/Worst P&L).

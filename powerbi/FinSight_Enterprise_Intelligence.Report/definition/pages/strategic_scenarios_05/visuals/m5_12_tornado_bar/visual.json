@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "m5_12_tornado_bar",
   "position": {
-    "x": 912,
+    "x": 940,
     "y": 440,
     "z": 4100,
     "height": 244,
-    "width": 352,
+    "width": 324,
     "tabOrder": 4100
   },
   "visual": {

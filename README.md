@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%208%20Built%20in%20PBIP%20(6%20Pages%20%7C%20132%20DAX%20Measures)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%208%20Verified%20Live%20(5%20Dashboards%20%7C%20132%20DAX%20Measures)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -36,8 +36,8 @@ The project demonstrates production-grade BI consulting, dimensional data wareho
 | **1. Executive Business Intelligence** | Revenue, Gross Profit, Net Profit, Profit Margins, Revenue Growth (YoY/MoM), Operating Expenses, Executive KPIs, P&L Variance Bridge. | Completed & Verified (Phase 6) |
 | **2. Financial Performance Analytics** | Structured 18-Account P&L Statement, Budget vs. Actual, Polarity-Aware Variance Analysis, Cost Structure, Departmental OpEx, Operating Leverage. | Completed & Verified Live (Phase 7) |
 | **3. Customer & Product Intelligence** | Customer Segmentation, ARPC, Top-10 Concentration, Product Category Profitability, Supplier COGS Shock (`-698 bps`), Country Discount Leakage. | Completed & Verified Live (Phase 7) |
-| **4. Financial Forecasting** | 12-Month Revenue & Expense Forecasting (`FY2026`), Seasonality Decomposition (`1.313×` Dec), Holdout Backtesting (`2.53%` Rev WAPE). | Built in `.pbip` — Awaiting Live Screenshot (Phase 8) |
-| **5. Strategic Scenario Analysis** | Interactive Power BI What-If Parameters (Volume, Pricing, COGS, OpEx) + Best (`$57.5M`), Base (`$47.2M`) & Worst (`$35.4M`) Case + Tornado. | Built in `.pbip` — Awaiting Live Screenshot (Phase 8) |
+| **4. Financial Forecasting** | 12-Month Revenue & Expense Forecasting (`FY2026`), Seasonality Decomposition (`1.313×` Dec), Holdout Backtesting (`2.53%` Rev WAPE). | Completed & Verified Live (Phase 8) |
+| **5. Strategic Scenario Analysis** | Interactive Power BI What-If Parameters (Volume, Pricing, COGS, OpEx) + Best (`$57.5M`), Base (`$47.2M`) & Worst (`$35.4M`) Case + Tornado. | Completed & Verified Live (Phase 8) |
 | **6. Executive Reporting** | Monthly Financial Performance Reports, Quarterly Business Reviews (QBR), Data-Backed Business Findings & Strategic Recommendations. | Planned (Phase 9) |
 
 ---
@@ -151,8 +151,9 @@ FinSight-Enterprise-Intelligence/
 | **Phase 5** | Power BI Data Modeling (`14` TMDL tables, `16` pure `1:*` Star Schema rels, `67` DAX measures, Live 3-Way Reconciliation `$0.00` variance) | Completed & Verified (`QA-05` Pass) | 100% |
 | **Phase 6** | Executive Dashboard (**Alternative A: Executive Boardroom** built in `.pbip`, verified live in Power BI Desktop `2.161`, 6 visual polish items resolved) | Completed & Verified (`QA-06` Pass) | 100% |
 | **Phase 7** | Financial & Commercial Analytics (`Financial Performance` Alt 2A + `Customer & Product` Alt 3A verified live in Power BI Desktop, `86` DAX measures, `4` Verified Business Insights, Screenshots Archived) | Completed & Verified (`QA-06B` Pass) | 100% |
-| **Phase 8** | Financial Forecasting & Strategic Scenario Analysis (`dw.fact_forecast` loaded live `$0.00` tie-out, `Financial Forecasting` Alt 4A + `Strategic Scenarios` Alt 5A built in `.pbip`, `132` DAX measures) | Implemented — Awaiting Live Power BI Screenshots | 85% |
-| **Phases 9–11** | Executive Reporting → Master QA → Portfolio Preparation | Planned (Weeks 14–16) | 0% |
+| **Phase 8** | Financial Forecasting & Strategic Scenario Analysis (`dw.fact_forecast` `$0.00` tie-out, `Financial Forecasting` Alt 4A + `Strategic Scenarios` Alt 5A verified live in Power BI Desktop, `132` DAX measures, Screenshots Archived) | Completed & Verified (`QA-07` Pass) | 100% |
+| **Phase 9** | Executive Reporting (Monthly Financial Performance Report & Quarterly Business Review QBR) | Ready — Awaiting Approval | 0% |
+| **Phases 10–11** | Master Quality Assurance Sign-Off → Portfolio Polish & Interview Defense Guide | Planned (Weeks 15–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 
@@ -180,7 +181,17 @@ Real Power BI Desktop (`2.161.851.0`) screenshot verifying `2,400` active custom
 
 ![FinSight Customer, Product & Margin Diagnostics Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/03-customer-product-powerbi.png)
 
-- *Real Power BI screenshots for Modules 4–5 (Financial Forecasting & Strategic Scenarios) will be captured and added here in Phase 8.*
+### Module 4 — Financial Forecasting & Seasonality Intelligence (*Approved Alternative 4A: Trajectory & Accuracy Command*)
+
+Real Power BI Desktop (`2.161.851.0`) screenshot verifying FY2026 Champion ETS projections (`$265.78M` Revenue, `$71.05M` OpEx, `$47.24M` Net Profit), 4-year detrended Seasonality (`1.31×` Dec peak vs. `0.84×` Jan trough), and FY2025 Unseen Holdout Backtest Scorecard (`2.53%` Rev WAPE beating `2.76%` Seasonal Naive):
+
+![FinSight Financial Forecasting & Seasonality Dashboard in Microsoft Power BI Desktop](./documentation/screenshots/04-financial-forecasting-powerbi.png)
+
+### Module 5 — Strategic Scenario Analysis & Executive What-If Simulator (*Approved Alternative 5A*)
+
+Real Power BI Desktop (`2.161.851.0`) screenshot verifying the 4 interactive DAX What-If Levers (`Volume`, `Pricing`, `COGS`, `OpEx`), FY2026 Best (`$57.54M`) / Base (`$47.24M`) / Worst (`$35.44M`) Net Profit comparison (`$22.10M` strategic swing), penny-reconciled Scenario P&L Matrix, and `+1%` Lever Tornado Sensitivity (`#1 Pricing +$2.11M = 2.0× Volume`):
+
+![FinSight Strategic Scenario Analysis & What-If Simulator in Microsoft Power BI Desktop](./documentation/screenshots/05-strategic-scenarios-powerbi.png)
 
 ---
 
