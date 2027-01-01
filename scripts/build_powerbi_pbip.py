@@ -202,10 +202,14 @@ def make_visual(
     query_state: dict[str, Any],
     objects: dict[str, Any] | None = None,
     vc_objects: dict[str, Any] | None = None,
+    sort_def: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    query_obj: dict[str, Any] = {"queryState": query_state}
+    if sort_def:
+        query_obj["sortDefinition"] = sort_def
     vis: dict[str, Any] = {
         "visualType": visual_type,
-        "query": {"queryState": query_state},
+        "query": query_obj,
         "drillFilterOtherVisuals": True,
     }
     if objects:
@@ -220,6 +224,38 @@ def make_visual(
     }
 
 
+def sort_by_measure(prop: str, direction: str = "Descending", entity: str = "_Measures") -> dict[str, Any]:
+    return {
+        "sort": [
+            {
+                "field": {
+                    "Measure": {
+                        "Expression": {"SourceRef": {"Entity": entity}},
+                        "Property": prop,
+                    }
+                },
+                "direction": direction,
+            }
+        ]
+    }
+
+
+def sort_by_column(entity: str, prop: str, direction: str = "Ascending") -> dict[str, Any]:
+    return {
+        "sort": [
+            {
+                "field": {
+                    "Column": {
+                        "Expression": {"SourceRef": {"Entity": entity}},
+                        "Property": prop,
+                    }
+                },
+                "direction": direction,
+            }
+        ]
+    }
+
+
 def build_executive_overview_visuals() -> list[dict[str, Any]]:
     visuals: list[dict[str, Any]] = []
 
@@ -228,10 +264,10 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
         make_visual(
             "v01_subtitle",
             "card",
-            204, 34, 515, 32, 1000,
+            204, 34, 522, 34, 1000,
             {"Values": {"projections": [meas_proj("Dynamic Exec Subtitle")]}},
             objects={
-                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "8.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
+                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "7.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
                 "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
             },
             vc_objects={
@@ -380,6 +416,7 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
                 "Business Unit Revenue & Margin Mix",
                 "USD Net Revenue (Hover for Gross Margin % & Mix %)",
             ),
+            sort_def=sort_by_measure("Total Revenue", "Descending"),
         )
     )
 
@@ -404,6 +441,7 @@ def build_executive_overview_visuals() -> list[dict[str, Any]]:
                 "Regional Financial Performance vs. Budget",
                 "USD Consolidated Revenue, Plan Attainment & Gross Margin %",
             ),
+            sort_def=sort_by_measure("Total Revenue", "Descending"),
         )
     )
 
@@ -419,10 +457,10 @@ def build_financial_performance_visuals() -> list[dict[str, Any]]:
         make_visual(
             "f01_subtitle",
             "card",
-            204, 34, 515, 32, 1000,
+            204, 34, 522, 34, 1000,
             {"Values": {"projections": [meas_proj("Dynamic Fin Subtitle")]}},
             objects={
-                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "8.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
+                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "7.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
                 "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
             },
             vc_objects={
@@ -549,14 +587,15 @@ def build_financial_performance_visuals() -> list[dict[str, Any]]:
                 "Departmental OpEx Variance vs. Budget",
                 "USD Millions | Negative (-) = Favorable Savings vs. Plan",
             ),
+            sort_def=sort_by_measure("OpEx Var vs Budget $", "Descending"),
         )
     )
 
-    # 11. Right Bottom: Multi-Year Cost Structure & Operating Leverage (BQ-07)
+    # 11. Right Bottom: Multi-Year Cost Structure & Operating Leverage (BQ-07 — native hundredPercentStackedColumnChart!)
     visuals.append(
         make_visual(
             "f11_leverage_stack",
-            "stackedColumnChart",
+            "hundredPercentStackedColumnChart",
             868, 440, 396, 244, 3200,
             {
                 "Category": {"projections": [col_proj("dim_date", "fiscal_year")]},
@@ -582,6 +621,7 @@ def build_financial_performance_visuals() -> list[dict[str, Any]]:
                 "Multi-Year Cost Structure & Operating Leverage",
                 "% of Net Revenue (COGS % + OpEx % + EBIT % = 100%)",
             ),
+            sort_def=sort_by_column("dim_date", "fiscal_year", "Ascending"),
         )
     )
 
@@ -597,10 +637,10 @@ def build_customer_product_visuals() -> list[dict[str, Any]]:
         make_visual(
             "c01_subtitle",
             "card",
-            204, 34, 515, 32, 1000,
+            204, 34, 522, 34, 1000,
             {"Values": {"projections": [meas_proj("Dynamic Comm Subtitle")]}},
             objects={
-                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "8.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
+                "labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "7.5D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#64748B'"}}}}}}}],
                 "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
             },
             vc_objects={
@@ -700,6 +740,7 @@ def build_customer_product_visuals() -> list[dict[str, Any]]:
                 "Customer Segment Revenue & Margin Mix",
                 "USD Net Revenue (Hover for Gross Margin %, Share % & ARPC)",
             ),
+            sort_def=sort_by_measure("Total Revenue", "Descending"),
         )
     )
 
@@ -723,6 +764,7 @@ def build_customer_product_visuals() -> list[dict[str, Any]]:
                 "Product Category Revenue & Margin Profile",
                 "USD Net Revenue (Hover for Gross Margin % — Software 74% vs. Hardware 34%)",
             ),
+            sort_def=sort_by_measure("Total Revenue", "Descending"),
         )
     )
 
@@ -745,8 +787,9 @@ def build_customer_product_visuals() -> list[dict[str, Any]]:
             },
             vc_objects=title_obj(
                 "Supplier COGS Exposure & Post-Jul 2024 Margin Shock",
-                "Pre vs. Post Jul 2024 GM % Delta (bps) — SUP-001 & SUP-004 Alert (-697 bps)",
+                "Sorted by Largest Shock — SUP-001 (-698 bps) & SUP-004 (-696 bps) Top",
             ),
+            sort_def=sort_by_measure("Supplier Shock GM Delta (bps)", "Ascending"),
         )
     )
 
@@ -769,8 +812,9 @@ def build_customer_product_visuals() -> list[dict[str, Any]]:
             },
             vc_objects=title_obj(
                 "Country Revenue, Margin & Discounting Leakage",
-                "France (10.5%) & UK (9.3%) Discounting Erodes ~500 bps Gross Margin",
+                "Sorted by Revenue — France (9.5-10.5%) & UK (9.3%) Discount Leakage",
             ),
+            sort_def=sort_by_measure("Total Revenue", "Descending"),
         )
     )
 

@@ -92,6 +92,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Total Revenue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "drillFilterOtherVisuals": true,
@@ -129,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'France (10.5%) & UK (9.3%) Discounting Erodes ~500 bps Gross Margin'"
+                  "Value": "'Sorted by Revenue \u2014 France (9.5-10.5%) & UK (9.3%) Discount Leakage'"
                 }
               }
             }

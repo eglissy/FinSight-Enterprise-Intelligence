@@ -92,6 +92,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Supplier Shock GM Delta (bps)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "drillFilterOtherVisuals": true,
@@ -129,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pre vs. Post Jul 2024 GM % Delta (bps) \u2014 SUP-001 & SUP-004 Alert (-697 bps)'"
+                  "Value": "'Sorted by Largest Shock \u2014 SUP-001 (-698 bps) & SUP-004 (-696 bps) Top'"
                 }
               }
             }

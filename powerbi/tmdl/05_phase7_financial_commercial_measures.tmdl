@@ -30,7 +30,7 @@ createOrReplace
 				VAR _reg = IF(HASONEVALUE(dim_geography[region_name]), SELECTEDVALUE(dim_geography[region_name]), "All Regions")
 				VAR _dep = IF(HASONEVALUE(dim_department[dept_name]), SELECTEDVALUE(dim_department[dept_name]), "All Departments")
 				RETURN
-					_yr & "  |  " & _reg & "  |  " & _dep & "  |  USD"
+					_yr & " | " & _reg & " | " & _dep & " | USD"
 			displayFolder: 07_Phase7_Financial_Commercial
 
 		measure 'Dynamic Comm Subtitle' =
@@ -38,7 +38,7 @@ createOrReplace
 				VAR _seg = IF(HASONEVALUE(dim_customer[segment]), SELECTEDVALUE(dim_customer[segment]), "All Segments")
 				VAR _bu = IF(HASONEVALUE(dim_business_unit[bu_code]), SELECTEDVALUE(dim_business_unit[bu_code]), "All Business Units")
 				RETURN
-					_yr & "  |  " & _seg & "  |  " & _bu & "  |  USD"
+					_yr & " | " & _seg & " | " & _bu & " | USD"
 			displayFolder: 07_Phase7_Financial_Commercial
 
 		measure 'KPI Fin OpEx Sublabel' =
