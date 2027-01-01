@@ -7,6 +7,20 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 2: Data Research Completed & GitHub Remote Configured
+- **What Was Done**:
+  - Recorded Phase 1 approval (`2027-01-01`) across tracker and ADR log.
+  - Connected GitHub remote `origin` (`https://github.com/eglissy/FinSight-Enterprise-Intelligence.git`).
+  - Created `documentation/phase-2-data-research/` (`01-public-dataset-evaluation.md`, `02-final-data-design-specification.md`, `README.md`).
+  - Updated `README.md`, `CHANGELOG.md`, `project-progress.md`, `technical-decisions.md`, `data-dictionary.md`, and `testing-and-validation.md`.
+- **Methodology & Key Decision**:
+  - Scored 5 public datasets transparently; verified none natively provides all 6 FinSight modules (Sales + Departmental OpEx + Corporate Budgets + Suppliers + 100k+ B2B scale).
+  - Recommended **Option C: Benchmark-Calibrated Deterministic Synthetic Enterprise ERP Generator (`seed=42`)** anchored to Schneider Electric, Rockwell Automation, and Honeywell public financial ratios (`ADR-010`), unmistakably labeled as Simulated/Synthetic Portfolio Data.
+- **Validation**: `QA-02B` passed (verified public dataset counts/licenses via web search, zero placeholders, secret scan clean).
+- **Limitations / Prerequisites**: Local `Python 3.14.4` confirmed ready; local PostgreSQL (`psql`) not yet on PATH and flagged as a prerequisite before Phase 4.
+
+---
+
 ## 2027-01-01 — Automated GitHub & Documentation Management Operationalized
 - **What Was Done**:
   - Updated [GEMINI.md](../GEMINI.md) and [.agents/rules/documentation.md](../.agents/rules/documentation.md) to establish permanent automated GitHub & Documentation Manager governance.

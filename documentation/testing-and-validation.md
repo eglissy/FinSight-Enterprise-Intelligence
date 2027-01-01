@@ -13,6 +13,7 @@
 | `QA-00` | Phase 0 (Workspace Setup) | Rule files, skill frontmatter, file size budgets (<24 KB per rule), relative links, WCAG contrast token audit. | All 13 foundation files valid; zero broken links; compliant frontmatter. | **Passed (2027-01-01)** |
 | `QA-01` | Phase 1 (Business Discovery) | Completeness of all 10 discovery deliverables, 41 KPI specifications, Mermaid syntax, zero `TBD`/`TODO` placeholders, synthetic data disclosure. | All 10 deliverables + index verified; zero fabricated financial results. | **Passed (2027-01-01)** |
 | `QA-02` | Phase 0/1 (Git & Docs Automation) | Presence of all 16 canonical docs, root `README.md`, `CHANGELOG.md`, `.gitignore`, secret scan (zero tokens/credentials), clean Git commit. | All required files verified; zero secrets staged; clean local commit verified. | **Passed (2027-01-01)** |
+| `QA-02B` | Phase 2 (Data Research) | Verification of 5 public dataset specs via live web search, public industrial-tech financial benchmarks, logical schema blueprint, zero placeholders, secret scan. | All Phase 2 deliverables verified; zero fabricated data; synthetic disclosure explicit. | **Passed (2027-01-01)** |
 | `QA-03` | Phase 3 (Data Quality) | Six-dimension Data Quality Audit + Raw-to-Staging row & monetary control-total tie-out. | Zero unresolved Blocker defects; 100% reconciliation. | Pending Phase 3 |
 | `QA-04` | Phase 4 (PostgreSQL DW) | PK/FK constraints, zero orphan keys, zero join fan-out, Staging-to-DW monetary reconciliation. | 0.00% variance across all fact control totals. | Pending Phase 4 |
 | `QA-05` | Phase 5 (Power BI Model) | Three-way reconciliation: PostgreSQL vs. Excel vs. Power BI DAX measures across totals & slicers. | 0.00% unexplained discrepancy. | Pending Phase 5 |
@@ -40,3 +41,8 @@
 - Executed secret/credential pattern scan across workspace before staging (`0` sensitive tokens, passwords, or keys found).
 - Verified local Git repository initialization (`main` branch) and clean working tree post-commit.
 - Verified remote push status honestly (local commits preserved; GitHub remote URL not yet configured).
+
+### `QA-02B` — Phase 2 Data Research Verification (2027-01-01)
+- Verified real specifications (row counts, structures, licenses) for 5 public datasets (Contoso, AdventureWorksDW, DataCo, Olist, Global Superstore) and public financial ratios for Schneider Electric, Rockwell Automation, and Honeywell via web search.
+- Verified all 3 Phase 2 documents (`FS-P2-01`, `FS-P2-02`, `README.md`) contain zero `TBD`/`TODO` placeholders and zero secret matches.
+- Verified local Python (`3.14.4`) availability and documented missing PostgreSQL (`psql`) as a Phase 4 prerequisite.

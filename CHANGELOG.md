@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 2: Data Research Complete** (`2027-01-01`):
+  - Evaluated and scored 5 public commercial/BI datasets (`SQLBI Contoso Data Generator`, `AdventureWorksDW`, `DataCo Smart Supply Chain`, `Olist Brazilian E-Commerce`, `Global Superstore`) in `documentation/phase-2-data-research/01-public-dataset-evaluation.md`.
+  - Grounded NEXORA GLOBAL's financial calibration corridor in publicly reported industrial-technology financial ratios (Schneider Electric, Rockwell Automation, Honeywell).
+  - Authored `documentation/phase-2-data-research/02-final-data-design-specification.md` specifying ~150,000 sales line items, monthly `fact_expenses`, monthly `fact_budget`, 8 conformed dimensions, seasonality profile, supplier COGS inflation & customer concentration signals, and controlled Phase 3 raw data anomalies (`RANDOM_SEED = 42`).
+  - Verified local environment readiness (`Python 3.14.4` available; PostgreSQL `psql` flagged as Phase 4 prerequisite) and configured GitHub remote `origin`.
 - **Automated GitHub & Documentation Governance** (`2027-01-01`):
   - Codified permanent GitHub Repository Manager and Documentation Manager rules in `GEMINI.md` and `.agents/rules/documentation.md`.
   - Added root `README.md`, root `CHANGELOG.md`, and security-focused `.gitignore`.

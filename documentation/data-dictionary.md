@@ -1,10 +1,10 @@
 # Data Dictionary — FinSight Enterprise Intelligence
 
-**Status**: Scaffold Initialized — Physical Column Definitions Populated in Phases 2–4  
+**Status**: Phase 2 Logical Column Blueprint Defined — Physical Verified DDL Populated in Phase 4  
 **Last Updated**: 2027-01-01  
-**Conceptual Model Reference**: [07-proposed-architecture.md](./phase-1-business-discovery/07-proposed-architecture.md)
+**Detailed Blueprint**: [Phase 2 Final Data Design Specification (FS-P2-02)](./phase-2-data-research/02-final-data-design-specification.md) · [Conceptual Architecture](./phase-1-business-discovery/07-proposed-architecture.md)
 
-> **Integrity Note**: No physical tables or rows exist yet. Below is the **planned conceptual inventory** from Phase 1. Exact column names, PostgreSQL data types, nullability, sample ranges, and business rules will be populated once Phase 2 (Data Research) and Phase 4 (PostgreSQL DDL) are completed and verified.
+> **Integrity Note**: No raw CSV files or PostgreSQL tables have been generated yet (awaiting Phase 2 approval). Exact planned column names, PostgreSQL data types (`NUMERIC(18,2)`, `INT`, `DATE`), and mathematical identities are specified in [02-final-data-design-specification.md](./phase-2-data-research/02-final-data-design-specification.md) and will be verified against physical tables in Phases 3–4.
 
 ---
 

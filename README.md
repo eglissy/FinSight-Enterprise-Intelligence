@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%201%20Complete%20(Awaiting%20Approval)-14243A)
+![Status](https://img.shields.io/badge/Phase-Phase%202%20Complete%20(Awaiting%20Approval)-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -101,7 +101,8 @@ FinSight-Enterprise-Intelligence/
     ├── testing-and-validation.md          # Reconciliation & QA test results (Phase 3–10)
     ├── project-progress.md                # Live milestone tracker (phase, status, validation, commits)
     ├── changelog.md                       # Detailed documentation & milestone change log
-    └── phase-1-business-discovery/        # Complete Phase 1 discovery deliverables (10 documents)
+    ├── phase-1-business-discovery/        # Complete Phase 1 discovery deliverables (10 documents)
+    └── phase-2-data-research/             # Public dataset evaluation, benchmarks & data design spec
 ```
 
 ---
@@ -111,9 +112,10 @@ FinSight-Enterprise-Intelligence/
 | Phase | Scope | Status | Progress |
 | :--- | :--- | :--- | :---: |
 | **Phase 0** | Workspace Optimization, Rules, Skills, Design System & Automated Git/Docs Setup | Completed & Verified | 100% |
-| **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed — Awaiting Approval | 100% |
-| **Phase 2** | Data Research (Public Dataset Evaluation & Final Data Strategy) | Pending Phase 1 Approval | 0% |
-| **Phases 3–11** | Data Quality → SQL DW → Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 3–16) | 0% |
+| **Phase 1** | Business Discovery (Proposal, BRD, Questions, Stakeholders, KPI Catalog, Architecture, Roadmaps, Risks) | Completed & Approved | 100% |
+| **Phase 2** | Data Research (5 Public Datasets Scored, Industry Margin Benchmarks, Final Data Design Spec) | Completed — Awaiting Approval | 100% |
+| **Phase 3** | Data Cleaning & Quality (Raw Generation, 6-Dimension Audit, Cleaning Pipeline & Reconciliation) | Pending Phase 2 Approval | 0% |
+| **Phases 4–11** | SQL DW → Power BI Model → Dashboards → Forecasting → Reports → QA → Portfolio | Planned (Weeks 5–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 
@@ -128,7 +130,7 @@ Full live tracker with validation evidence and commit history: [documentation/pr
 ## 9. Documentation Hub
 
 - **Governance & Standards**: [GEMINI.md](./GEMINI.md) · [Design System](./documentation/design-system.md) · [Technical Decisions](./documentation/technical-decisions.md)
-- **Project Definition**: [Project Overview](./documentation/project-overview.md) · [Business Requirements](./documentation/business-requirements.md) · [Project Scope](./documentation/project-scope.md) · [Phase 1 Discovery Pack](./documentation/phase-1-business-discovery/README.md)
+- **Project Definition**: [Project Overview](./documentation/project-overview.md) · [Business Requirements](./documentation/business-requirements.md) · [Project Scope](./documentation/project-scope.md) · [Phase 1 Discovery Pack](./documentation/phase-1-business-discovery/README.md) · [Phase 2 Data Research Pack](./documentation/phase-2-data-research/README.md)
 - **Analytics & Financial Standards**: [KPI Definitions](./documentation/kpi-definitions.md) · [Financial Methodology](./documentation/financial-methodology.md) · [Architecture & Star Schema](./documentation/architecture.md)
 - **Data, Modeling & QA**: [Data Dictionary](./documentation/data-dictionary.md) · [Data Quality Report](./documentation/data-quality-report.md) · [SQL Documentation](./documentation/sql-documentation.md) · [DAX Documentation](./documentation/dax-documentation.md) · [Forecasting Methodology](./documentation/forecasting-methodology.md) · [Testing & Validation](./documentation/testing-and-validation.md)
 - **Insights & Tracking**: [Business Insights](./documentation/business-insights.md) · [Project Progress](./documentation/project-progress.md) · [Changelog](./CHANGELOG.md)
