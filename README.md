@@ -105,7 +105,8 @@ FinSight-Enterprise-Intelligence/
 │   ├── validate_phase3_cleaning.py        # Phase 3: Post-cleaning QA, 100% recall check & Excel builder
 │   └── load_and_validate_postgres.ps1     # Phase 4: Secure PostgreSQL loader & 8-gate QA runner
 ├── excel/
-│   └── FinSight_Phase3_Control_Total_Reconciliation.xlsx  # Live-formula Excel audit workbook
+│   ├── FinSight_Phase3_Control_Total_Reconciliation.xlsx       # Live-formula Data Quality Excel audit workbook
+│   └── FinSight_FY2025_FY2026_Executive_Financial_Model.xlsx   # 4-sheet Executive P&L, What-If Simulator & Margin Diagnostics
 ├── data/
 │   ├── 00_ground_truth/                   # Separate anomaly ground-truth log (1,177 rows) & QA JSON
 │   ├── 01_raw/                            # Immutable raw CSVs (gitignored; reproducible via seed=42)
@@ -202,11 +203,11 @@ Real Power BI Desktop (`2.161.851.0`) screenshot verifying the 4 interactive DAX
 
 ## 9. Documentation Hub
 
-- **Governance & Standards**: [GEMINI.md](./GEMINI.md) · [Design System](./documentation/design-system.md) · [Technical Decisions](./documentation/technical-decisions.md)
+- **Governance & Standards**: [GEMINI.md](./GEMINI.md) · [Design System](./documentation/design-system.md) · [Technical Decisions](./documentation/technical-decisions.md) · [Product Roadmap](./ROADMAP.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md)
 - **Project Definition**: [Project Overview](./documentation/project-overview.md) · [Business Requirements](./documentation/business-requirements.md) · [Project Scope](./documentation/project-scope.md) · [Phase 1 Discovery Pack](./documentation/phase-1-business-discovery/README.md) · [Phase 2 Data Research Pack](./documentation/phase-2-data-research/README.md)
 - **Analytics & Financial Standards**: [KPI Definitions](./documentation/kpi-definitions.md) · [Financial Methodology](./documentation/financial-methodology.md) · [Architecture & Star Schema](./documentation/architecture.md)
 - **Data, Modeling & QA**: [Data Dictionary](./documentation/data-dictionary.md) · [Data Quality Report](./documentation/data-quality-report.md) · [SQL Documentation](./documentation/sql-documentation.md) · [DAX Documentation](./documentation/dax-documentation.md) · [Forecasting Methodology](./documentation/forecasting-methodology.md) · [Testing & Validation](./documentation/testing-and-validation.md)
-- **Executive Reports & Portfolio**: [Monthly Financial Report (Dec 2025)](./documentation/phase-9-executive-reporting/01-monthly-financial-report-dec-2025.md) · [Quarterly Business Review (Q4 FY2025)](./documentation/phase-9-executive-reporting/02-quarterly-business-review-q4-fy2025.md) · [Portfolio Case Study](./documentation/phase-11-portfolio-prep/01-portfolio-case-study.md) · [Interview Defense Guide](./documentation/phase-11-portfolio-prep/02-interview-defense-guide.md)
+- **Executive Excel & Reports**: [Executive Financial Model (.xlsx)](./excel/FinSight_FY2025_FY2026_Executive_Financial_Model.xlsx) · [Monthly Financial Report (Dec 2025)](./documentation/phase-9-executive-reporting/01-monthly-financial-report-dec-2025.md) · [Quarterly Business Review (Q4 FY2025)](./documentation/phase-9-executive-reporting/02-quarterly-business-review-q4-fy2025.md) · [Portfolio Case Study](./documentation/phase-11-portfolio-prep/01-portfolio-case-study.md) · [Interview Defense Guide](./documentation/phase-11-portfolio-prep/02-interview-defense-guide.md)
 - **Insights & Tracking**: [Business Insights](./documentation/business-insights.md) · [Project Progress](./documentation/project-progress.md) · [Changelog](./CHANGELOG.md)
 
 ---
