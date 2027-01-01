@@ -147,7 +147,7 @@ FinSight-Enterprise-Intelligence/
 | **Phase 3** | Data Cleaning & Quality (6-Dimension Audit, Cleaning & Quarantine Pipeline, 100% Recall/Precision, `$0.00` Excel Recon) | Completed & Approved (5/5 Pass) | 100% |
 | **Phase 4** | SQL & Data Warehouse (PostgreSQL 19.0 `finsight_dw`, 9 Dims + 3 Facts, 16 Indexes, 6 Mart Views, `$0.00` Recon) | Completed & Approved (8/8 Pass) | 100% |
 | **Phase 5** | Power BI Data Modeling (JSON Theme, `FinSight_ALL_IN_ONE.tmdl` applied in Power BI Desktop: 13 Tables, 16 Rels, 59 DAX Measures) | Applied in Power BI (Awaiting Final Save & 3-Way Tie-Out) | 90% |
-| **Phase 6** | Executive Dashboard — 3 Visual Design Alternatives Mockups (Browser-Verified) & Pros/Cons Review | Design Review Gate — Awaiting Selection | 40% |
+| **Phase 6** | Executive Dashboard (**Alternative A** approved, built natively in PBIR `.pbip`: 13 Executive visuals + 4 QA visuals + 67 DAX measures) | Built in `.pbip` — Awaiting Live PBI Visual Check & Screenshot | 85% |
 | **Phases 7–11** | Financial & Commercial BI → Forecasting & Scenarios → Executive Reports → QA → Portfolio | Planned (Weeks 11–16) | 0% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).

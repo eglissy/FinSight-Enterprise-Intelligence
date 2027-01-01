@@ -1,0 +1,31 @@
+table dim_waterfall_bridge
+	lineageTag: 71d02864-1e25-51ae-b5db-d22c9156e951
+
+	column step_order
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column bridge_step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bridge_step
+		sortByColumn: step_order
+
+	partition dim_waterfall_bridge = m
+		mode: import
+		source =
+			let
+				Source = #table(
+					type table [step_order = Int64.Type, bridge_step = text],
+					{
+						{1, "Budget Net Profit"},
+						{2, "Revenue Variance"},
+						{3, "COGS Variance"},
+						{4, "OpEx Variance"},
+						{5, "Non-Op & Tax Var"}
+					}
+				)
+			in
+				Source

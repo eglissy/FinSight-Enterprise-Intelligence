@@ -18,4 +18,5 @@ ref table dim_customer
 ref table fact_sales
 ref table fact_expenses
 ref table fact_budget
+ref table dim_waterfall_bridge
 ref table _Measures

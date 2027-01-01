@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Phase 6 Native Power BI Executive Dashboard (Alternative A) Generated in `.pbip`
+- **What Was Done**:
+  - Corrected `.pbip` root `$schema` to official `pbipProperties/1.0.0/schema.json` and bundled Microsoft's `CY24SU10.json` BaseTheme from Power BI Desktop `2.161.851.0`.
+  - Programmatically generated all **13 native PBIR visuals** for **Page 1 (`Executive Overview` — Alternative A)** and **4 visuals** for **Page 2 (`QA Reconciliation`)** inside `powerbi/FinSight_Enterprise_Intelligence.Report/`, wired to `powerbi/FinSight_Enterprise_Intelligence.SemanticModel/` (`14` tables, `16` pure Star Schema relationships, `67` DAX measures).
+- **Validation**: Verified `27` JSON files, `17` TMDL files, `67` measures, `16` relationships, `17` PBIR visuals (`0` leading spaces, `0` invalid comments). Awaiting live open & refresh in Power BI Desktop for visual verification and real screenshot capture.
+
+---
+
 ## 2027-01-01 — Phase 6 Alternative A Approved & Power BI Executive Build Pack Ready
 - **What Was Done**:
   - Recorded user approval of **Alternative A ("Executive Boardroom")** (`ADR-015`) in `documentation/design-system.md` and `documentation/technical-decisions.md`.

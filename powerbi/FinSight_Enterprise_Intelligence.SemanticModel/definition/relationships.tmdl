@@ -40,7 +40,6 @@ relationship rel_fact_sales_dim_account
 	crossFilteringBehavior: oneDirection
 	isActive: true
 
-
 relationship rel_fact_expenses_dim_date
 	fromColumn: fact_expenses.date_key
 	toColumn: dim_date.date_key
@@ -64,7 +63,6 @@ relationship rel_fact_expenses_dim_account
 	toColumn: dim_account.account_key
 	crossFilteringBehavior: oneDirection
 	isActive: true
-
 
 relationship rel_fact_budget_dim_date
 	fromColumn: fact_budget.date_key

@@ -40,6 +40,11 @@
           "name": "finsight-theme.json",
           "path": "finsight-theme.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "finsight_exec_boardroom_bg.svg",
+          "path": "finsight_exec_boardroom_bg.svg",
+          "type": "Image"
         }
       ]
     }

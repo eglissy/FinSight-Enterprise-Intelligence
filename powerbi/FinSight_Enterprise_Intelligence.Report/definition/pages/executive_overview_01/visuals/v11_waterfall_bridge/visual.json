@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "v11_waterfall_bridge",
+  "position": {
+    "x": 880,
+    "y": 184,
+    "z": 3100,
+    "height": 258,
+    "width": 384,
+    "tabOrder": 3100
+  },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_waterfall_bridge"
+                    }
+                  },
+                  "Property": "bridge_step"
+                }
+              },
+              "queryRef": "dim_waterfall_bridge.bridge_step",
+              "nativeQueryRef": "bridge_step"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Profit Bridge Value"
+                }
+              },
+              "queryRef": "_Measures.Net Profit Bridge Value",
+              "nativeQueryRef": "Net Profit Bridge Value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Budget-to-Actual Net Profit Bridge'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Variance Walk from Approved Plan to Realized Net Profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

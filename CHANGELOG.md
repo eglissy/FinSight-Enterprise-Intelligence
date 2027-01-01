@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 ## [Unreleased]
 
 ### Added
+- **Phase 6 (Part 3): Native PBIR Executive Dashboard (Alternative A) & QA Page Generated in `.pbip`** (`2027-01-01`):
+  - Fixed root `.pbip` `$schema` (`pbipProperties/1.0.0/schema.json`) and bundled genuine Microsoft `CY24SU10.json` BaseTheme into `StaticResources/SharedResources/BaseThemes/`.
+  - Upgraded `scripts/build_powerbi_pbip.py` to programmatically generate the full native Power BI Project (`powerbi/FinSight_Enterprise_Intelligence.pbip`) with 14 TMDL tables, 16 active `1:*` Star Schema relationships, 67 DAX measures, 13 native PBIR visuals on **Page 1 (`Executive Overview` — Approved Alternative A)**, and 4 visuals on **Page 2 (`QA Reconciliation`)**.
+  - Validated all 27 JSON files, 17 TMDL files, 67 measures, 16 relationships, and 17 `visual.json` containers (`0` syntax or indentation defects).
 - **Phase 6 (Part 2): Executive Dashboard (Alternative A) Power BI Build Pack** (`2027-01-01`):
   - Recorded approved Executive Dashboard design (**Alternative A: Executive Boardroom**, `ADR-015`) in `documentation/design-system.md` and `documentation/technical-decisions.md`.
   - Created `powerbi/tmdl/04_phase6_executive_dashboard_extras.tmdl` (`dim_waterfall_bridge` + 8 Executive UX & Net Profit Waterfall Bridge DAX measures reconciled to `$0.00`).
