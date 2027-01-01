@@ -3,6 +3,8 @@
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
 ![Status](https://img.shields.io/badge/Release-v1.0.0%20Complete%20(All%2011%20Phases%20Verified)-16A34A)
+[![FinSight QA & PBIP CI](https://github.com/eglissy/FinSight-Enterprise-Intelligence/actions/workflows/ci-qa.yml/badge.svg)](https://github.com/eglissy/FinSight-Enterprise-Intelligence/actions/workflows/ci-qa.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-14243A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)

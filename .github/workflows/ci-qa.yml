@@ -1,0 +1,39 @@
+name: FinSight Enterprise QA & PBIP Validation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  reproducibility-and-qa:
+    name: Reproducible ETL, PBIP Integrity & 7-Gate Master QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout FinSight Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Analytical Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas scipy xlsxwriter
+
+      - name: 1. Validate Native Power BI Project (.pbip / TMDL / 132 DAX Measures)
+        run: python scripts/validate_pbip_integrity.py
+
+      - name: 2. Reproduce Deterministic Raw ERP Dataset (seed=42, 150,220 rows)
+        run: python scripts/generate_nexora_erp_data.py
+
+      - name: 3. Execute Phase 3 Six-Dimension Cleaning & Quarantine Pipeline
+        run: python scripts/clean_and_stage_data.py
+
+      - name: 4. Run Phase 10 Master QA Audit (All 7 Governance Gates)
+        run: python scripts/run_master_qa_audit.py
