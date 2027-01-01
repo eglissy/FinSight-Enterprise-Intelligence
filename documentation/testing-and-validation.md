@@ -21,7 +21,7 @@
 | `QA-06` | Phase 6 (Executive Dashboard) | Design System compliance, 3-option Executive review sign-off (`ADR-015`), live Power BI Desktop verification, post-build visual comparison & 6 polish refinements applied. | Live Power BI layout & reconciled totals verified; screenshot archived. | **Passed (2027-01-01)** |
 | `QA-06B` | Phase 7 (Financial & Commercial BI) | 3-option design review (`ADR-016`, `ADR-017`), `86`-measure PBIP static integrity (`53/53` JSONs), PostgreSQL M `CreateNavigationProperties=false` fix, live Power BI Desktop visual audit & screenshot capture for Modules 2 & 3. | Live Power BI layouts, rankings, 100% stacked leverage chart, supplier shock (`-698 bps`), and `$0.00` totals verified; screenshots archived. | **Passed (2027-01-01)** |
 | `QA-07` | Phase 8 (Forecast & Scenarios) | Holdout backtest evaluation (`2.53%` WAPE vs `2.76%` Naive), PostgreSQL `dw.fact_forecast` (`6,912` rows, `$0.00` tie-out), `132`-measure PBIP integrity (`78/78` JSONs), live Power BI Desktop verification & visual polish of Modules 4 & 5. | Honest out-of-sample metrics; exact `$0.00` PostgreSQL & Power BI What-If tie-out; screenshots archived. | **Passed (2027-01-01)** |
-| `QA-08` | Phases 9–10 (Reports & Master QA) | Fact-check of every figure in Monthly/Quarterly reports + end-to-end final portfolio QA sign-off. | 100% traceable numbers; unmistakable synthetic disclosure. | Pending Phases 9–10 |
+| `QA-08` | Phases 9–11 (Reports, Master QA & Portfolio) | Fact-check of Monthly/QBR executive reports + automated 7-gate Master QA audit (`scripts/run_master_qa_audit.py`: PBIP, 5 real screenshots, zero placeholders, synthetic disclosure, `$0.00` tie-out, secret scan, repo hygiene). | `7 / 7` automated gates `PASS`; 100% traceable numbers; unmistakable synthetic disclosure. | **Passed (2027-01-01)** |
 
 ---
 
@@ -90,3 +90,14 @@
   - **Module 4 (`Financial Forecasting`, Alt 4A)**: Confirmed `$265.78M` Rev, `$71.05M` OpEx, `$47.24M` Net Profit, `2.53%` Holdout WAPE, Monthly Seasonal Combo (`1.31x` Dec peak), and 4-model Holdout Scorecard. Upgraded `m4_09_forecast_line` X-axis to continuous `dim_date[month_start_date]` (`Scalar`) so all 60 months (`2022–2026`) render without horizontal scrolling.
   - **Module 5 (`Strategic Scenarios`, Alt 5A)**: Confirmed `$265.78M` Sim Rev, `49.6%` GM, `$60.86M` EBIT, `$47.24M` Net Profit, 4 What-If lever controls, Best/Base/Worst/Custom bars (`$35.44M ↔ $57.54M`), exact penny Scenario P&L Matrix (widened to `418px`), and `+1%` Tornado Sensitivity (`+$2.11M` Pricing, `+$1.06M` COGS, `+$1.05M` Volume, `+$0.56M` OpEx).
 - Archived real screenshots (`04-financial-forecasting-powerbi.png`, `05-strategic-scenarios-powerbi.png`) under `documentation/screenshots/` and embedded all 5 live dashboard previews in `README.md`.
+
+### `QA-08` — Phases 9–11 Master Quality Assurance & Final Release Sign-Off (`v1.0.0`, 2027-01-01)
+- Fact-checked 100% of Dec 2025 (`$25.68M` Rev, `48.1%` GM, `$4.82M` NP), Q4 FY2025 (`$69.63M` Rev, `$12.18M` NP, APAC `-5.3%` watchlist), FY2025 (`$243.84M` Rev, `$39.49M` NP), and FY2026 forecast/scenario figures in both Phase 9 Executive Reports (`FS-P9-01`, `FS-P9-02`) directly against validated `data/02_staging/` and PostgreSQL `finsight_dw`.
+- Executed `scripts/run_master_qa_audit.py`: **`7 / 7` Master QA Gates `PASS` (`OVERALL_STATUS = PASS`)**:
+  1. `01_pbip_integrity`: `PASS` (`78/78` JSONs, `25/25` TMDLs, `132` DAX measures, `6` pages, `64` visuals, `0` errors).
+  2. `02_real_screenshots`: `PASS` (`5 / 5` real Power BI screenshots archived and embedded in `README.md`).
+  3. `03_docs_and_placeholders`: `PASS` (`17/17` canonical docs present, `0` `TBD`/`TODO`/`FIXME` placeholders).
+  4. `04_synthetic_disclosure`: `PASS` (`10 / 10` key reports, docs & SVG dashboard footers carry explicit Simulated/Synthetic disclosure).
+  5. `05_reconciliation_tieout`: `PASS` (`$847,945,543.61` 4-yr Rev, `$438,886,914.07` COGS, `$265,783,073.50` FY26 Base Rev = `$0.00` variance).
+  6. `06_secret_scan`: `PASS` (`0` credential/token/key hits).
+  7. `07_repo_hygiene`: `PASS` (`0` disallowed raw CSVs, `.pbi` cache binaries, or files `>2 MB` tracked).

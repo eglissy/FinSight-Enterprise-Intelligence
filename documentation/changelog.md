@@ -7,6 +7,14 @@ This file tracks detailed milestone documentation updates, methodology records, 
 
 ---
 
+## 2027-01-01 — Release `v1.0.0`: Phases 9–11 Complete (Executive Reports, Master QA `7/7` PASS & Portfolio Prep)
+- **What Was Done**:
+  - **Phase 9**: Authored institutional CFO Monthly Close Report (`Dec 2025 & FY2025`) and Board `Q4 FY2025 QBR & FY2026 Outlook` (`documentation/phase-9-executive-reporting/`), plus `INS-05` & `INS-06` in `business-insights.md`, backed 100% by verified staging & PostgreSQL actuals.
+  - **Phase 10**: Built and ran `scripts/run_master_qa_audit.py` passing **`7 / 7` Master QA gates (`QA-08` PASS)** across PBIP integrity, all 5 real screenshots, zero placeholders, synthetic data disclosures, `$0.00` end-to-end tie-out, secret scan, and repository hygiene.
+  - **Phase 11**: Published Executive Portfolio Case Study, CV/LinkedIn showcase copy, and 10-question Technical Interview Defense Guide (`documentation/phase-11-portfolio-prep/`), and finalized root `README.md`, `project-progress.md`, and `CHANGELOG.md` as **`v1.0.0`**.
+
+---
+
 ## 2027-01-01 — Phase 8 (`QA-07`) Live Power BI Sign-Off, Continuous 60M Axis Polish & Screenshots Archived
 - **What Was Done**:
   - Verified Modules 4 (`Financial Forecasting`, Alt 4A) and 5 (`Strategic Scenarios`, Alt 5A) live inside Power BI Desktop `2.161.851.0` (`$0.00` exact tie-out across FY26 Base/Best/Worst P&L, `2.53%` Holdout WAPE, `1.31x` Dec seasonality, and `+$2.11M` Pricing Tornado sensitivity).

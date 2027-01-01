@@ -6,7 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conv
 
 ---
 
-## [Unreleased]
+## [1.0.0] - 2027-01-01 — Full Enterprise BI Portfolio Release (All 11 Phases Complete)
+
+### Added (Phases 9–11 Finalization)
+- **Phase 9 — Executive Reporting (`BQ-20`)**:
+  - Published **Monthly Financial Performance Report — December 2025 & FY2025 Close** (`documentation/phase-9-executive-reporting/01-monthly-financial-report-dec-2025.md`) and **Quarterly Business Review — Q4 FY2025 & FY2026 Strategic Outlook** (`02-quarterly-business-review-q4-fy2025.md`), 100% reconciled to PostgreSQL `finsight_dw` (`Dec 2025 $25.68M Rev / $4.82M NP`, `Q4 $69.63M Rev / $12.18M NP`, `FY2025 $243.84M Rev / $39.49M NP`).
+  - Expanded `documentation/business-insights.md` with `INS-05` (Pricing `2.0×` Volume Tornado Leverage) and `INS-06` (Q4 APAC `-5.3%` Watchlist).
+- **Phase 10 — Master Quality Assurance (`QA-08` PASS)**:
+  - Built and executed `scripts/run_master_qa_audit.py` verifying **`7 / 7` automated governance gates PASS** (PBIP `78/78` JSONs & `132` DAX measures, `5/5` real Power BI screenshots linked in `README.md`, `17/17` canonical docs with `0` placeholders, `10/10` synthetic disclosures, `$0.00` end-to-end reconciliation, `0` secret hits, `0` oversized/disallowed tracked files).
+- **Phase 11 — Portfolio Preparation**:
+  - Published `documentation/phase-11-portfolio-prep/01-portfolio-case-study.md` (Executive Case Study, CV bullets & LinkedIn post) and `02-interview-defense-guide.md` (10 deep technical & consulting interview Q&As grounded in FinSight).
 
 ### Fixed & Verified
 - **Phase 8 (`QA-07`) Live Power BI Verification, Continuous Monthly Axis Polish & Screenshot Archival** (`2027-01-01`):

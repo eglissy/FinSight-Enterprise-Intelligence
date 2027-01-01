@@ -2,7 +2,7 @@
 
 **Enterprise Business Intelligence & Financial Analytics Platform for NEXORA GLOBAL**
 
-![Status](https://img.shields.io/badge/Phase-Phase%208%20Verified%20Live%20(5%20Dashboards%20%7C%20132%20DAX%20Measures)-14243A)
+![Status](https://img.shields.io/badge/Release-v1.0.0%20Complete%20(All%2011%20Phases%20Verified)-16A34A)
 ![Primary BI](https://img.shields.io/badge/BI-Microsoft%20Power%20BI%20%7C%20DAX%20%7C%20Power%20Query-14B8A6)
 ![Warehouse](https://img.shields.io/badge/Data%20Warehouse-PostgreSQL%20Star%20Schema-203954)
 ![Analytics](https://img.shields.io/badge/Analytics-SQL%20%7C%20Excel%20%7C%20Python-475569)
@@ -38,7 +38,7 @@ The project demonstrates production-grade BI consulting, dimensional data wareho
 | **3. Customer & Product Intelligence** | Customer Segmentation, ARPC, Top-10 Concentration, Product Category Profitability, Supplier COGS Shock (`-698 bps`), Country Discount Leakage. | Completed & Verified Live (Phase 7) |
 | **4. Financial Forecasting** | 12-Month Revenue & Expense Forecasting (`FY2026`), Seasonality Decomposition (`1.313×` Dec), Holdout Backtesting (`2.53%` Rev WAPE). | Completed & Verified Live (Phase 8) |
 | **5. Strategic Scenario Analysis** | Interactive Power BI What-If Parameters (Volume, Pricing, COGS, OpEx) + Best (`$57.5M`), Base (`$47.2M`) & Worst (`$35.4M`) Case + Tornado. | Completed & Verified Live (Phase 8) |
-| **6. Executive Reporting** | Monthly Financial Performance Reports, Quarterly Business Reviews (QBR), Data-Backed Business Findings & Strategic Recommendations. | Planned (Phase 9) |
+| **6. Executive Reporting** | Monthly Financial Performance Reports (`Dec 2025 / FY2025`), Quarterly Business Review (`Q4 FY2025 QBR`), Data-Backed Business Findings (`INS-01`–`INS-06`) & Strategic Recommendations. | Completed & Verified (Phase 9) |
 
 ---
 
@@ -134,7 +134,9 @@ FinSight-Enterprise-Intelligence/
     ├── phase-5-powerbi-modeling/          # Phase 5 TMDL setup & 3-way reconciliation guide
     ├── phase-6-executive-dashboard/       # Phase 6 Executive Dashboard 3-alternatives design review
     ├── phase-7-financial-commercial/      # Phase 7 Modules 2 & 3 3-alternatives design review & mockups
-    └── phase-8-forecasting-scenarios/     # Phase 8 ETS backtest evidence, SQL QA & Modules 4–5 design review
+    ├── phase-8-forecasting-scenarios/     # Phase 8 ETS backtest evidence, SQL QA & Modules 4–5 design review
+    ├── phase-9-executive-reporting/       # Phase 9 CFO Monthly Report (Dec 2025) & Q4 FY2025 QBR
+    └── phase-11-portfolio-prep/           # Phase 11 Portfolio Case Study, CV bullets & Interview Defense Guide
 ```
 
 ---
@@ -152,8 +154,9 @@ FinSight-Enterprise-Intelligence/
 | **Phase 6** | Executive Dashboard (**Alternative A: Executive Boardroom** built in `.pbip`, verified live in Power BI Desktop `2.161`, 6 visual polish items resolved) | Completed & Verified (`QA-06` Pass) | 100% |
 | **Phase 7** | Financial & Commercial Analytics (`Financial Performance` Alt 2A + `Customer & Product` Alt 3A verified live in Power BI Desktop, `86` DAX measures, `4` Verified Business Insights, Screenshots Archived) | Completed & Verified (`QA-06B` Pass) | 100% |
 | **Phase 8** | Financial Forecasting & Strategic Scenario Analysis (`dw.fact_forecast` `$0.00` tie-out, `Financial Forecasting` Alt 4A + `Strategic Scenarios` Alt 5A verified live in Power BI Desktop, `132` DAX measures, Screenshots Archived) | Completed & Verified (`QA-07` Pass) | 100% |
-| **Phase 9** | Executive Reporting (Monthly Financial Performance Report & Quarterly Business Review QBR) | Ready — Awaiting Approval | 0% |
-| **Phases 10–11** | Master Quality Assurance Sign-Off → Portfolio Polish & Interview Defense Guide | Planned (Weeks 15–16) | 0% |
+| **Phase 9** | Executive Reporting (CFO Monthly Close Report `Dec 2025`, `Q4 FY2025 QBR` & `6` Audited Business Insights `INS-01`–`INS-06`) | Completed & Fact-Checked | 100% |
+| **Phase 10** | Master Quality Assurance (`scripts/run_master_qa_audit.py`: `7/7` Gates PASS — PBIP, Screenshots, Zero Placeholders, Synthetic Disclosure, `$0.00` Tie-Out, Secrets, Hygiene) | Completed & Verified (`QA-08` Pass) | 100% |
+| **Phase 11** | Portfolio Preparation (Executive Case Study, CV/LinkedIn Assets & 10-Question Technical Interview Defense Guide) | Completed (`v1.0.0`) | 100% |
 
 Full live tracker with validation evidence and commit history: [documentation/project-progress.md](./documentation/project-progress.md).
 
@@ -201,6 +204,7 @@ Real Power BI Desktop (`2.161.851.0`) screenshot verifying the 4 interactive DAX
 - **Project Definition**: [Project Overview](./documentation/project-overview.md) · [Business Requirements](./documentation/business-requirements.md) · [Project Scope](./documentation/project-scope.md) · [Phase 1 Discovery Pack](./documentation/phase-1-business-discovery/README.md) · [Phase 2 Data Research Pack](./documentation/phase-2-data-research/README.md)
 - **Analytics & Financial Standards**: [KPI Definitions](./documentation/kpi-definitions.md) · [Financial Methodology](./documentation/financial-methodology.md) · [Architecture & Star Schema](./documentation/architecture.md)
 - **Data, Modeling & QA**: [Data Dictionary](./documentation/data-dictionary.md) · [Data Quality Report](./documentation/data-quality-report.md) · [SQL Documentation](./documentation/sql-documentation.md) · [DAX Documentation](./documentation/dax-documentation.md) · [Forecasting Methodology](./documentation/forecasting-methodology.md) · [Testing & Validation](./documentation/testing-and-validation.md)
+- **Executive Reports & Portfolio**: [Monthly Financial Report (Dec 2025)](./documentation/phase-9-executive-reporting/01-monthly-financial-report-dec-2025.md) · [Quarterly Business Review (Q4 FY2025)](./documentation/phase-9-executive-reporting/02-quarterly-business-review-q4-fy2025.md) · [Portfolio Case Study](./documentation/phase-11-portfolio-prep/01-portfolio-case-study.md) · [Interview Defense Guide](./documentation/phase-11-portfolio-prep/02-interview-defense-guide.md)
 - **Insights & Tracking**: [Business Insights](./documentation/business-insights.md) · [Project Progress](./documentation/project-progress.md) · [Changelog](./CHANGELOG.md)
 
 ---
