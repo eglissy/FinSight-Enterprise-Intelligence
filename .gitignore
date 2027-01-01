@@ -1,0 +1,57 @@
+# ==============================================================================
+# FinSight Enterprise Intelligence — .gitignore
+# Protects against committing secrets, credentials, temp files, and huge exports
+# ==============================================================================
+
+# --- Secrets, Credentials & Environment Files (NEVER COMMIT) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.pgpass
+pgpass.conf
+secrets/
+*credentials*.json
+*secret*.json
+*token*.txt
+
+# --- Python Environments & Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Microsoft Office & Power BI Temporary / Lock Files ---
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+~$*.docx
+~$*.pptx
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- Large Raw Data / Local Warehouse Dumps ---
+# Keep small validated samples tracked; exclude oversized raw dumps & local DB dumps
+*.dump
+*.sql.gz
+*.parquet
+data/raw/*.csv
+data/01_raw/*.csv
+data/02_staging/*.csv
+!data/**/sample_*.csv
+
+# --- Logs & OS Noise ---
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
